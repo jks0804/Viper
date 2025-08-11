@@ -1,383 +1,1654 @@
-<!-- Initaly built for my workflow at InMotion Hosting, created by Jon Stroh started circa 2017 -->
 <!DOCTYPE html>
 <html lang="en">
-<!--sse-->
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width">
-<!-- Chrome, Firefox OS and Opera -->
-<meta name="theme-color" content="#293a4a">
-<!-- Mobile Chrome-->
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-status-bar-style" content="default">
-<!-- iOS Safari -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="robots" content="noindex, nofollow">
-<meta name="googlebot" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=yes" />
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js">
-</script>
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js">
-</script>
-<script type="text/javascript" src="./assets/js/bootstrap-2.0.2.js">
-</script>
-<link rel="stylesheet" type="text/css" href="./assets/css/bootstrap-combined.min.css">
-<link rel="stylesheet" type="text/css" href="./assets/css/normalize.css">
+    <head>
+        <meta charset="utf-8">
+        <title>STROH HUB</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#293a4a">
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="googlebot" content="noindex, nofollow">
+        <link href="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <style>
+            /*body {
+                background: url(//res.cloudinary.com/stroh-sentral/image/upload/e_blur:888,q_auto/v1542311273/stroh.io/hub/img/maxresdefault.jpg) no-repeat center center fixed;
+                background-size: cover;
+                color: #fff;
+            }
+            
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgICAgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KCiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJub25lIi8+CgogIDwhLS0gOTAncyBjb25mZXR0aSBiaXRzIC0tPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjQiIGZpbGw9IiNGRjZFQzciLz4KICA8Y2lyY2xlIGN4PSI3NSIgY3k9IjMwIiByPSIzIiBmaWxsPSIjMDBGRkQxIi8+CiAgPGNpcmNsZSBjeD0iNTAiIGN5PSI4MCIgcj0iNSIgZmlsbD0iI0ZGRDcwMCIvPgoKICA8cG9seWdvbiBwb2ludHM9IjEwLDgwIDE1LDcwIDIwLDgwIiBmaWxsPSIjN0I2OEVFIi8+CiAgPHBvbHlnb24gcG9pbnRzPSI4MCwxNSA4NSwyNSA3NSwyNSIgZmlsbD0iI0ZGNDUwMCIvPgogIDxwb2x5Z29uIHBvaW50cz0iNDAsNTAgNDUsNDAgNTAsNTAiIGZpbGw9IiMwMEJGRkYiLz4KCiAgPHBhdGggZD0iTTYwLDYwIHE1LC01IDEwLDAgdDEwLDAiIHN0cm9rZT0iI0ZGMTQ5MyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTEwLDQwIHEzLC0zIDYsMCB0NiwwIiBzdHJva2U9IiMzMkNEMzIiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTg1LDg1IHE0LC00IDgsMCIgc3Ryb2tlPSIjRkY4QzAwIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIvPgoKICA8IS0tICJTdHJvaCIgd2F0ZXJtYXJrLCBzbGFudGVkICszMMKwIC0tPgogIDx0ZXh0IHg9Ijg0IiB5PSI0MCIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGZpbGw9IiMwMDAiCiAgICAgICAgZmlsbC1vcGFjaXR5PSIwLjA3IgogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjIwIgogICAgICAgIHRyYW5zZm9ybT0icm90YXRlKDMwIDUwIDUwKSI+CiAgICBTdHJvaAogIDwvdGV4dD4KCiAgPCEtLSBTZWNvbmQgY29weSwgb2Zmc2V0IG91dHNpZGUgdGhlIGJveCBmb3Igc2VhbWxlc3MgdGlsaW5nIC0tPgogIDx0ZXh0IHg9Ii0yNiIgeT0iNjUiCiAgICAgICAgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgICBmaWxsPSIjMDAwIgogICAgICAgIGZpbGwtb3BhY2l0eT0iMC4wNyIKICAgICAgICBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSIyMCIKICAgICAgICB0cmFuc2Zvcm09InJvdGF0ZSgzMCAtMTAgODApIj4KICAgIFN0cm9oCiAgPC90ZXh0Pgo8L3N2Zz4=");
+                background-repeat: repeat;
+                background-color: transparent;
+            }
+            */
+            body {
+                background: linear-gradient(135deg, #F7F7F7 0%, #F5F5E6 100%);
+                color: #F7F7F7;
+                font-family: 'Raleway', Calibri, Arial, sans-serif;
+                margin: 0;
+                min-height: 100vh;
+                overflow-x: hidden;
+            }
+            body.sticky-organized .sticky-note { 
+                cursor: grab; 
+            }
+            body.sticky-organized .sticky-note:active { 
+                cursor: grabbing; 
+            }
+            .confetti {
+                pointer-events: none;
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                z-index: -1;
+                opacity: 0.16;
+            }
+            .search-form-compact input,
+            .search-form-compact button {
+                height: 32px;
+                font-size: 0.95rem;
+                padding-top: 2px;
+                padding-bottom: 2px;
+            }
+            .search-form-compact .form-control {
+                min-width: 0;
+                width: 180px;
+            }
+            .search-form-compact .btn {
+                white-space: nowrap;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            .search-form-compact {
+                gap: 0.4rem !important;
+                margin-bottom: 0.6rem;
+            }
+            .panel {
+                display: none;
+                padding: 1rem;
+            }
+            .panel.active {
+                display: block;
+            }
+            .tab-links a {
+                cursor: pointer;
+            }
+            .responded {
+                color: rgb(52, 255, 52);
+            }
+            .checking,
+            .unchecked {
+                color: rgb(255, 161, 46);
+            }
+            .timeout {
+                color: rgb(255, 66, 66);
+            }
+            .input-length {
+                width: 80px;
+            }
+            #edit-toggle {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 999999;
+                background: #000;
+                color: #fff;
+                border-radius: 50%;
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+                cursor: pointer;
+            }
+            #tabEditor {
+                display: none;
+                position: fixed;
+                bottom: 80px;
+                right: 20px;
+                background: #000;
+                color: #fff;
+                padding: 1rem;
+                border-radius: 0.5rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+                z-index: 18000;
+                min-width: 520px;
+            }
+            #tabEditor table {
+                width: 100%;
+                color: #222;
+            }
+            #tabEditor th,
+            #tabEditor td {
+                padding: 0.25rem 0.5rem;
+                vertical-align: middle;
+                font-size: 0.98rem;
+            }
+            #tabEditor input[type="text"] {
+                width: 120px;
+            }
+            #tabEditor input[type="url"] {
+                width: 220px;
+            }
+            #tabEditor input[type="checkbox"] {
+                transform: scale(1.2);
+            }
+            #tabEditor tbody tr {
+                cursor: move;
+            }
+            #tabEditor input[readonly] {
+                background: #e9ecef;
+                border-color: #ced4da;
+                color: #495057;
+                opacity: 1;
+            }
+            .remove-tab-btn {
+                color: #a00;
+                font-size: 1.2em;
+                background: none;
+                border: none;
+                cursor: pointer;
+                margin-left: 0.2rem;
+            }
+            .remove-tab-btn[disabled] {
+                color: #888;
+                cursor: not-allowed;
+            }
+            /* Sticky Notes styles */
+            #sticky-controls-toggle {
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                z-index: 99000;
+                background: #fff475;
+                color: #000;
+                border-radius: 50%;
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+                cursor: pointer;
+                font-size: 2rem;
+                border: none;
+                transition: background 0.2s;
+            }
+            #sticky-controls-toggle:hover {
+                background: #f7eebb;
+            }
+            #sticky-controls-panel {
+                display: none;
+                position: fixed;
+                left: 20px;
+                bottom: 80px;
+                background-color: #fff475;
+                color: #222;
+                z-index: 18001;
+                width: 260px;
+                min-height: 120px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+                border-radius: 10px;
+                border: 1px solid #cbbe8e;
+                padding: 16px 12px 12px 12px;
+                flex-direction: column;
+                gap: 8px;
+                font-size: 16px;
+                user-select: none;
+            }
+            #sticky-controls-panel select,
+            #sticky-controls-panel button,
+            #sticky-controls-panel input[type="text"] {
+                margin-bottom: 8px;
+                font-size: 15px;
+            }
+            #sticky-controls-panel .bottom-buttons {
+                display: flex;
+                gap: 8px;
+            }
+            .sticky-note {
+                width: 200px;
+                height: 200px;
+                min-width: 100px;
+                min-height: 100px;
+                padding: 12px 10px 10px 16px;
+                box-shadow: 0 2px 13px rgba(70, 70, 60, 0.22);
+                position: absolute;
+                display: flex;
+                flex-direction: column;
+                border-radius: 12px;
+                cursor: move;
+                resize: both;
+                overflow: auto;
+                background: #fff475;
+                color: #181818;
+                z-index: 12000;
+                border: 1px solid #e3e3b0;
+                transition: box-shadow 0.15s, border 0.15s;
+            }
+            .sticky-note:active,
+            .sticky-note.dragging {
+                box-shadow: 0 8px 24px rgba(70, 70, 60, 0.22);
+                border: 2px solid #babc7a;
+            }
+            .sticky-note-content {
+                flex: 1;
+                min-height: 50px;
+                outline: none;
+                border: none;
+                background: transparent;
+                font-size: 15px;
+                padding: 0;
+                margin: 0;
+                resize: none;
+                overflow-y: auto;
+                word-break: break-word;
+            }
+            .sticky-note-controls {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                gap: 6px;
+                margin-top: 5px;
+            }
+            .sticky-note button,
+            .sticky-note .clipboard-btn {
+                background: #fff;
+                color: #444;
+                border: 1px solid #d6d6a8;
+                padding: 2px 10px;
+                font-size: 14px;
+                cursor: pointer;
+                border-radius: 7px;
+                box-shadow: 0 1px 4px rgba(180, 180, 90, 0.08);
+                line-height: 1;
+                transition: background 0.15s, border 0.15s;
+            }
+            .sticky-note button:hover,
+            .sticky-note .clipboard-btn:hover {
+                background: #f7eebb;
+                border-color: #babc7a;
+            }
+            .sticky-note .clipboard-btn {
+                font-size: 17px;
+                padding: 2px 8px;
+            }
+            .sticky-note .clipboard-success {
+                color: #21d157;
+                font-size: 13px;
+                padding-left: 5px;
+                display: none;
+            }
+            /* Highlight sticky note on match */
+            .sticky-note-dim {
+                opacity: 0.28 !important;
+                filter: grayscale(60%);
+            }
+            .notepad-controls {
+                margin-bottom: 0.5rem;
+            }
+            .notepad-controls .btn {
+                font-size: 0.95rem;
+                padding: 0.2rem 0.8rem;
+                margin-right: 0.4rem;
+            }
+            /* ─── Vintage green-bar paper + aligned tractor-feed dots ─── */
+            :root {
+                --row-h: 1.741em; /* 1 text line = 1 stripe  */
+                --dot-d: 0.28em; /* “copy-dot” diameter      */
+                --dot-inset: 0.6em; /* distance from the edge   */
+            }
+            /* === notepad line-dot column === */
+            .notepad-container {
+                position: relative;
+                display: block;
+                height: 700px;
+                background: none;
+                border: 1px solid #ced4da;
+                border-radius: 0.25rem;
+                /* height: 440px; or your chosen height */
+                overflow: hidden;
+            }
+            .notepad-scroll-inner {
+                height: 100%;
+                display: flex;
+                flex-direction: row;
+                overflow: hidden; /* Only textarea scrolls */
+            }
+            #line-dots {
+                z-index: 2;
+                width: 2rem;
+                height: 100%;
+                background: #f8f9fa;
+                border-right: 1px solid #ced4da;
+                overflow: hidden;
+                cursor: pointer;
+                user-select: none;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                position: relative;
+                pointer-events: auto;
+            }
+            #line-dots-inner {
+                position: absolute;
+                width: 100%;
+                left: 0;
+                top: 0;
+            }
+            .line-dot {
+                height: var(--row-h);
+                line-height: var(--row-h);
+                text-align: center;
+                color: #6c757d;
+                font-size: 1em;
+                width: 100%;
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.2s;
+            }
+            .line-dot:hover {
+                background: #e2e6ea;
+                color: #000;
+            }
+            /* hide bullet + hover on blank-line spacers */
+            .line-dot.blank {
+                cursor: default;
+                color: transparent; /* keeps height but no dot shown */
+            }
+            /* keep the “copy-dot” column in perfect vertical sync */
+            .line-dot {
+                height: var(--row-h);
+                line-height: var(--row-h); /* overwrites the old 1.6 em sizing:contentReference[oaicite:0]{index=0}*/
+            }
+            .copy-success {
+                color: #11c911;
+                font-size: 0.95rem;
+                margin-left: 0.5rem;
+                display: none;
+            }
+            
+            :root {
+                --stripe-h: 1.75em;
+                --dot-d: 0.28em;
+                --dot-inset: 0.6em;
+            }
+            .greenbar-notepad-wrap {
+                z-index: 1;
+                position: relative;
+                width: 100%;
+                height: 100%;
+                max-width: 100%;
+                margin: 0;
+                box-shadow: 0 2px 24px rgba(30, 50, 20, 0.06);
+                border-radius: 7px;
+                /* background: rgba(248, 255, 248, 0.65); */
+                background: none;
+                backdrop-filter: blur(2.5px);
+                flex: 1 1 0%;
+                min-width: 0;
+                min-height: 500px;
+                display: flex;
+                flex-direction: column;
+                justify-content: stretch;
+            }
+            .greenbar-bg {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none;
+                background: repeating-linear-gradient(
+                    to bottom,
+                    #fdfdfc 0 var(--stripe-h),
+                    #e8fff0 var(--stripe-h) calc(var(--stripe-h) * 2)
+                );
+            }
+            .greenbar-bg::before,
+            .greenbar-bg::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 1.2em;
+                pointer-events: none;
+                background-repeat: repeat-y;
+                background-size: 100% var(--stripe-h);
+            }
+            /* Vintage green-bar paper + perfectly aligned tractor-feed dots */
+            #note,
+            .notepad-textarea {
+                line-height: var(--row-h);
+                width: 100%;
+                height: 700px;
+                font-size: 1rem;
+            }
+            textarea#note {
+                position: relative;
+                z-index: 2;
+                background: transparent !important;
+                color: #232;
+                line-height: var(--stripe-h);
+                font-family: "IBM Plex Mono", "Courier New", monospace;
+                font-size: 1rem;
+                width: 100%;
+                height: 100%;
+                min-height: 100px;
+                max-height: 700px;
+                border: 1px solid #c2d4c2;
+                border-radius: 7px;
+                box-sizing: border-box;
+                resize: vertical;
+                padding: 0 1em;
+                outline: none;
+                flex: 1;
+                overflow-y: scroll;
+            }
+            /* stacked look while organized */
+            .sticky-note.sticky-stacked {
+                transform: rotate(var(--tilt, 0deg));
+                transition: transform .15s, left .2s, top .2s;
+            }
 
-<head>
-<title>
-    Sx3 HUB
-</title>
-<!--Keep the Style below, or the site breaks! (Legacy Code)-->
-<style>
-    #systems.hidden {
-        display: none;
-    }
-
-    #wrap {
-        width: 100%;
-        height: 90%;
-        padding: 15px;
-        overflow: auto;
-    }
-
-    #note {
-        width: 100%;
-        height: 700px;
-        border: 1px solid green;
-    }
-
-    #tab6 {
-        width: 100%;
-        height: 50%;
-        background-color: white;
-    }
-
-    #tab4 {
-        overflow: hidden;
-    }
-
-    body {
-        background: url(https://res.cloudinary.com/stroh-sentral/image/upload/e_blur:888,q_auto/v1542311273/stroh.io/hub/img/maxresdefault.jpg) no-repeat center center fixed;
-        -webkit-background-size: cover;
-        -moz-background-size: cover;
-        -o-background-size: cover;
-        background-size: cover;
-        color: rgb(255, 255, 255);
-    }
-
-    .left-bar {
-        display: flex;
-        align-items: left;
-        padding-left: 30%;
-    }
-
-    .responded {
-        color: rgb(52, 255, 52);
-    }
-
-    .checking,
-    .unchecked {
-        color: rgb(255, 161, 46);
-    }
-
-    .timeout {
-        color: rgb(255, 66, 66);
-    }
-</style>
-</head>
-
-<body>
-    <div id="top-bar">
-        <div class="left-bar">
-            <form method="get" target="_blank" action="https://www.bing.com/search">
-                <input type="hidden" name="cp" value="1252" /></a>
-                <input type="text" name="q" size="30" maxlength="255" />
-                <input type="submit" size="15" value="Search" />
-                <!-- input type="hidden" name="q1" value="site:stroh.io" /-->
-            </form>
-            <form name="pgenerate" background-color="white" float="left" zindex="10">
-                <input class="input input-small" type="text" size=15 name="output">
-                <input type="button" value="Generate" onClick="populateform(this.form.thelength.value)">
-                <b>Strength:
-                </b>
-                <input class="input input-mini" type="text" name="thelength" size=7 value="12">
-            </form>
-        </div>
-    </div>
-    <div class="container">
-        <div class="row">
-            <div class="span12">
-                <div class="header">
-                    <nav>
-                        <ul class="nav nav-tabs" id="myTabs">
-                            <li>
-                                <a class="flip active" id="system" href="#system" data-related="loading">Loading...
-                                </a>
-                            </li>
-                            <li>
-                                <a class="flip active" href="#tab1" data-related="tab1">Status
-                                </a>
-                            </li>
-                            <li>
-                                <a class="flip" href="#notes">NotePad
-                                </a>
-                            </li>
-                            <li>
-                                <a class="flip" href="#tab3">Home Assistant
-                                </a>
-                            </li>
-                            <li>
-                                <a class="flip" href="#tab4">Lookup
-                                </a>
-                            </li>
-                            <li>
-                                <a class="flip" href="#tab5">IDE
-                                </a>
-                            </li>
-                            <li>
-                                <a class="flip" href="#tab6">Pi-Hole #1
-                                </a>
-                            </li>
-                            <!-- li>
-                                <a class="flip" href="#tab7">Pi-Hole #2
-                                </a>
-                            </li -->
-                            <li>
-                                <a class="flip" href="#tab8">Terminal
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                    <div id="systems" class="systems">
-                        <div class="panel" id="tab1" data-related="tab1">
-                            <div class="tg-wrap">
-                                <table style="width: 100%">
-                                    <tr>
-                                        <th>
-                                            <img src="https://res.cloudinary.com/stroh-sentral/image/url2png/s--xz6joc54--/w_310,h_215,c_fill,r_10,g_north/https://stroh.io/">
-                                        </th>
-                                        <th>
-                                            <img src="https://res.cloudinary.com/stroh-sentral/image/url2png/s--xz6joc54--/w_310,h_215,c_fill,r_10,g_north/https://jonstroh.net/">
-                                        </th>
-                                        <th>
-                                            <img src="https://res.cloudinary.com/stroh-sentral/image/url2png/s--xz6joc54--/w_310,h_215,c_fill,r_10,g_north/https://ourtrinity.org/">
-                                        </th>
-                                    </tr>
-                                    <tr data-bind="foreach:servers">
-                                        <td><a href="#" data-bind="text:name,attr:{href: 'http://'+name}"></a>
-                                            <span data-bind="text:status,css:status"></span>
-                                        </td>
-                                        <!--td><span style="color:rgb(52, 255, 52)">ONLINE</span></td>
-                                        <td><span style="color:rgb(52, 255, 52)">ONLINE</span></td -->
-                                    </tr>
-                                </table>
-                            </div>
+            /* optional: make the label look like a compact toggle */
+            #organize-toggle-wrap {
+                display: inline-flex; align-items: center; gap: .35rem;
+                cursor: pointer; user-select: none; margin-top: .35rem;
+            }
+            #organize-toggle-wrap input { transform: scale(1.2); }
+        </style>
+    </head>
+    <body>
+        <svg class="confetti"></svg>
+        <div class="container py-3">
+            <div class="row mb-3">
+                <div class="col">
+                    <div class="d-flex align-items-center search-form-compact" id="dual-search-form">
+                        <input id="dual-search-input" class="form-control me-1" type="text" placeholder="Search...">
+                        <button class="btn btn-info me-1" id="bing-search-btn" type="button">
+                            Bing Copilot
+                        </button>
+                        <button class="btn btn-warning" id="ddg-search-btn" type="button">
+                            Duck.AI Search
+                        </button>
+                    </div>
+                </div>
+                <div class="col">
+                    <form name="pgenerate" class="d-flex" onsubmit="return false;">
+                        <input class="form-control me-2 input-length" type="number" name="thelength" value="12" min="4" max="64">
+                        <button class="btn btn-light me-2" type="button" onclick="populateform(document.pgenerate.thelength.value)">
+                            Generate
+                        </button>
+                        <input class="form-control" type="text" name="output" readonly>
+                    </form>
+                </div>
+            </div>
+            <ul class="nav nav-tabs tab-links" id="tabLinks"></ul>
+            <div class="panel" id="tab1">
+                <iframe src="./clock.html" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="notes">
+                <div class="notepad-controls mb-2">
+                    <button type="button" id="copy-notepad" class="btn btn-success">📋 Copy</button>
+                    <button type="button" id="to-sticky-note" class="btn btn-warning">📝 To Sticky</button>
+                    <button type="button" id="capitalize-notepad" class="btn btn-info">⬆️ All Caps</button>
+                    <button type="button" id="clear-notepad" class="btn btn-danger">🗑️ Clear</button>
+                    <span class="copy-success" id="copy-success-msg">Copied!</span>
+                </div>
+                <div class="notepad-container" style="height:700px;">
+                    <div class="notepad-scroll-inner">
+                        <div id="line-dots" aria-hidden="true">
+                            <div id="line-dots-inner"></div>
+                        </div>
+                        <div class="greenbar-notepad-wrap">
+                            <div class="greenbar-bg"></div>
+                            <textarea id="note" rows="12" spellcheck="false" class="notepad-textarea notepad"></textarea>
                         </div>
                     </div>
                 </div>
-                <p>&nbsp;
-                </p>
-                <div class="panel" id="notes" data-related="notes">
-                    <div>
-                        <textarea id="note">Notes:
-            </textarea>
-                        <p>&nbsp;
-                        </p>
-                    </div>
-                </div>
-                <p>&nbsp;
-                </p>
-                <p>
-                </p>
-                <div class="panel" id="tab3" data-related="tab3">
-                    <div>
-                        <!--center>
-                            <button onclick="refreshIframeTab3();">Refresh
-              </button>
-                            <p>
-                            </p>
-                        </center -->
-                        <embed type="text/html" id="tab3-internal" name="tab3-internal" src="http://10.0.0.20:8123" style="width:100%; height:900px; margin:1%;">
-                        </embed>
-                    </div>
-                </div>
-                <div class="panel" id="tab4" data-related="tab4">
-                    <div>
-                        <embed type="text/html" name="tab4-internal" src="http://trans-bridge.freecluster.eu/lynx/lookup/" style="width:100%; height:900px; margin:1%; overflow:scroll;">
-                        </embed>
-                    </div>
-                </div>
-                <div class="panel" id="tab5" data-related="tab5">
-                    <div>
-                        <!--center>
-                            <button onclick="refreshIframeTab5();">Pull Stats
-</button>
-                            <p>**This is an example warning**
-                            </p>
-                        </center -->
-                        <embed type="text/html" name="tab5-internal" src="https://home.stroh.io:8321" style="width:100%; height:840px; margin:1%;">
-                    </div>
-                </div>
-                <div class="panel" id="tab6" data-related="tab6">
-                    <div>
-                        <embed type="text/html" name="tab6-internal" src="https://home.stroh.io:4865" style="width:100%; height:840px; margin:1%;">
-                        </embed>
-                    </div>
-                </div>
-                <div class="panel" id="tab7" data-related="tab7">
-                    <div>
-                        <embed type="text/html" name="tab7-internal" src="http://10.0.0.10/admin" style="width:100%; height:840px; margin:1%;">
-                        </embed>
-                    </div>
-                </div>
-                <div class="panel" id="tab8" data-related="tab8">
-                    <div>
-                        <embed type="text/html" name="tab8-internal" src="https://home.stroh.io:7681" style="width:100%; height:840px; margin:1%;">
-                        </embed>
-                    </div>
-                </div>
+            <!-- Hidden mirror for word-wrap measurement (one per notepad) -->
+            <div id="notepad-mirror" style="
+            visibility:hidden;
+            position:absolute;
+            left:-9999px;
+            top:-9999px;
+            height:auto;
+            white-space:pre-wrap;
+            word-break:break-word;
+            overflow-wrap:break-word;
+            pointer-events:none;
+            "></div>
+            </div>
+            <div class="panel" id="tab2">
+                <iframe src="//dev.stroh.io/TOOLS/WYSIWYG/v4.html" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab3">
+                <iframe src="//dev.stroh.io/TOOLS/stopwatch/index.html" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab4">
+                <iframe src="" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab5">
+                <iframe src="" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab6">
+                <iframe src="" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab7">
+                <iframe src="" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab8">
+                <iframe src="" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab9">
+                <iframe src="" class="w-100" height="720"></iframe>
+            </div>
+            <div class="panel" id="tab10">
+                <iframe src="" class="w-100" height="720"></iframe>
             </div>
         </div>
+        <div id="edit-toggle" title="Edit Tabs">✎</div>
+        <div id="tabEditor">
+            <strong>Edit Tabs</strong>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle" id="tab-edit-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 36px;">Show</th>
+                            <th>Label</th>
+                            <th>
+                                URL (for iframe tabs, leave blank for default)
+                            </th>
+                            <th style="width: 36px;">Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tab-list"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" id="add-tab-btn">
+                Add Tab
+            </button>
+            <button type="button" class="btn btn-sm btn-primary mt-2" id="save-tabs">
+                Save
+            </button>
+        </div>
+        <!-- Sticky Note Floating Button + Controls Panel -->
+        <button type="button" id="sticky-controls-toggle" title="Sticky Note Controls" aria-label="Sticky Note Controls">
+            🗒️
+        </button>
+        <div id="sticky-controls-panel">
+            <select id="sticky-background-select">
+                <option value="#fff475">Yellow</option>
+                <option value="#f28b82">Red</option>
+                <option value="#ccff90">Green</option>
+                <option value="#a7ffeb">Turquoise</option>
+                <option value="#d7aefb">Purple</option>
+                <option value="#fdcfe8">Pink</option>
+                <option value="#e6c9a8">Brown</option>
+                <option value="#e8eaed">Gray</option>
+            </select>
+            <button type="button" id="add-sticky-note">
+                + Add Sticky Note
+            </button>
+            <div class="bottom-buttons">
+                <button type="button" id="clear-sticky-notes" title="Clear All Sticky Notes">
+                    🗑️
+                </button>
+                <button type="button" id="export-sticky-notes" title="Export Sticky Notes">
+                    💾 Export
+                </button>
+                <button type="button" id="import-sticky-notes" title="Import Sticky Notes">
+                    📂 Import
+                </button>
+                <input type="file" id="import-sticky-file" accept="application/json" style="display: none;" />
+            </div>
+            <label id="organize-toggle-wrap" title="Group by color and dock">
+                <input type="checkbox" id="toggle-sticky-organization">
+                <span>🧹 Organize</span>
+            </label>
+        </div>
+
+        <script src="//code.jquery.com/jquery-3.7.1.min.js"></script>
         <script>
-            var keylist = "abcdefghijklmnopqrstuvwxyzABCDEFFGHIJKLMNOPQRSTUVWXYZ123456789!@#$%^&*"
-            var temp = ''
-
-            function generatepass(plength) {
-                temp = ''
-                for (i = 0; i < plength; i++)
-                    temp += keylist.charAt(Math.floor(Math.random() * keylist.length))
-                return temp
-            }
-
-            function populateform(enterlength) {
-                document.pgenerate.output.value = generatepass(enterlength)
-            }
-        </script>
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/zeroclipboard/2.2.0/ZeroClipboard.min.js">
-        </script>
-        <script language="JavaScript">
-            $(document).ready(function() {
-                var clip = new ZeroClipboard($("#copypass"), {
-                    moviePath: "javascripts/ZeroClipboard.swf"
-                });
-            });
-        </script>
-        <script type="text/javascript">
-            $(document).ready(function() {
-                $(".flip").on("click", function(e) {
-                    var target = $(this).attr("href");
-                    $(target).slideToggle("fast");
-                    $(".panel").not(target).hide();
-                    e.preventDefault();
-                });
-            });
-        </script>
-        <script>
-            function alertUser(msg) {
-                alert(msg);
-            }
-        </script>
-        <script type="text/javascript">
-            $(document).ready(function() {
-                $("#system").trigger('click');
-            });
-        </script>
-        <script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous">
-        </script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/1.7.1/clipboard.min.js">
-        </script>
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/knockout/2.2.1/knockout-min.js">
-        </script>
-        <script type="text/javascript">
-            window.onload = function() {
-
-                function ping(ip, callback) {
-
-                    if (!this.inUse) {
-                        this.status = 'unchecked';
-                        this.inUse = true;
-                        this.callback = callback;
-                        this.ip = ip;
-                        var _that = this;
-                        this.img = new Image();
-                        this.img.onload = function() {
-                            _that.inUse = false;
-                            _that.callback('responded');
-
-                        };
-                        this.img.onerror = function(e) {
-                            if (_that.inUse) {
-                                _that.inUse = false;
-                                _that.callback('responded', e);
-                            }
-
-                        };
-                        this.start = new Date().getTime();
-                        this.img.src = "http://" + ip;
-                        this.timer = setTimeout(function() {
-                            if (_that.inUse) {
-                                _that.inUse = false;
-                                _that.callback('timeout');
-                            }
-                        }, 1500);
-                    }
+            // Password generator function
+            function populateform(length) {
+                length = parseInt(length, 10) || 12;
+                if (length < 4) length = 4;
+                if (length > 64) length = 64;
+                const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_-+=[]{}|;:,.<>?";
+                let retVal = "";
+                for (let i = 0, n = charset.length; i < length; ++i) {
+                    retVal += charset.charAt(Math.floor(Math.random() * n));
                 }
-                var PingModel = function(servers) {
-                    var self = this;
-                    var myServers = [];
-                    ko.utils.arrayForEach(servers, function(location) {
-                        myServers.push({
-                            name: location,
-                            status: ko.observable('unchecked')
-                        });
-                    });
-                    self.servers = ko.observableArray(myServers);
-                    ko.utils.arrayForEach(self.servers(), function(s) {
-                        s.status('checking');
-                        new ping(s.name, function(status, e) {
-                            s.status(status);
-                        });
-                    });
-                };
-                var komodel = new PingModel([
-                    'stroh.io',
-                    'jonstroh.net',
-                    'ourtrinity.org'
-                ]);
-                ko.applyBindings(komodel);
+                document.pgenerate.output.value = retVal;
+            }
 
-            }
-        </script>
-        <script type="text/javascript">
-            function refreshIframeTab3() {
-                var ifr = document.getElementsByName('tab3-interal')[0];
-                ifr.src = ifr.src;
-            }
-        </script>
-        <!--script script type="text/javascript">
-            window.setInterval("reloadIFrameTab6Auto();", 1800690);
-            function reloadIFrameTab6Auto() {
-              document.getElementById('tab6-internal').src = document.getElementById('tab6-internal').src
-            }
-        </script>
-        <script type="text/javascript">
-            function refreshIframeTab6() {
-              var ifr = document.getElementsByName('tab6-internal')[0];
-              ifr.src = ifr.src;
-            }
-        </script -->
-        <!-- script type="text/javascript">
-            window.onbeforeunload = function () {
-                return "Data from Search, Notes, other tabs will be reset to default if you leave the page, are you sure?";
+            // Map tabs to their DOM panel and default iframe URLs (if any)
+            const tabSettingsKey = "sx3-tab-settings";
+            const tabMap = {
+                Clock: {
+                    panel: "#tab1",
+                    isIframe: true,
+                    defaultUrl: "./clock.html",
+                },
+                Notepad: {
+                    panel: "#notes",
+                    isIframe: false,
+                },
+                IDE: {
+                    panel: "#tab2",
+                    isIframe: true,
+                    defaultUrl: "//dev.stroh.io/TOOLS/WYSIWYG/v4.html",
+                },
+                Stopwatch: {
+                    panel: "#tab3",
+                    isIframe: true,
+                    defaultUrl: "//dev.stroh.io/TOOLS/stopwatch/",
+                },
             };
-        </script -->
-        <!-- For winter time -->
-        <!-- script src="//cdnjs.cloudflare.com/ajax/libs/Snowstorm/20131208/snowstorm-min.js" >
-  </script -->
-  </div>
-</body>
-<!--/sse-->
+            const availablePanels = ["#notes", "#tab1", "#tab2", "#tab3", "#tab4", "#tab5", "#tab6", "#tab7", "#tab8", "#tab9"];
 
+            function getAvailablePanel(usedPanels) {
+                for (const panel of availablePanels) {
+                    if (!usedPanels.includes(panel) && panel !== "#notes") return panel;
+                }
+                let idx = 9;
+                while (true) {
+                    const panelId = "#tab" + idx;
+                    if (!usedPanels.includes(panelId) && !$(panelId).length) {
+                        $("<div>", { class: "panel", id: "tab" + idx })
+                            .append('<iframe src="https://" class="w-100" height="720"></iframe>')
+                            .appendTo(".container");
+                        return panelId;
+                    }
+                    idx++;
+                }
+            }
+
+            function renderTabEditor(settings) {
+                const $tbody = $("#tab-list");
+                $tbody.empty();
+
+                settings.forEach((tab, i) => {
+                    const isIframe = tab.isIframe;
+                    let labelInput, urlInput, removeBtn;
+
+                    if (tab.label === "Notepad" || tab.label === "Clock") {
+                        // Non-removable tabs get a readonly label + disabled remove button
+                        labelInput = `
+        <input
+          type="text"
+          class="form-control form-control-sm tab-label-input"
+          value="${tab.label}"
+          readonly
+          tabindex="-1"
+          style="background:#e9ecef;cursor:not-allowed;"
+        >
+      `;
+                        removeBtn = `
+        <button
+          class="remove-tab-btn"
+          disabled
+          title="Cannot remove this tab"
+        >
+          ✖
+        </button>
+      `;
+                    } else {
+                        // All other tabs are editable/removable
+                        labelInput = `
+        <input
+          type="text"
+          class="form-control form-control-sm tab-label-input"
+          value="${tab.label}"
+        >
+      `;
+                        removeBtn = `
+        <button
+          class="remove-tab-btn"
+          title="Remove this tab"
+        >
+          ✖
+        </button>
+      `;
+                    }
+
+                    // URL input is only for iframe-based tabs
+                    urlInput = isIframe
+                        ? `<input
+           type="url"
+           class="form-control form-control-sm tab-url-input"
+           value="${tab.url || ""}"
+           placeholder="${tab.defaultUrl || ""}"
+         >`
+                        : `<span class="text-muted small">N/A</span>`;
+
+                    const $tr = $(`
+      <tr
+        draggable="true"
+        data-index="${i}"
+        data-panel="${tab.panel}"
+      >
+        <td class="text-center">
+          <input
+            type="checkbox"
+            class="tab-visible"
+            ${tab.visible ? "checked" : ""}
+          >
+        </td>
+        <td>${labelInput}</td>
+        <td>${urlInput}</td>
+        <td class="text-center">${removeBtn}</td>
+      </tr>
+    `);
+
+                    $tbody.append($tr);
+                });
+            }
+
+            function loadTabSettings() {
+                const defaultTabs = [
+                    {
+                        label: "Clock",
+                        visible: true,
+                        url: tabMap.Clock.defaultUrl,
+                        isIframe: true,
+                        panel: "#tab1",
+                        defaultUrl: tabMap.Clock.defaultUrl,
+                    },
+                    {
+                        label: "Notepad",
+                        visible: true,
+                        url: "",
+                        isIframe: false,
+                        panel: "#notes",
+                    },
+                    {
+                        label: "IDE",
+                        visible: true,
+                        url: tabMap.IDE.defaultUrl,
+                        isIframe: true,
+                        panel: "#tab2",
+                        defaultUrl: tabMap.IDE.defaultUrl,
+                    },
+                    {
+                        label: "Stopwatch",
+                        visible: true,
+                        url: tabMap.Stopwatch.defaultUrl,
+                        isIframe: true,
+                        panel: "#tab3",
+                        defaultUrl: tabMap.Stopwatch.defaultUrl,
+                    },
+                    // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab4" },
+                    // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab5" },
+                    // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab6" },
+                    // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab7" },
+                    // { label: "#", visible: true, url: "#", isIframe: false, panel: "#tab8" },
+                    // { label: "#", visible: true, url: "#", isIframe: false, panel: "#tab9" },
+                    // { label: "#", visible: true, url: "#", isIframe: false, panel: "#tab10" },
+                ];
+                const saved = localStorage.getItem(tabSettingsKey);
+                const loaded = saved ? JSON.parse(saved) : defaultTabs;
+                loaded.forEach((tab) => {
+                    if (!tab.panel) {
+                        const info = tabMap[tab.label];
+                        if (info) {
+                            tab.panel = info.panel;
+                            tab.isIframe = !!info.isIframe;
+                            tab.defaultUrl = info.defaultUrl;
+                        }
+                    }
+                    if (tab.isIframe && tab.defaultUrl === undefined) {
+                        tab.defaultUrl = "//www.stroh.io/";
+                    }
+                });
+                return loaded;
+            }
+
+            function applyTabSettings(settings) {
+                $(".tab-links").empty();
+                settings.forEach((tab) => {
+                    if (tab.visible) {
+                        $(".tab-links").append(`<li class="nav-item"><a class="nav-link" data-target="${tab.panel}">${tab.label}</a></li>`);
+                    }
+                    if (tab.isIframe && $(tab.panel + " iframe").length) {
+                        const userUrl = (tab.url || "").trim();
+                        const src = userUrl && userUrl !== "http://" && userUrl !== "https://" ? userUrl : tab.defaultUrl || "";
+                        $(tab.panel + " iframe").attr("src", src);
+                    }
+                });
+            }
+
+            function enableTabEditorDragDrop() {
+                let draggedRow;
+                $("#tab-list").off("dragstart dragover dragleave drop");
+                $("#tab-list").on("dragstart", "tr", function () {
+                    draggedRow = this;
+                });
+                $("#tab-list").on("dragover", "tr", function (e) {
+                    e.preventDefault();
+                    $(this).css("border-top", "2px solid #000");
+                });
+                $("#tab-list").on("dragleave", "tr", function () {
+                    $(this).css("border-top", "none");
+                });
+                $("#tab-list").on("drop", "tr", function () {
+                    $(this).css("border-top", "none");
+                    if (draggedRow !== this) {
+                        const $dragged = $(draggedRow);
+                        const $drop = $(this);
+                        if ($dragged.index() < $drop.index()) {
+                            $drop.after($dragged);
+                        } else {
+                            $drop.before($dragged);
+                        }
+                    }
+                });
+            }
+
+            $("#edit-toggle").on("click", function () {
+                const $editor = $("#tabEditor");
+                const visible = $editor.is(":visible");
+                const settings = loadTabSettings();
+                renderTabEditor(settings);
+                enableTabEditorDragDrop();
+                $editor.toggle(!visible);
+            });
+
+            $("#add-tab-btn").on("click", function () {
+                let settings = [];
+                $("#tab-list tr").each(function () {
+                    const $tr = $(this);
+                    const label = $tr.find(".tab-label-input").val().trim();
+                    const visible = $tr.find(".tab-visible").is(":checked");
+                    const url = $tr.find(".tab-url-input").length ? $tr.find(".tab-url-input").val().trim() : "";
+                    const isIframe = $tr.find(".tab-url-input").length > 0;
+                    const defaultUrl = isIframe ? $tr.find(".tab-url-input").attr("placeholder") : "";
+                    const panel = $tr.data("panel") || (tabMap[label] && tabMap[label].panel) || "";
+                    settings.push({
+                        label,
+                        visible,
+                        url,
+                        isIframe,
+                        panel,
+                        defaultUrl,
+                    });
+                });
+                const usedPanels = settings.map((t) => t.panel);
+                const newPanel = getAvailablePanel(usedPanels);
+                const newTabIdx = settings.length + 1;
+                settings.push({
+                    label: "Tab " + newTabIdx,
+                    visible: true,
+                    url: "",
+                    isIframe: true,
+                    panel: newPanel,
+                    defaultUrl: "Enter URL here",
+                });
+                renderTabEditor(settings);
+                enableTabEditorDragDrop();
+            });
+
+            $("#tab-list").on("click", ".remove-tab-btn:not([disabled])", function () {
+                $(this).closest("tr").remove();
+            });
+
+            $("#save-tabs").on("click", function () {
+                const newSettings = [];
+                $("#tab-list tr").each(function () {
+                    const $tr = $(this);
+                    const label = $tr.find(".tab-label-input").val().trim();
+                    const visible = $tr.find(".tab-visible").is(":checked");
+                    const url = $tr.find(".tab-url-input").length ? $tr.find(".tab-url-input").val().trim() : "";
+                    const isIframe = $tr.find(".tab-url-input").length > 0;
+                    const defaultUrl = isIframe ? $tr.find(".tab-url-input").attr("placeholder") : "";
+                    let panel = $tr.data("panel");
+                    if (!panel) {
+                        panel = (tabMap[label] && tabMap[label].panel) || "";
+                        if (!panel) {
+                            const prev = loadTabSettings().find((t) => t.label === label);
+                            panel = prev ? prev.panel : "";
+                        }
+                    }
+                    if (!panel) {
+                        const usedPanels = newSettings.map((t) => t.panel);
+                        panel = getAvailablePanel(usedPanels);
+                    }
+                    newSettings.push({
+                        label,
+                        visible,
+                        url,
+                        isIframe,
+                        panel,
+                        defaultUrl,
+                    });
+                });
+                localStorage.setItem(tabSettingsKey, JSON.stringify(newSettings));
+                applyTabSettings(newSettings);
+                $("#tabEditor").hide();
+            });
+
+            $(function () {
+                $("#bing-search-btn").on("click", function () {
+                    const query = $("#dual-search-input").val().trim();
+                    if (query) {
+                        window.open("https://www.bing.com/copilotsearch?q=" + encodeURIComponent(query), "_blank");
+                    }
+                });
+                $("#ddg-search-btn").on("click", function () {
+                    const query = $("#dual-search-input").val().trim();
+                    if (query) {
+                        window.open("https://duckduckgo.com/?q=" + encodeURIComponent(query) + "&ia=web" + "&duckai=1", "_blank");
+                        // change '&ia=web' to '&ia=chat' for AI search
+                        // change '&duckai=1' to '&duckai=0' to re-enable the search bar on the results page
+                    }
+                });
+            });
+
+            $(document).ready(function () {
+                const settings = loadTabSettings();
+                applyTabSettings(settings);
+
+                const $note = $("#note");
+                const $copyBtn = $("#copy-notepad");
+                const $clearBtn = $("#clear-notepad");
+                const $copyMsg = $("#copy-success-msg");
+                const LS_KEY = "sx3-notes-content";
+                $note.val(localStorage.getItem(LS_KEY) || "");
+                updateLineDots();
+                $note.on("input", () => localStorage.setItem(LS_KEY, $note.val()));
+                $copyBtn.on("click", () => {
+                    $note.select();
+                    $note[0].setSelectionRange(0, 99999);
+                    document.execCommand("copy");
+                    $copyMsg.fadeIn(120, () => setTimeout(() => $copyMsg.fadeOut(300), 800));
+                });
+                $clearBtn.on("click", () => {
+                    if (confirm("Clear all notepad contents?")) {
+                        $note.val("");
+                        localStorage.removeItem(LS_KEY);
+                    }
+                });
+
+                $("#to-sticky-note")
+                    .off("click")
+                    .on("click", function () {
+                        const raw = $note.val();
+                        if (!raw.trim()) return;
+
+                        /* convert line-breaks before sending */
+                        const html = raw.replace(/\n/g, "<br>");
+                        createStickyNote(html, 100, 100, "256px", "256px", stickyBgSelect.value);
+
+                        $note.val("").trigger("input");
+                        localStorage.removeItem(LS_KEY);
+                    });
+
+                $(".tab-links").on("click", "a", function () {
+                    const target = $(this).data("target");
+                    const $panel = $(target);
+                    const isAlreadyActive = $panel.hasClass("active");
+                    $(".panel").removeClass("active");
+                    $(".tab-links a").removeClass("active");
+                    if (!isAlreadyActive) {
+                        $panel.addClass("active");
+                        $(this).addClass("active");
+                    }
+                });
+
+                const $firstTab = $(".tab-links a").first();
+                if ($firstTab.length) {
+                    $firstTab.trigger("click");
+                }
+
+                $("#capitalize-notepad").on("click", function () {
+                    const $note = $("#note");
+                    $note.val($note.val().toUpperCase());
+                    $note.trigger("input");
+                });
+            });
+
+            const lineDots = document.getElementById("line-dots");
+            const lineDotsInner = document.getElementById("line-dots-inner");
+            const note = document.getElementById("note"); // NEW – textarea handle
+            const copiedMsg = document.getElementById("copy-success-msg"); // NEW – correct span  // you already have this span
+            const greenbarBg = document.querySelector(".greenbar-bg");
+
+
+            /* ---------- line-dot helpers ---------- */
+            function updateLineDots() {
+                const lines = note.value.split("\n");
+                lineDotsInner.innerHTML = "";
+                // Setup mirror
+                const mirror = document.getElementById("notepad-mirror");
+                // Copy all style properties that affect wrapping
+                const cs = window.getComputedStyle(note);
+                mirror.style.width = note.offsetWidth + "px";
+                mirror.style.fontFamily = cs.fontFamily;
+                mirror.style.fontSize = cs.fontSize;
+                mirror.style.fontWeight = cs.fontWeight;
+                mirror.style.lineHeight = cs.lineHeight;
+                mirror.style.letterSpacing = cs.letterSpacing;
+                mirror.style.padding = cs.padding;
+                mirror.style.border = cs.border;
+                mirror.style.boxSizing = cs.boxSizing;
+                mirror.style.whiteSpace = "pre-wrap";
+                mirror.style.wordBreak = "break-word";
+                mirror.style.overflowWrap = "break-word";
+                // Find pixel value for a single row
+                const singleLineTest = document.createElement("div");
+                singleLineTest.style.display = "inline-block";
+                singleLineTest.style.fontFamily = cs.fontFamily;
+                singleLineTest.style.fontSize = cs.fontSize;
+                singleLineTest.style.fontWeight = cs.fontWeight;
+                singleLineTest.style.lineHeight = cs.lineHeight;
+                singleLineTest.textContent = "A";
+                mirror.appendChild(singleLineTest);
+                const baseLineHeightPx = singleLineTest.offsetHeight;
+                mirror.removeChild(singleLineTest);
+
+                lines.forEach((ln, i) => {
+                    // Prepare mirror for this line
+                    mirror.textContent = ln || " ";
+                    // Calculate how many rows this line takes visually
+                    const visualRows = Math.max(1, Math.round(mirror.offsetHeight / baseLineHeightPx));
+                    // Create dot
+                    const dot = document.createElement("div");
+                    dot.className = "line-dot";
+                    dot.style.height = (visualRows * baseLineHeightPx) + "px";
+                    if (ln.trim() === "") {
+                        dot.classList.add("blank");
+                        dot.innerHTML = "&nbsp;";
+                    } else {
+                        dot.textContent = "•";
+                        dot.title = `Copy line ${i + 1}`;
+                        dot.dataset.idx = i;
+                        dot.addEventListener("click", copyCurrentLine);
+                    }
+                    lineDotsInner.appendChild(dot);
+                });
+                syncScroll();
+            }
+
+            function copyCurrentLine(e) {
+                const idx = Number(e.currentTarget.dataset.idx);
+                const lines = note.value.split("\n");
+                const text = lines[idx] ?? "";
+                navigator.clipboard.writeText(text);
+                // Optionally flash a copied message here
+            }
+
+            function syncScroll() {
+                const y = note.scrollTop;
+                // Stripes scroll in both the dot column and the textarea bg
+                lineDots.style.backgroundPositionY = `-${y}px`;
+                greenbarBg.style.backgroundPositionY = `-${y}px`;
+                // Move the dots in sync
+                lineDotsInner.style.transform = `translateY(-${y}px)`;
+            }
+
+            note.addEventListener("input", updateLineDots);
+            note.addEventListener("scroll", syncScroll);
+            window.addEventListener("DOMContentLoaded", updateLineDots);
+
+            function flashCopied(msg = "Copied!") {
+                copiedMsg.textContent = msg;
+                copiedMsg.classList.remove("d-none");
+                setTimeout(() => copiedMsg.classList.add("d-none"), 1000);
+            }
+
+            // Sticky Notes Logic
+            const stickyPanel = document.getElementById("sticky-controls-panel");
+            const stickyToggle = document.getElementById("sticky-controls-toggle");
+            const stickyAddBtn = document.getElementById("add-sticky-note");
+            const stickyClearBtn = document.getElementById("clear-sticky-notes");
+            const stickyBgSelect = document.getElementById("sticky-background-select");
+            const STICKY_KEY = "sx3-sticky-notes";
+
+            stickyToggle.addEventListener("click", function () {
+                stickyPanel.style.display = stickyPanel.style.display === "block" ? "none" : "block";
+            });
+
+            function saveStickyNotes() {
+                const notes = [];
+                document.querySelectorAll(".sticky-note").forEach((note) => {
+                    notes.push({
+                        content: note.querySelector(".sticky-note-content").innerHTML,
+                        x: parseInt(note.style.left),
+                        y: parseInt(note.style.top),
+                        width: note.style.width,
+                        height: note.style.height,
+                        color: note.style.backgroundColor,
+                    });
+                });
+                localStorage.setItem(STICKY_KEY, JSON.stringify(notes));
+            }
+
+            function loadStickyNotes() {
+                document.querySelectorAll(".sticky-note").forEach((n) => n.remove());
+                const notes = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
+                notes.forEach((note) => createStickyNote(note.content, note.x || 100, note.y || 100, note.width || "200px", note.height || "200px", note.color || "#fff475"));
+            }
+
+            /* ========= Config / storage keys (keep or merge with your existing) ========= */
+            const ORG_KEY = "sx3-sticky-organized";
+            const STACK_ANCHORS_KEY = "sx3-sticky-stack-anchors"; // { [colorKey]: {x,y} }
+            const STACK_ORDER_KEY   = "sx3-sticky-stack-order";    // { [colorKey]: [noteId,...] }
+
+            let STICKY_ORGANIZED = false;
+            let stackDrag = null;
+
+            /* ========= Helpers ========= */
+            function colorKeyFor(el) {
+            return getComputedStyle(el).backgroundColor.replace(/\s+/g, "");
+            }
+            function getStackAnchors() {
+            try { return JSON.parse(localStorage.getItem(STACK_ANCHORS_KEY) || "{}"); } catch { return {}; }
+            }
+            function setStackAnchor(key, x, y) {
+            const a = getStackAnchors(); a[key] = { x, y };
+            localStorage.setItem(STACK_ANCHORS_KEY, JSON.stringify(a));
+            }
+            function getStackOrders() {
+            try { return JSON.parse(localStorage.getItem(STACK_ORDER_KEY) || "{}"); } catch { return {}; }
+            }
+            function setStackOrders(obj) {
+            localStorage.setItem(STACK_ORDER_KEY, JSON.stringify(obj));
+            }
+            function ensureNoteId(n) {
+            if (!n.dataset.noteId) {
+                // prefer an existing id if present
+                n.dataset.noteId = n.id || `sn-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
+            }
+            return n.dataset.noteId;
+            }
+            function getOrderedGroup(colorKey, nodes) {
+            // Merge persisted order with present notes
+            const orders = getStackOrders();
+            const present = nodes.map(n => ensureNoteId(n));
+            const saved = (orders[colorKey] || []).filter(id => present.includes(id));
+            const missing = present.filter(id => !saved.includes(id));
+            const mergedIds = [...saved, ...missing]; // new/unknown notes go on top
+            // Return [nodesInOrder]
+            const byId = new Map(nodes.map(n => [n.dataset.noteId, n]));
+            return mergedIds.map(id => byId.get(id)).filter(Boolean);
+            }
+            function bumpToTopInOrder(colorKey, noteEl) {
+            const orders = getStackOrders();
+            const id = ensureNoteId(noteEl);
+            const arr = (orders[colorKey] || []).filter(x => x !== id);
+            arr.push(id);
+            orders[colorKey] = arr;
+            setStackOrders(orders);
+            }
+
+            /* ========= Snapshot / Restore free layout (unchanged behavior) ========= */
+            function snapshotUserPositions() {
+            document.querySelectorAll(".sticky-note").forEach(n => {
+                ensureNoteId(n);
+                if (!n.dataset.userLeft) {
+                n.dataset.userLeft = n.style.left || "100px";
+                n.dataset.userTop  = n.style.top  || "100px";
+                n.dataset.userZ    = n.style.zIndex || "";
+                n.dataset.userTilt = n.style.getPropertyValue("--tilt") || "";
+                n.dataset.userXfrm = n.style.transform || "";
+                }
+            });
+            }
+            function restoreUserPositions() {
+            document.querySelectorAll(".sticky-note").forEach(n => {
+                if (n.dataset.userLeft) {
+                n.style.left = n.dataset.userLeft;
+                n.style.top  = n.dataset.userTop;
+                n.style.zIndex = n.dataset.userZ || "";
+                n.classList.remove("sticky-stacked");
+                n.style.removeProperty("--tilt");
+                n.style.transform = n.dataset.userXfrm || "";
+                }
+            });
+            }
+
+            /* ========= Layout constants ========= */
+            const margin = 16, columnGap = 24, stackGap = 20, peek = 28, maxTilt = 4;
+
+            /* ========= Re-layout a single stack at known or inferred anchor ========= */
+            function relayoutSingleStack(colorKey, anchorX = null, anchorY = null) {
+            const group = Array.from(document.querySelectorAll(".sticky-note"))
+                .filter(n => colorKeyFor(n) === colorKey);
+
+            if (!group.length) return;
+
+            const ordered = getOrderedGroup(colorKey, group);
+
+            // infer anchor if not given
+            if (anchorX == null || anchorY == null) {
+                const xs = ordered.map(n => parseInt(n.style.left || 0));
+                const ys = ordered.map(n => parseInt(n.style.top  || 0));
+                anchorX = Math.min(...xs); anchorY = Math.min(...ys);
+            }
+
+            ordered.forEach((n, i) => {
+                n.style.left = `${anchorX}px`;
+                n.style.top  = `${Math.round(anchorY + i * peek)}px`;
+                const tilt = ((i % 2 === 0) ? -1 : 1) * (2 + Math.random() * (maxTilt - 2));
+                n.classList.add("sticky-stacked");
+                n.style.setProperty("--tilt", `${tilt}deg`);
+                n.style.zIndex = String(12000 + i); // topmost has the highest i
+            });
+            }
+
+            /* ========= Organized layout for all stacks ========= */
+            function applyOrganizedLayout(side = "right") {
+            const notes = Array.from(document.querySelectorAll(".sticky-note"));
+            if (!notes.length) return;
+
+            const anchors = getStackAnchors();
+            const widest = Math.max(...notes.map(n => n.getBoundingClientRect().width));
+            const viewportW = window.innerWidth, viewportH = window.innerHeight;
+
+            let colX = side === "right" ? Math.max(margin, Math.round(viewportW - margin - widest)) : margin;
+            let y = margin;
+
+            // group by color
+            const groups = new Map();
+            for (const n of notes) {
+                const key = colorKeyFor(n);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(n);
+            }
+
+            for (const [key, groupNotes] of Array.from(groups.entries()).sort((a,b)=>a[0].localeCompare(b[0]))) {
+                // default stack height to plan docking
+                const tallest = Math.max(...groupNotes.map(n => n.getBoundingClientRect().height)) || 200;
+                const needed = tallest + (groupNotes.length - 1) * peek;
+
+                let anchorX, anchorY;
+                if (anchors[key]) {
+                ({ x: anchorX, y: anchorY } = anchors[key]);
+                } else {
+                if (y + needed > viewportH - margin) {
+                    colX += (side === "right" ? -(widest + columnGap) : (widest + columnGap));
+                    y = margin;
+                }
+                anchorX = colX; anchorY = y; y += needed + stackGap;
+                }
+
+                // Lay out this one stack using its saved order (or a merged default)
+                relayoutSingleStack(key, anchorX, anchorY);
+            }
+            }
+
+            /* ========= Toggle wiring (same as before) ========= */
+            const orgToggle = document.getElementById("toggle-sticky-organization");
+            orgToggle?.addEventListener("change", (e) => {
+            if (e.target.checked) {
+                snapshotUserPositions();
+                STICKY_ORGANIZED = true;
+                localStorage.setItem(ORG_KEY, "1");
+                document.body.classList.add("sticky-organized");
+                applyOrganizedLayout("right");
+            } else {
+                STICKY_ORGANIZED = false;
+                localStorage.setItem(ORG_KEY, "0");
+                document.body.classList.remove("sticky-organized");
+                restoreUserPositions();
+                if (typeof saveStickyNotes === "function") saveStickyNotes();
+            }
+            });
+
+            /* ========= Add-note while organized ========= */
+            document.getElementById("add-sticky-note")?.addEventListener("click", () => {
+            if (STICKY_ORGANIZED) {
+                // after your note is created, we’ll absorb it into the order on next layout
+                snapshotUserPositions();
+                applyOrganizedLayout("right");
+            }
+            });
+
+            /* ========= Re-apply on load if left on ========= */
+            window.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem(ORG_KEY) === "1") {
+                orgToggle && (orgToggle.checked = true);
+                STICKY_ORGANIZED = true;
+                document.body.classList.add("sticky-organized");
+                snapshotUserPositions();
+                applyOrganizedLayout("right");
+            }
+            });
+
+            /* ========= Drag the whole stack (unchanged)… but promote clicked note first ========= */
+            document.addEventListener("mousedown", (e) => {
+            if (!STICKY_ORGANIZED) return;
+            const note = e.target.closest(".sticky-note");
+            if (!note) return;
+
+            const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
+            const corner = 37;
+            const isResizeCorner = (e.offsetX > note.clientWidth - corner && e.offsetY > note.clientHeight - corner);
+            if (isControl || isResizeCorner) return;
+
+            const key = colorKeyFor(note);
+
+            // NEW: pop the clicked note to the top of its stack and re-layout
+            bumpToTopInOrder(key, note);
+            relayoutSingleStack(key);
+
+            // Now start stack drag using the updated layout
+            const group = Array.from(document.querySelectorAll(".sticky-note"))
+                .filter(n => colorKeyFor(n) === key);
+            const lefts = group.map(n => parseInt(n.style.left || 0));
+            const tops  = group.map(n => parseInt(n.style.top  || 0));
+            const anchorX = Math.min(...lefts);
+            const anchorY = Math.min(...tops);
+
+            const offsets = group.map(n => ({
+                el: n,
+                dx: (parseInt(n.style.left || 0) - anchorX),
+                dy: (parseInt(n.style.top  || 0) - anchorY)
+            }));
+
+            stackDrag = { key, startX: e.clientX, startY: e.clientY, anchorX, anchorY, offsets };
+            document.addEventListener("mousemove", onStackMove);
+            document.addEventListener("mouseup", onStackUp, { once: true });
+            e.preventDefault();
+            });
+
+            function onStackMove(e) {
+            if (!stackDrag) return;
+            const dx = e.clientX - stackDrag.startX;
+            const dy = e.clientY - stackDrag.startY;
+            const newX = Math.round(stackDrag.anchorX + dx);
+            const newY = Math.round(stackDrag.anchorY + dy);
+
+            stackDrag.offsets.forEach(({ el, dx, dy }) => {
+                el.style.left = `${newX + dx}px`;
+                el.style.top  = `${newY + dy}px`;
+            });
+            }
+
+            function onStackUp(e) {
+            if (!stackDrag) return;
+            const dx = e.clientX - stackDrag.startX;
+            const dy = e.clientY - stackDrag.startY;
+            const newX = Math.round(stackDrag.anchorX + dx);
+            const newY = Math.round(stackDrag.anchorY + dy);
+
+            setStackAnchor(stackDrag.key, newX, newY); // remember this stack’s dock/anchor
+            document.removeEventListener("mousemove", onStackMove);
+            stackDrag = null;
+            }
+
+            /* ========= Promote-on-click even without dragging (nice UX) ========= */
+            document.addEventListener("click", (e) => {
+            if (!STICKY_ORGANIZED) return;
+            const note = e.target.closest(".sticky-note");
+            if (!note) return;
+
+            const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
+            if (isControl) return;
+
+            const key = colorKeyFor(note);
+            bumpToTopInOrder(key, note);
+            relayoutSingleStack(key); // keeps peek and tilt while making this note topmost
+            });
+
+            /********************************************************************
+             * createStickyNote
+             * ------------------------------------------------------------------
+             * content  : string  – raw text with \n’s  (import handles <br> fine)
+             * x, y     : number  – initial coordinates (px)
+             * width    : string  – e.g. "200px"
+             * height   : string  – e.g. "200px"
+             * color    : string  – hex or css color
+             ********************************************************************/
+            function createStickyNote(content = "", x = 100, y = 100, width = "200px", height = "200px", color = "#fff475") {
+                /* convert \n → <br> only if no <br> yet */
+                const htmlContent = typeof content === "string" && !content.includes("<br") ? content.replace(/\n/g, "<br>") : content;
+
+                /* ── shell ── */
+                const note = document.createElement("div");
+                note.className = "sticky-note";
+                Object.assign(note.style, {
+                    left: x + "px",
+                    top: y + "px",
+                    width,
+                    height,
+                    backgroundColor: color,
+                    resize: "both", // assumes CSS has .sticky-note { position:absolute; }
+                });
+
+                /* ── editable body ── */
+                const body = document.createElement("div");
+                body.className = "sticky-note-content";
+                body.contentEditable = true;
+                body.innerHTML = htmlContent;
+
+                /* ── controls row ── */
+                const controls = document.createElement("div");
+                controls.className = "sticky-note-controls";
+
+                const btnCopy = document.createElement("button");
+                btnCopy.textContent = "📋";
+                btnCopy.title = "Copy to clipboard";
+                btnCopy.onclick = () => navigator.clipboard.writeText(body.innerText);
+
+                const btnToPad = document.createElement("button");
+                btnToPad.textContent = "↩️";
+                btnToPad.title = "Send to Notepad & delete";
+                btnToPad.onclick = () => {
+                    const txt = body.innerText.trimEnd();
+                    if (txt) {
+                        const $pad = $("#note");
+                        const existing = $pad.val().trimEnd();
+                        $pad.val(existing ? existing + "\n" + txt : txt).trigger("input");
+                        if (typeof updateLineDots === "function") updateLineDots();
+                    }
+                    note.remove();
+                    saveStickyNotes();
+                };
+
+                const btnDel = document.createElement("button");
+                btnDel.textContent = "🗑️";
+                btnDel.title = "Delete sticky";
+                btnDel.onclick = () => {
+                    note.remove();
+                    saveStickyNotes();
+                };
+
+                controls.append(btnCopy, btnToPad, btnDel);
+                note.append(body, controls);
+                document.body.appendChild(note);
+
+                /* ── drag-to-move (while preserving resize) ── */
+                let offsetX = 0,
+                    offsetY = 0,
+                    isDragging = false;
+
+                note.addEventListener("mousedown", (e) => {
+                    /* ignore edits, controls, and the bottom-right resize grip */
+                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
+                    /* || e.target.closest(".sticky-note-controls"); */
+
+                    const isResizeCorner = (() => {
+                        const corner = 37; // px
+                        return e.offsetX > note.clientWidth - corner && e.offsetY > note.clientHeight - corner;
+                    })();
+
+                    if (isControl || isResizeCorner) return; // let browser handle default
+
+                    isDragging = true;
+                    note.classList.add("dragging");
+                    note.style.zIndex = 12001;
+
+                    offsetX = e.offsetX;
+                    offsetY = e.offsetY;
+
+                    const onMove = (ev) => {
+                        note.style.left = ev.pageX - offsetX + "px";
+                        note.style.top = ev.pageY - offsetY + "px";
+                    };
+                    const onUp = () => {
+                        isDragging = false;
+                        note.classList.remove("dragging");
+                        note.style.zIndex = 12000;
+                        document.removeEventListener("mousemove", onMove);
+                        document.removeEventListener("mouseup", onUp);
+                        saveStickyNotes(); // persist new coords
+                    };
+
+                    document.addEventListener("mousemove", onMove);
+                    document.addEventListener("mouseup", onUp);
+                });
+
+                /* save edits, resizes, clicks that finish without drag */
+                body.addEventListener("input", saveStickyNotes);
+                note.addEventListener("mouseup", () => {
+                    if (!isDragging) saveStickyNotes();
+                });
+                note.addEventListener("mouseleave", () => {
+                    if (!isDragging) saveStickyNotes();
+                });
+
+                /* initial persist */
+                saveStickyNotes();
+            }
+
+            /* keep dot column scrolled with the textarea */
+            function syncScroll() {
+                const y = note.scrollTop;
+                document.getElementById("line-dots").style.backgroundPositionY = `-${y}px`;
+                document.querySelector(".greenbar-bg").style.backgroundPositionY = `-${y}px`;
+                document.getElementById("line-dots-inner").style.transform = `translateY(-${y}px)`;
+            }
+
+            note.addEventListener("scroll", syncScroll);
+
+
+            stickyAddBtn.addEventListener("click", function () {
+                createStickyNote("", 100, 100, "200px", "200px", stickyBgSelect.value);
+                saveStickyNotes();
+            });
+
+            stickyClearBtn.addEventListener("click", function () {
+                if (confirm("Clear all sticky notes?")) {
+                    document.querySelectorAll(".sticky-note").forEach((n) => n.remove());
+                    localStorage.removeItem(STICKY_KEY);
+                }
+            });
+
+            note.addEventListener("input", updateLineDots);
+            note.addEventListener("scroll", syncScroll);
+            note.addEventListener("scroll", syncScroll);
+            window.addEventListener("DOMContentLoaded", updateLineDots);
+            window.addEventListener("resize", updateLineDots);
+
+            // On load, render sticky notes
+            loadStickyNotes();
+
+            // --- Sticky Notes Search Integration ---
+            document.getElementById("dual-search-input").addEventListener("input", function (e) {
+                const query = e.target.value.trim().toLowerCase();
+                document.querySelectorAll(".sticky-note").forEach((note) => {
+                    const content = note.querySelector(".sticky-note-content").innerText.toLowerCase();
+                    if (query.length > 0 && !content.includes(query)) {
+                        note.classList.add("sticky-note-dim");
+                    } else {
+                        note.classList.remove("sticky-note-dim");
+                    }
+                });
+            });
+
+            // --- Export Sticky Notes ---
+            document.getElementById("export-sticky-notes").addEventListener("click", function () {
+                const notes = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
+                const blob = new Blob([JSON.stringify(notes, null, 2)], {
+                    type: "application/json",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "sticky-notes-export.json";
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+            });
+
+            // --- Import Sticky Notes ---
+            document.getElementById("import-sticky-notes").addEventListener("click", function () {
+                document.getElementById("import-sticky-file").click();
+            });
+
+            document.getElementById("import-sticky-file").addEventListener("change", function (e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    try {
+                        const importedNotes = JSON.parse(evt.target.result);
+                        if (!Array.isArray(importedNotes)) throw "Invalid format";
+                        // Merge: load existing, append imported, save all
+                        const existing = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
+                        const merged = existing.concat(importedNotes);
+                        localStorage.setItem(STICKY_KEY, JSON.stringify(merged));
+                        loadStickyNotes();
+                        alert("Sticky notes imported! 🚀");
+                    } catch (err) {
+                        alert("Failed to import sticky notes: " + err);
+                    }
+                    e.target.value = ""; // Reset file input
+                };
+                reader.readAsText(file);
+            });
+        </script>
+        <script src="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Matomo -->
+        <script>
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.stroh.io"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var u="//analytics.stroh.io/";
+            _paq.push(['setTrackerUrl', u+'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+        // Confetti background - unchanged!
+            function drawConfetti() {
+                const svg = document.querySelector(".confetti");
+                svg.innerHTML = "";
+                const shapes = [
+                    '<circle cx="12" cy="12" r="7" fill="#31dfef"/>',
+                    '<rect x="0" y="0" width="18" height="7" rx="3" fill="#f6c8f0" transform="rotate(20 9 3.5)"/>',
+                    '<path d="M5 19c3-5 7 2 11-3" stroke="#7a77ff" stroke-width="3" fill="none"/>',
+                    '<polygon points="0,10 6,0 12,10" fill="#f6c8f0"/>',
+                    '<ellipse cx="15" cy="3" rx="7" ry="3" fill="#5ef1e7"/>',
+                ];
+                for (let i = 0; i < 24; ++i) {
+                    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    const rot = Math.random() * 360;
+                    g.setAttribute("transform", `translate(${x},${y}) rotate(${rot}) scale(${0.7 + Math.random()})`);
+                    g.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+                    svg.appendChild(g);
+                }
+            }
+            window.addEventListener("resize", drawConfetti);
+            drawConfetti();
+        </script>
+        <noscript><p><img src="//analytics.stroh.io/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+        <!-- End Matomo Code -->
+    </body>
 </html>
