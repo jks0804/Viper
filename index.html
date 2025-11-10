@@ -801,11 +801,14 @@
                     </div>
                 </div>
 
-                <div class="form-check form-switch mt-3 pt-3" style="border-top: 1px solid #444;">
-                    <input class="form-check-input" type="checkbox" id="toggle-dark-mode" />
-                    <label class="form-check-label" for="toggle-dark-mode">Enable Dark Mode</label>
+                <div class="mt-3 pt-3" style="border-top: 1px solid #444;">
+                    <label for="theme-select" class="form-label" style="margin-bottom: 0.25rem;">Theme</label>
+                    <select class="form-select form-select-sm" id="theme-select" style="background-color: #333; color: #fff; border-color: #555;">
+                        <option value="system">System</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
                 </div>
-
                 <div class="form-check form-switch mt-2">
                     <input class="form-check-input" type="checkbox" id="toggle-top-bar" />
                     <label class="form-check-label" for="toggle-top-bar">Hide Top Bar</label>
@@ -1452,29 +1455,50 @@
                 currentLocation = localStorage.getItem(WEATHER_LOCATION_KEY) || "";
                 $("#weather-location-input").val(currentLocation);
 
-                // --- NEW DARK MODE INIT ---
-                const DARK_MODE_KEY = "work-hub-dark-mode";
-                let darkModeEnabled = localStorage.getItem(DARK_MODE_KEY) === "1";
+                // --- START: NEW THEME (System/Light/Dark) INIT ---
+                const THEME_KEY = "sx3-theme"; // New key
+                const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
-                // 1. Apply on load
-                if (darkModeEnabled) {
-                    document.body.classList.add("dark-mode");
-                }
-                // 2. Set toggle state
-                $("#toggle-dark-mode").prop("checked", darkModeEnabled);
-
-                // 3. Add listener
-                $("#toggle-dark-mode").on("change", function () {
-                    darkModeEnabled = $(this).is(":checked");
-                    if (darkModeEnabled) {
+                // Main function to apply the theme
+                function applyTheme(theme) {
+                    if (theme === "dark") {
                         document.body.classList.add("dark-mode");
-                        localStorage.setItem(DARK_MODE_KEY, "1");
-                    } else {
+                    } else if (theme === "light") {
                         document.body.classList.remove("dark-mode");
-                        localStorage.setItem(DARK_MODE_KEY, "0");
+                    } else {
+                        // "system"
+                        if (prefersDarkScheme.matches) {
+                            document.body.classList.add("dark-mode");
+                        } else {
+                            document.body.classList.remove("dark-mode");
+                        }
+                    }
+                }
+
+                // 1. Get saved theme from localStorage (default to "system")
+                let currentTheme = localStorage.getItem(THEME_KEY) || "system";
+
+                // 2. Set the dropdown to match the saved theme
+                $("#theme-select").val(currentTheme);
+
+                // 3. Apply the theme on initial page load
+                applyTheme(currentTheme);
+
+                // 4. Listen for changes on the dropdown
+                $("#theme-select").on("change", function () {
+                    const newTheme = $(this).val();
+                    localStorage.setItem(THEME_KEY, newTheme);
+                    applyTheme(newTheme);
+                });
+
+                // 5. Listen for changes in the OS theme (for "System" setting)
+                prefersDarkScheme.addEventListener("change", function () {
+                    let savedTheme = localStorage.getItem(THEME_KEY) || "system";
+                    if (savedTheme === "system") {
+                        applyTheme("system");
                     }
                 });
-                // --- END NEW DARK MODE INIT ---
+                // --- END: NEW THEME INIT ---
 
                 // --- Top Bar Toggle Init ---
                 const KEY = "sx3-top-bar-hidden";
@@ -1498,7 +1522,6 @@
                         localStorage.setItem(KEY, checked ? "1" : "0");
                         $topBar.toggleClass("top-bar-hidden", checked);
 
-                        // --- START: MODIFIED LOGIC ---
                         // This logic is duplicated in the 'change' event, but it's safe to run here too
                         if (checked) {
                             $("#inline-weather").hide(); // Bar is hidden, hide weather
@@ -1506,7 +1529,6 @@
                             // Bar is visible and user wants weather
                             initWeather();
                         }
-                        // --- END: MODIFIED LOGIC ---
                     } catch (e) {
                         console.warn("Top bar persistence failed:", e);
                     }
@@ -1520,7 +1542,6 @@
                         localStorage.setItem(KEY, checked ? "1" : "0");
                         $topBar.toggleClass("top-bar-hidden", checked);
 
-                        // --- START: NEW LOGIC ---
                         if (checked) {
                             // Bar is now HIDDEN. Stop weather.
                             $("#inline-weather").hide();
@@ -1531,7 +1552,6 @@
                                 initWeather();
                             }
                         }
-                        // --- END: NEW LOGIC ---
                     } catch (e) {
                         console.warn("Top bar toggle failed:", e);
                     }
@@ -1551,7 +1571,6 @@
                 updateInlineClock();
                 setInterval(updateInlineClock, 1000);
 
-                // --- START: MODIFIED WEATHER INIT ---
                 // Init weather if toggled on AND top bar is not hidden
                 if (showWeather && !topBarIsHidden) {
                     initWeather();
@@ -1560,7 +1579,6 @@
                     // User wants weather, but bar is hidden. Just show the options in the editor.
                     $("#weather-options").show();
                 }
-                // --- END: MODIFIED WEATHER INIT ---
 
                 // Clock/Weather Setting Listeners
                 $("#toggle-24h").on("change", function () {
@@ -1569,7 +1587,6 @@
                     updateInlineClock(); // Update immediately
                 });
 
-                // --- START: MODIFIED WEATHER TOGGLE ---
                 $("#toggle-weather").on("change", function () {
                     showWeather = $(this).is(":checked");
                     localStorage.setItem(WEATHER_SHOW_KEY, showWeather ? "1" : "0");
@@ -1590,7 +1607,6 @@
                         $("#weather-options").hide();
                     }
                 });
-                // --- END: MODIFIED WEATHER TOGGLE ---
 
                 // New listener for temp unit
                 $("#toggle-temp-unit").on("change", function () {
@@ -2160,7 +2176,7 @@
                  * content  : string  – raw text with \n’s  (import handles <br> fine)
                  * x, y     : number  – initial coordinates (px)
                  * width    : string  – e.g. "200px"
-                 * height   : string  – e.g. "2CSSpx"
+                 * height   : string  – e.g. "200px"
                  * color    : string  – hex or css color
                  ********************************************************************/
                 function createStickyNote(content = "", x = 100, y = 100, width = "200px", height = "200px", color = "#fff475") {
@@ -2373,7 +2389,7 @@
                     g = d.createElement("script"),
                     s = d.getElementsByTagName("script")[0];
                 g.async = true;
-                g.src = u + "matomo.js";
+                g.src = u + "matHatmomo.js";
                 s.parentNode.insertBefore(g, s);
             })();
         </script>
