@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <title>STROH HUB</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="theme-color" content="#293a4a">
+        <meta name="theme-color" content="#114c3b">
         <meta name="robots" content="noindex, nofollow">
         <meta name="googlebot" content="noindex, nofollow">
         <link href="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -31,6 +31,23 @@
                 margin: 0;
                 min-height: 100vh;
                 overflow-x: hidden;
+            }
+            body::after{
+                content: "";
+                position: fixed;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                z-index: -1;                 /* above confetti, below everything else */
+                pointer-events: none;
+
+                background-image: var(--bg-logo-url);
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: var(--bg-logo-size);
+
+                opacity: var(--bg-logo-opacity);
+                mix-blend-mode: var(--bg-logo-blend); /* optional flavor */
             }
             body.sticky-organized .sticky-note { 
                 cursor: grab; 
@@ -299,6 +316,7 @@
             }
             /* ─── Vintage green-bar paper + aligned tractor-feed dots ─── */
             :root {
+                --stripe-h: 1.75em;
                 --row-h: 1.741em; /* 1 text line = 1 stripe  */
                 --dot-d: 0.28em; /* “copy-dot” diameter      */
                 --dot-inset: 0.6em; /* distance from the edge   */
@@ -374,11 +392,11 @@
                 margin-left: 0.5rem;
                 display: none;
             }
-            
             :root {
-                --stripe-h: 1.75em;
-                --dot-d: 0.28em;
-                --dot-inset: 0.6em;
+                --bg-logo-url: url("//assets.stroh.io/img/logo.svg");
+                --bg-logo-size: min(60vw, 666px);  /* scale as you like */
+                --bg-logo-opacity: 0.12;           /* subtle is classy */
+                --bg-logo-blend: normal;           /* try 'screen' or 'overlay' if you want */
             }
             .greenbar-notepad-wrap {
                 z-index: 1;
@@ -475,7 +493,7 @@
                             Bing Copilot
                         </button>
                         <button class="btn btn-warning" id="ddg-search-btn" type="button">
-                            Duck.AI Search
+                            DDG Search
                         </button>
                     </div>
                 </div>
@@ -495,10 +513,10 @@
             </div>
             <div class="panel" id="notes">
                 <div class="notepad-controls mb-2">
-                    <button type="button" id="copy-notepad" class="btn btn-success">📋 Copy</button>
-                    <button type="button" id="to-sticky-note" class="btn btn-warning">📝 To Sticky</button>
-                    <button type="button" id="capitalize-notepad" class="btn btn-info">⬆️ All Caps</button>
-                    <button type="button" id="clear-notepad" class="btn btn-danger">🗑️ Clear</button>
+                    <button type="button" id="copy-notepad" class="btn btn-outline-success">📋 Copy</button>
+                    <button type="button" id="to-sticky-note" class="btn btn-outline-warning">📝 To Sticky</button>
+                    <button type="button" id="capitalize-notepad" class="btn btn-outline-info" aria-pressed="false" title="Toggle automatic ALL CAPS">⬆️ All Caps</button>
+                    <button type="button" id="clear-notepad" class="btn btn-outline-danger">🗑️ Clear</button>
                     <span class="copy-success" id="copy-success-msg">Copied!</span>
                 </div>
                 <div class="notepad-container" style="height:700px;">
@@ -526,13 +544,13 @@
             "></div>
             </div>
             <div class="panel" id="tab2">
-                <iframe src="//dev.stroh.io/TOOLS/WYSIWYG/v4.html" class="w-100" height="720"></iframe>
+                <iframe src="//projects.stroh.io/TOOLS/TODO/" class="w-100" height="720"></iframe>
             </div>
             <div class="panel" id="tab3">
-                <iframe src="//dev.stroh.io/TOOLS/stopwatch/index.html" class="w-100" height="720"></iframe>
+                <iframe src="//projects.stroh.io/TOOLS/stopwatch/" class="w-100" height="720"></iframe>
             </div>
             <div class="panel" id="tab4">
-                <iframe src="" class="w-100" height="720"></iframe>
+                <iframe src="//projects.stroh.io/TOOLS/WYSIWYG/" class="w-100" height="720"></iframe>
             </div>
             <div class="panel" id="tab5">
                 <iframe src="" class="w-100" height="720"></iframe>
@@ -606,7 +624,7 @@
                 <button type="button" id="import-sticky-notes" title="Import Sticky Notes">
                     📂 Import
                 </button>
-                <input type="file" id="import-sticky-file" accept="application/json" style="display: none;" />
+                <input type="file" id="import-sticky-file" accept="application/json" style="display: none;">
             </div>
             <label id="organize-toggle-wrap" title="Group by color and dock">
                 <input type="checkbox" id="toggle-sticky-organization">
@@ -627,29 +645,93 @@
                     retVal += charset.charAt(Math.floor(Math.random() * n));
                 }
                 document.pgenerate.output.value = retVal;
+
+                // --- Auto-copy to clipboard (modern API + fallback) ---
+                (function copyText(text){
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        navigator.clipboard.writeText(text).then(function(){
+                            _pwCopyFeedback(true);
+                        }).catch(function(){
+                            try {
+                                const ta = document.createElement('textarea');
+                                ta.value = text;
+                                ta.style.position = 'fixed';
+                                ta.style.left = '-9999px';
+                                document.body.appendChild(ta);
+                                ta.focus();
+                                ta.select();
+                                document.execCommand('copy');
+                                document.body.removeChild(ta);
+                                _pwCopyFeedback(true);
+                            } catch (e) {
+                                _pwCopyFeedback(false);
+                            }
+                        });
+                    } else {
+                        try {
+                            const ta = document.createElement('textarea');
+                            ta.value = text;
+                            ta.style.position = 'fixed';
+                            ta.style.left = '-9999px';
+                            document.body.appendChild(ta);
+                            ta.focus();
+                            ta.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(ta);
+                            _pwCopyFeedback(true);
+                        } catch (e) {
+                            _pwCopyFeedback(false);
+                        }
+                    }
+                })(retVal);
+
+                return retVal;
+            }
+
+            // helper to show quick feedback by changing button text briefly
+            function _pwCopyFeedback(success) {
+                try {
+                    const form = document.forms['pgenerate'];
+                    const btn = form ? form.querySelector('button[type="button"]') : null;
+                    if (!btn) return;
+                    const orig = btn.innerText;
+                    btn.innerText = success ? 'Copied!' : 'Copy failed';
+                    btn.classList.add(success ? 'btn-success' : 'btn-danger');
+                    setTimeout(function(){
+                        btn.classList.remove('btn-success','btn-danger');
+                        btn.innerText = orig;
+                    }, 1400);
+                } catch (e) {
+                    // noop
+                }
             }
 
             // Map tabs to their DOM panel and default iframe URLs (if any)
             const tabSettingsKey = "sx3-tab-settings";
             const tabMap = {
+                Notepad: {
+                    panel: "#notes",
+                    isIframe: false,
+                },
                 Clock: {
                     panel: "#tab1",
                     isIframe: true,
                     defaultUrl: "./clock.html",
                 },
-                Notepad: {
-                    panel: "#notes",
-                    isIframe: false,
-                },
-                IDE: {
+                Tasks: {
                     panel: "#tab2",
                     isIframe: true,
-                    defaultUrl: "//dev.stroh.io/TOOLS/WYSIWYG/v4.html",
+                    defaultUrl: "//projects.stroh.io/TOOLS/TODO/",
                 },
                 Stopwatch: {
                     panel: "#tab3",
                     isIframe: true,
-                    defaultUrl: "//dev.stroh.io/TOOLS/stopwatch/",
+                    defaultUrl: "//projects.stroh.io/TOOLS/stopwatch/",
+                },
+                IDE: {
+                    panel: "#tab4",
+                    isIframe: true,
+                    defaultUrl: "//projects.stroh.io/TOOLS/WYSIWYG/",
                 },
             };
             const availablePanels = ["#notes", "#tab1", "#tab2", "#tab3", "#tab4", "#tab5", "#tab6", "#tab7", "#tab8", "#tab9"];
@@ -770,12 +852,12 @@
                         panel: "#notes",
                     },
                     {
-                        label: "IDE",
+                        label: "Tasks",
                         visible: true,
-                        url: tabMap.IDE.defaultUrl,
+                        url: tabMap.Tasks.defaultUrl,
                         isIframe: true,
                         panel: "#tab2",
-                        defaultUrl: tabMap.IDE.defaultUrl,
+                        defaultUrl: tabMap.Tasks.defaultUrl,
                     },
                     {
                         label: "Stopwatch",
@@ -785,7 +867,14 @@
                         panel: "#tab3",
                         defaultUrl: tabMap.Stopwatch.defaultUrl,
                     },
-                    // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab4" },
+                    {
+                        label: "IDE",
+                        visible: true,
+                        url: tabMap.IDE.defaultUrl,
+                        isIframe: true,
+                        panel: "#tab4",
+                        defaultUrl: tabMap.IDE.defaultUrl,
+                    },
                     // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab5" },
                     // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab6" },
                     // { label: "#", visible: true, url: "#", isIframe: true, panel: "#tab7" },
@@ -805,7 +894,7 @@
                         }
                     }
                     if (tab.isIframe && tab.defaultUrl === undefined) {
-                        tab.defaultUrl = "//www.stroh.io/";
+                        tab.defaultUrl = "//stroh.io/";
                     }
                 });
                 return loaded;
@@ -937,16 +1026,19 @@
             $(function () {
                 $("#bing-search-btn").on("click", function () {
                     const query = $("#dual-search-input").val().trim();
+
                     if (query) {
-                        window.open("https://www.bing.com/copilotsearch?q=" + encodeURIComponent(query), "_blank");
+                        const bingSearchUrl = "//www.bing.com/copilotsearch?q=" + encodeURIComponent(query);
+
+                        window.open(bingSearchUrl, "_blank");
                     }
                 });
                 $("#ddg-search-btn").on("click", function () {
                     const query = $("#dual-search-input").val().trim();
                     if (query) {
-                        window.open("https://duckduckgo.com/?q=" + encodeURIComponent(query) + "&ia=web" + "&duckai=1", "_blank");
-                        // change '&ia=web' to '&ia=chat' for AI search
-                        // change '&duckai=1' to '&duckai=0' to re-enable the search bar on the results page
+                        const duckSearchUrl = "//duckduckgo.com/?q=" + encodeURIComponent(query);
+
+                        window.open(duckSearchUrl, "&ia=web" + "&duckai=1", "_blank");
                     }
                 });
             });
@@ -1007,11 +1099,93 @@
                     $firstTab.trigger("click");
                 }
 
-                $("#capitalize-notepad").on("click", function () {
-                    const $note = $("#note");
-                    $note.val($note.val().toUpperCase());
-                    $note.trigger("input");
+                // --- All-Caps TOGGLE + auto-capitalize logic ---
+                (function () {
+                const CAPS_LS_KEY = "sx3-notes-allcaps";
+                const $capBtn = $("#capitalize-notepad");
+                const noteEl = document.getElementById("note");
+
+                // Read saved state
+                let capsEnabled = localStorage.getItem(CAPS_LS_KEY) === "1";
+
+                function updateButtonUI() {
+                    $capBtn.attr("aria-pressed", capsEnabled ? "true" : "false");
+                    if (capsEnabled) {
+                    // filled style when enabled
+                    $capBtn.removeClass("btn-outline-info").addClass("btn-info text-white");
+                    } else {
+                    $capBtn.removeClass("btn-info text-white").addClass("btn-outline-info");
+                    }
+                }
+
+                // Toggle handler (also converts whole note to uppercase when enabling)
+                $capBtn.off("click").on("click", function () {
+                    capsEnabled = !capsEnabled;
+                    localStorage.setItem(CAPS_LS_KEY, capsEnabled ? "1" : "0");
+                    updateButtonUI();
+
+                    if (capsEnabled) {
+                    // Convert existing content immediately
+                    const val = noteEl.value;
+                    const up = val.toUpperCase();
+                    if (up !== val) {
+                        const start = noteEl.selectionStart;
+                        const end = noteEl.selectionEnd;
+                        noteEl.value = up;
+                        // keep the selection/cursor near original position
+                        noteEl.setSelectionRange(start, end);
+                        $(noteEl).trigger("input");
+                    }
+                    }
                 });
+
+                // Input handler — force uppercase while preserving cursor/selection
+                function onNoteInputForceUppercase(e) {
+                    if (!capsEnabled) return;
+                    // store positions
+                    const start = noteEl.selectionStart;
+                    const end = noteEl.selectionEnd;
+                    const orig = noteEl.value;
+                    const up = orig.toUpperCase();
+                    if (up !== orig) {
+                    // reassign and restore selection
+                    noteEl.value = up;
+                    // keep selection positions (they are still valid for same-length transform)
+                    noteEl.setSelectionRange(start, end);
+                    // ensure any other handlers know content changed
+                    if (typeof updateLineDots === "function") updateLineDots();
+                    // persist
+                    localStorage.setItem("sx3-notes-content", noteEl.value);
+                    }
+                }
+
+                // Paste handler — sanitize pasted text to uppercase if capsEnabled
+                function onNotePaste(e) {
+                    if (!capsEnabled) return;
+                    e.preventDefault();
+                    // get pasted text from clipboard event
+                    const pasted = (e.clipboardData || window.clipboardData).getData('text') || "";
+                    const start = noteEl.selectionStart;
+                    const end = noteEl.selectionEnd;
+                    const before = noteEl.value.slice(0, start);
+                    const after = noteEl.value.slice(end);
+                    const insert = pasted.toUpperCase();
+                    const newVal = before + insert + after;
+                    noteEl.value = newVal;
+                    const newCursor = start + insert.length;
+                    noteEl.setSelectionRange(newCursor, newCursor);
+                    $(noteEl).trigger("input");
+                    // persist
+                    localStorage.setItem("sx3-notes-content", noteEl.value);
+                }
+
+                // wire up
+                noteEl.addEventListener("input", onNoteInputForceUppercase);
+                noteEl.addEventListener("paste", onNotePaste);
+
+                // initialize UI on load
+                updateButtonUI();
+                })();
             });
 
             const lineDots = document.getElementById("line-dots");
@@ -1608,6 +1782,30 @@
                 };
                 reader.readAsText(file);
             });
+
+            // Confetti background - unchanged!
+            function drawConfetti() {
+                const svg = document.querySelector(".confetti");
+                svg.innerHTML = "";
+                const shapes = [
+                    '<circle cx="12" cy="12" r="7" fill="#31dfef"/>',
+                    '<rect x="0" y="0" width="18" height="7" rx="3" fill="#f6c8f0" transform="rotate(20 9 3.5)"/>',
+                    '<path d="M5 19c3-5 7 2 11-3" stroke="#7a77ff" stroke-width="3" fill="none"/>',
+                    '<polygon points="0,10 6,0 12,10" fill="#f6c8f0"/>',
+                    '<ellipse cx="15" cy="3" rx="7" ry="3" fill="#5ef1e7"/>',
+                ];
+                for (let i = 0; i < 69; ++i) {
+                    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    const rot = Math.random() * 360;
+                    g.setAttribute("transform", `translate(${x},${y}) rotate(${rot}) scale(${0.7 + Math.random()})`);
+                    g.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+                    svg.appendChild(g);
+                }
+            }
+            window.addEventListener("resize", drawConfetti);
+            drawConfetti();
         </script>
         <script src="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Matomo -->
@@ -1624,29 +1822,6 @@
             var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
             g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
         })();
-        // Confetti background - unchanged!
-            function drawConfetti() {
-                const svg = document.querySelector(".confetti");
-                svg.innerHTML = "";
-                const shapes = [
-                    '<circle cx="12" cy="12" r="7" fill="#31dfef"/>',
-                    '<rect x="0" y="0" width="18" height="7" rx="3" fill="#f6c8f0" transform="rotate(20 9 3.5)"/>',
-                    '<path d="M5 19c3-5 7 2 11-3" stroke="#7a77ff" stroke-width="3" fill="none"/>',
-                    '<polygon points="0,10 6,0 12,10" fill="#f6c8f0"/>',
-                    '<ellipse cx="15" cy="3" rx="7" ry="3" fill="#5ef1e7"/>',
-                ];
-                for (let i = 0; i < 24; ++i) {
-                    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-                    const x = Math.random() * window.innerWidth;
-                    const y = Math.random() * window.innerHeight;
-                    const rot = Math.random() * 360;
-                    g.setAttribute("transform", `translate(${x},${y}) rotate(${rot}) scale(${0.7 + Math.random()})`);
-                    g.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
-                    svg.appendChild(g);
-                }
-            }
-            window.addEventListener("resize", drawConfetti);
-            drawConfetti();
         </script>
         <noscript><p><img src="//analytics.stroh.io/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
         <!-- End Matomo Code -->
