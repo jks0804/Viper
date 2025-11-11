@@ -375,16 +375,21 @@
             }
 
             /* === notepad line-dot column === */
+            /* --- START: DYNAMIC HEIGHT FIX --- */
             .notepad-container {
                 position: relative;
                 display: block;
-                height: 700px;
+                /* height: 700px; */ /* <-- REMOVED */
+                height: 50vh; /* Initial height is 50% of the viewport height */
+                min-height: 250px; /* Don't let it get too small */
+                max-height: 80vh; /* Let it get a bit bigger than 700px if needed */
+                resize: vertical; /* Allow user to resize the whole container */
+                overflow: hidden; /* <-- CORRECTED: Was 'auto', needs to be 'hidden' */
                 background: none;
                 border: 1px solid #ced4da;
                 border-radius: 0.25rem;
-                /* height: 440px; or your chosen height */
-                overflow: hidden;
             }
+            /* --- END: DYNAMIC HEIGHT FIX --- */
 
             .notepad-scroll-inner {
                 height: 100%;
@@ -447,7 +452,6 @@
             .line-dot {
                 height: var(--row-h);
                 line-height: var(--row-h);
-                /* overwrites the old 1.6 em sizing:contentReference[oaicite:0]{index=0}*/
             }
 
             .copy-success {
@@ -467,6 +471,7 @@
                 /* try 'screen' or 'overlay' if you want */
             }
 
+            /* --- START: DYNAMIC HEIGHT FIX --- */
             .greenbar-notepad-wrap {
                 z-index: 1;
                 position: relative;
@@ -481,11 +486,12 @@
                 backdrop-filter: blur(2.5px);
                 flex: 1 1 0%;
                 min-width: 0;
-                min-height: 500px;
+                /* min-height: 500px; */ /* <--- REMOVED */
                 display: flex;
                 flex-direction: column;
                 justify-content: stretch;
             }
+            /* --- END: DYNAMIC HEIGHT FIX --- */
 
             .greenbar-bg {
                 position: absolute;
@@ -508,11 +514,12 @@
             }
 
             /* Vintage green-bar paper + perfectly aligned tractor-feed dots */
+            /* --- START: DYNAMIC HEIGHT FIX --- */
             #note,
             .notepad-textarea {
                 line-height: var(--row-h);
                 width: 100%;
-                height: 700px;
+                /* height: 700px; */ /* <-- REMOVED */
                 font-size: 1rem;
             }
 
@@ -527,16 +534,18 @@
                 width: 100%;
                 height: 100%;
                 min-height: 100px;
-                max-height: 700px;
+                /* max-height: 700px; */ /* <-- REMOVED (container handles this) */
                 border: 1px solid #c2d4c2;
                 border-radius: 7px;
                 box-sizing: border-box;
-                resize: vertical;
+                /* resize: vertical; */ /* <-- CHANGED */
+                resize: none; /* <-- TO THIS */
                 padding: 0 1em;
                 outline: none;
                 flex: 1;
                 overflow-y: scroll;
             }
+            /* --- END: DYNAMIC HEIGHT FIX --- */
 
             /* stacked look while organized */
             .sticky-note.sticky-stacked {
@@ -654,13 +663,14 @@
             }
             /* --- END: FIX FOR TOP BAR TOGGLE --- */
         </style>
-    </head>
+        
+        </head>
 
     <body>
         <svg class="confetti"></svg>
         <div class="container py-3">
             <div class="row mb-3 d-flex align-items-center" id="top-bar-row">
-                <div class="col-md">
+                <div class="col-md" id="search-bar-col">
                     <div class="d-flex align-items-center search-form-compact" id="dual-search-form">
                         <button class="btn btn-warning me-1" id="ddg-search-btn" type="button">
                             DUCK.AI Search
@@ -672,7 +682,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-auto">
+                <div class="col-md-auto" id="clock-col">
                     <div id="inline-clock-weather-display" class="text-center mx-2" style="margin-bottom: 0.6rem;">
                         <div id="inline-clock" class="h4" style="font-weight: 300; margin-bottom: 0;">--:--:--</div>
                         <div id="inline-weather" class="small" style="display: none;">
@@ -684,7 +694,7 @@
                     </div>
                 </div>
 
-                <div class="col-md">
+                <div class="col-md" id="password-col">
                     <form name="pgenerate" class="d-flex" onsubmit="return false;" style="margin-bottom: 0.6rem;">
                         <input class="form-control me-2 input-length" type="number" name="thelength" value="12" min="4" max="128" />
                         <button class="btn btn-light me-2" type="button" onclick="populateform(document.pgenerate.thelength.value)">
@@ -705,8 +715,8 @@
                     <button type="button" id="clear-notepad" class="btn btn-outline-danger">🗑️ Clear</button>
                     <span class="copy-success" id="copy-success-msg">Copied!</span>
                 </div>
-                <div class="notepad-container" style="height: 700px;">
-                    <div class="notepad-scroll-inner">
+                <div class="notepad-container">
+                <div class="notepad-scroll-inner">
                         <div id="line-dots" aria-hidden="true">
                             <div id="line-dots-inner"></div>
                         </div>
@@ -800,8 +810,23 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="mt-3 pt-3" style="border-top: 1px solid #444;">
+                
+                <div class="pt-3" style="border-top: 1px solid #555; margin-top: 1rem;">
+                    <label class="form-label" style="margin-bottom: 0.25rem;">Top Bar Items</label>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggle-search-bar">
+                        <label class="form-check-label" for="toggle-search-bar">Show Search Bar</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggle-clock">
+                        <label class="form-check-label" for="toggle-clock">Show Clock/Weather</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggle-password-gen">
+                        <label class="form-check-label" for="toggle-password-gen">Show Password Gen</label>
+                    </div>
+                </div>
+                <div class="mt-3 pt-3" style="border-top: 1px solid #555;">
                     <label for="theme-select" class="form-label" style="margin-bottom: 0.25rem;">Theme</label>
                     <select class="form-select form-select-sm" id="theme-select" style="background-color: #333; color: #fff; border-color: #555;">
                         <option value="system">System</option>
@@ -852,6 +877,7 @@
                 <span>🧹 Organize</span>
             </label>
         </div>
+
         <script>
             // --- NEW Clock & Weather ---
             let use24Hour = false;
@@ -899,7 +925,10 @@
             function initWeather() {
                 // --- FIX: Check if bar is hidden before running ---
                 const isTopBarHidden = $("#toggle-top-bar").is(":checked");
-                if (isTopBarHidden) {
+                // --- START: ADDED CLOCK TOGGLE CHECK ---
+                const isClockHidden = localStorage.getItem("sx3-show-clock") === "0";
+                if (isTopBarHidden || isClockHidden) {
+                // --- END: ADDED CLOCK TOGGLE CHECK ---
                     $("#inline-weather").hide(); // Ensure it's hidden
                     return; // Do not make API calls
                 }
@@ -955,7 +984,7 @@
 
             async function updateWeather() {
                 // --- FIX: Check if bar is hidden before running ---
-                if ($("#toggle-top-bar").is(":checked")) {
+                if ($("#toggle-top-bar").is(":checked") || localStorage.getItem("sx3-show-clock") === "0") {
                     $("#inline-weather").hide();
                     return; // Do not make API calls
                 }
@@ -1316,6 +1345,409 @@
                 });
             }
 
+            /* ---------- line-dot helpers ---------- */
+            const lineDots = document.getElementById("line-dots");
+            const lineDotsInner = document.getElementById("line-dots-inner");
+            const note = document.getElementById("note"); // NEW – textarea handle
+            const copiedMsg = document.getElementById("copy-success-msg");
+            const greenbarBg = document.querySelector(".greenbar-bg");
+            
+            function updateLineDots() {
+                if (!lineDotsInner || !note) return; // Guard against race condition
+                
+                // --- FIX: Check for visibility ---
+                if (note.offsetWidth === 0) return; // Don't run if hidden
+                
+                const lines = note.value.split("\n");
+                lineDotsInner.innerHTML = "";
+                // Setup mirror
+                const mirror = document.getElementById("notepad-mirror");
+                // Copy all style properties that affect wrapping
+                const cs = window.getComputedStyle(note);
+                mirror.style.width = note.offsetWidth + "px";
+                mirror.style.fontFamily = cs.fontFamily;
+                mirror.style.fontSize = cs.fontSize;
+                mirror.style.fontWeight = cs.fontWeight;
+                mirror.style.lineHeight = cs.lineHeight;
+                mirror.style.letterSpacing = cs.letterSpacing;
+                mirror.style.padding = cs.padding;
+                mirror.style.border = cs.border;
+                mirror.style.boxSizing = cs.boxSizing;
+                mirror.style.whiteSpace = "pre-wrap";
+                mirror.style.wordBreak = "break-word";
+                mirror.style.overflowWrap = "break-word";
+                // Find pixel value for a single row
+                const singleLineTest = document.createElement("div");
+                singleLineTest.style.display = "inline-block";
+                singleLineTest.style.fontFamily = cs.fontFamily;
+                singleLineTest.style.fontSize = cs.fontSize;
+                singleLineTest.style.fontWeight = cs.fontWeight;
+                singleLineTest.style.lineHeight = cs.lineHeight;
+                singleLineTest.textContent = "A";
+                mirror.appendChild(singleLineTest);
+                const baseLineHeightPx = singleLineTest.offsetHeight;
+                mirror.removeChild(singleLineTest);
+
+                lines.forEach((ln, i) => {
+                    // Prepare mirror for this line
+                    mirror.textContent = ln || " ";
+                    // Calculate how many rows this line takes visually
+                    const visualRows = Math.max(1, Math.round(mirror.offsetHeight / baseLineHeightPx));
+                    // Create dot
+                    const dot = document.createElement("div");
+                    dot.className = "line-dot";
+                    dot.style.height = visualRows * baseLineHeightPx + "px";
+                    if (ln.trim() === "") {
+                        dot.classList.add("blank");
+                        dot.innerHTML = "&nbsp;";
+                    } else {
+                        dot.textContent = "•";
+                        dot.title = `Copy line ${i + 1}`;
+                        dot.dataset.idx = i;
+                        dot.addEventListener("click", copyCurrentLine);
+                    }
+                    lineDotsInner.appendChild(dot);
+                });
+                syncScroll();
+            }
+
+            function copyCurrentLine(e) {
+                const idx = Number(e.currentTarget.dataset.idx);
+                const lines = note.value.split("\n");
+                const text = lines[idx] ?? "";
+                navigator.clipboard.writeText(text);
+                flashCopied(); // <-- FIX: Call flash message
+            }
+
+            function syncScroll() {
+                if (!note || !lineDots || !greenbarBg || !lineDotsInner) return;
+                const y = note.scrollTop;
+                // Stripes scroll in both the dot column and the textarea bg
+                lineDots.style.backgroundPositionY = `-${y}px`;
+                greenbarBg.style.backgroundPositionY = `-${y}px`;
+                // Move the dots in sync
+                lineDotsInner.style.transform = `translateY(-${y}px)`;
+            }
+
+            function flashCopied(msg = "Copied!") {
+                // Use the jQuery object for consistency
+                $(copiedMsg).text(msg).fadeIn(120, () => setTimeout(() => $(copiedMsg).fadeOut(300), 800));
+            }
+
+            // Sticky Notes Logic
+            const stickyPanel = document.getElementById("sticky-controls-panel");
+            const stickyToggle = document.getElementById("sticky-controls-toggle");
+            const stickyAddBtn = document.getElementById("add-sticky-note");
+            const stickyClearBtn = document.getElementById("clear-sticky-notes");
+            const stickyBgSelect = document.getElementById("sticky-background-select");
+            const STICKY_KEY = "sx3-sticky-notes";
+
+            function saveStickyNotes() {
+                const notes = [];
+                document.querySelectorAll(".sticky-note").forEach((note) => {
+                    notes.push({
+                        content: note.querySelector(".sticky-note-content").innerHTML,
+                        x: parseInt(note.style.left),
+                        y: parseInt(note.style.top),
+                        width: note.style.width,
+                        height: note.style.height,
+                        color: note.style.backgroundColor,
+                    });
+                });
+                localStorage.setItem(STICKY_KEY, JSON.stringify(notes));
+            }
+
+            function loadStickyNotes() {
+                document.querySelectorAll(".sticky-note").forEach((n) => n.remove());
+                const notes = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
+                notes.forEach((note) => createStickyNote(note.content, note.x || 100, note.y || 100, note.width || "200px", note.height || "200px", note.color || "#fff475"));
+            }
+
+            /* ========= Config / storage keys (keep or merge with your existing) ========= */
+            const ORG_KEY = "sx3-sticky-organized";
+            const STACK_ANCHORS_KEY = "sx3-sticky-stack-anchors"; // { [colorKey]: {x,y} }
+            const STACK_ORDER_KEY = "sx3-sticky-stack-order"; // { [colorKey]: [noteId,...] }
+
+            let STICKY_ORGANIZED = false;
+            let stackDrag = null;
+
+            /* ========= Helpers ========= */
+            function colorKeyFor(el) {
+                return getComputedStyle(el).backgroundColor.replace(/\s+/g, "");
+            }
+            function getStackAnchors() {
+                try {
+                    return JSON.parse(localStorage.getItem(STACK_ANCHORS_KEY) || "{}");
+                } catch {
+                    return {};
+                }
+            }
+            function setStackAnchor(key, x, y) {
+                const a = getStackAnchors();
+                a[key] = { x, y };
+                localStorage.setItem(STACK_ANCHORS_KEY, JSON.stringify(a));
+            }
+            function getStackOrders() {
+                try {
+                    return JSON.parse(localStorage.getItem(STACK_ORDER_KEY) || "{}");
+                } catch {
+                    return {};
+                }
+            }
+            function setStackOrders(obj) {
+                localStorage.setItem(STACK_ORDER_KEY, JSON.stringify(obj));
+            }
+            function ensureNoteId(n) {
+                if (!n.dataset.noteId) {
+                    // prefer an existing id if present
+                    n.dataset.noteId = n.id || `sn-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+                }
+                return n.dataset.noteId;
+            }
+            function getOrderedGroup(colorKey, nodes) {
+                // Merge persisted order with present notes
+                const orders = getStackOrders();
+                const present = nodes.map((n) => ensureNoteId(n));
+                const saved = (orders[colorKey] || []).filter((id) => present.includes(id));
+                const missing = present.filter((id) => !saved.includes(id));
+                const mergedIds = [...saved, ...missing]; // new/unknown notes go on top
+                // Return [nodesInOrder]
+                const byId = new Map(nodes.map((n) => [n.dataset.noteId, n]));
+                return mergedIds.map((id) => byId.get(id)).filter(Boolean);
+            }
+            function bumpToTopInOrder(colorKey, noteEl) {
+                const orders = getStackOrders();
+                const id = ensureNoteId(noteEl);
+                const arr = (orders[colorKey] || []).filter((x) => x !== id);
+                arr.push(id);
+                orders[colorKey] = arr;
+                setStackOrders(orders);
+            }
+
+            /* ========= Snapshot / Restore free layout (unchanged behavior) ========= */
+            function snapshotUserPositions() {
+                document.querySelectorAll(".sticky-note").forEach((n) => {
+                    ensureNoteId(n);
+                    if (!n.dataset.userLeft) {
+                        n.dataset.userLeft = n.style.left || "100px";
+                        n.dataset.userTop = n.style.top || "100px";
+                        n.dataset.userZ = n.style.zIndex || "";
+                        n.dataset.userTilt = n.style.getPropertyValue("--tilt") || "";
+                        n.dataset.userXfrm = n.style.transform || "";
+                    }
+                });
+            }
+            function restoreUserPositions() {
+                document.querySelectorAll(".sticky-note").forEach((n) => {
+                    if (n.dataset.userLeft) {
+                        n.style.left = n.dataset.userLeft;
+                        n.style.top = n.dataset.userTop;
+                        n.style.zIndex = n.dataset.userZ || "";
+                        n.classList.remove("sticky-stacked");
+                        n.style.removeProperty("--tilt");
+                        n.style.transform = n.dataset.userXfrm || "";
+                    }
+                });
+            }
+
+            /* ========= Layout constants ========= */
+            const margin = 16,
+                columnGap = 24,
+                stackGap = 20,
+                peek = 28,
+                maxTilt = 4;
+
+            /* ========= Re-layout a single stack at known or inferred anchor ========= */
+            function relayoutSingleStack(colorKey, anchorX = null, anchorY = null) {
+                const group = Array.from(document.querySelectorAll(".sticky-note")).filter((n) => colorKeyFor(n) === colorKey);
+
+                if (!group.length) return;
+
+                const ordered = getOrderedGroup(colorKey, group);
+
+                // infer anchor if not given
+                if (anchorX == null || anchorY == null) {
+                    const xs = ordered.map((n) => parseInt(n.style.left || 0));
+                    const ys = ordered.map((n) => parseInt(n.style.top || 0));
+                    anchorX = Math.min(...xs);
+                    anchorY = Math.min(...ys);
+                }
+
+                ordered.forEach((n, i) => {
+                    n.style.left = `${anchorX}px`;
+                    n.style.top = `${Math.round(anchorY + i * peek)}px`;
+                    const tilt = (i % 2 === 0 ? -1 : 1) * (2 + Math.random() * (maxTilt - 2));
+                    n.classList.add("sticky-stacked");
+                    n.style.setProperty("--tilt", `${tilt}deg`);
+                    n.style.zIndex = String(12000 + i); // topmost has the highest i
+                });
+            }
+
+            /* ========= Organized layout for all stacks ========= */
+            function applyOrganizedLayout(side = "right") {
+                const notes = Array.from(document.querySelectorAll(".sticky-note"));
+                if (!notes.length) return;
+
+                const anchors = getStackAnchors();
+                const widest = Math.max(...notes.map((n) => n.getBoundingClientRect().width));
+                const viewportW = window.innerWidth,
+                    viewportH = window.innerHeight;
+
+                let colX = side === "right" ? Math.max(margin, Math.round(viewportW - margin - widest)) : margin;
+                let y = margin;
+
+                // group by color
+                const groups = new Map();
+                for (const n of notes) {
+                    const key = colorKeyFor(n);
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(n);
+                }
+
+                for (const [key, groupNotes] of Array.from(groups.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
+                    // default stack height to plan docking
+                    const tallest = Math.max(...groupNotes.map((n) => n.getBoundingClientRect().height)) || 200;
+                    const needed = tallest + (groupNotes.length - 1) * peek;
+
+                    let anchorX, anchorY;
+                    if (anchors[key]) {
+                        ({ x: anchorX, y: anchorY } = anchors[key]);
+                    } else {
+                        if (y + needed > viewportH - margin) {
+                            colX += side === "right" ? -(widest + columnGap) : widest + columnGap;
+                            y = margin;
+                        }
+                        anchorX = colX;
+                        anchorY = y;
+                        y += needed + stackGap;
+                    }
+
+                    // Lay out this one stack using its saved order (or a merged default)
+                    relayoutSingleStack(key, anchorX, anchorY);
+                }
+            }
+
+            /********************************************************************
+             * createStickyNote
+             * ------------------------------------------------------------------
+             * content  : string  – raw text with \n’s  (import handles <br> fine)
+             * x, y     : number  – initial coordinates (px)
+             * width    : string  – e.g. "200px"
+             * height   : string  – e.g. "200px"
+             * color    : string  – hex or css color
+             ********************************************************************/
+            function createStickyNote(content = "", x = 100, y = 100, width = "200px", height = "200px", color = "#fff475") {
+                /* convert \n → <br> only if no <br> yet */
+                const htmlContent = typeof content === "string" && !content.includes("<br") ? content.replace(/\n/g, "<br>") : content;
+
+                /* ── shell ── */
+                const noteEl = document.createElement("div"); // Renamed to avoid conflict
+                noteEl.className = "sticky-note";
+                Object.assign(noteEl.style, {
+                    left: x + "px",
+                    top: y + "px",
+                    width,
+                    height,
+                    backgroundColor: color,
+                    resize: "both", // assumes CSS has .sticky-note { position:absolute; }
+                });
+
+                /* ── editable body ── */
+                const body = document.createElement("div");
+                body.className = "sticky-note-content";
+                body.contentEditable = true;
+                body.innerHTML = htmlContent;
+
+                /* ── controls row ── */
+                const controls = document.createElement("div");
+                controls.className = "sticky-note-controls";
+
+                const btnCopy = document.createElement("button");
+                btnCopy.textContent = "📋";
+                btnCopy.title = "Copy to clipboard";
+                btnCopy.onclick = () => navigator.clipboard.writeText(body.innerText);
+
+                const btnToPad = document.createElement("button");
+                btnToPad.textContent = "↩️";
+                btnToPad.title = "Send to Notepad & delete";
+                btnToPad.onclick = () => {
+                    const txt = body.innerText.trimEnd();
+                    if (txt) {
+                        const $pad = $("#note");
+                        const existing = $pad.val().trimEnd();
+                        $pad.val(existing ? existing + "\n" + txt : txt).trigger("input");
+                        if (typeof updateLineDots === "function") updateLineDots();
+                    }
+                    noteEl.remove();
+                    saveStickyNotes();
+                };
+
+                const btnDel = document.createElement("button");
+                btnDel.textContent = "🗑️";
+                btnDel.title = "Delete sticky";
+                btnDel.onclick = () => {
+                    noteEl.remove();
+                    saveStickyNotes();
+                };
+
+                controls.append(btnCopy, btnToPad, btnDel);
+                noteEl.append(body, controls);
+                document.body.appendChild(noteEl);
+
+                /* ── drag-to-move (while preserving resize) ── */
+                let offsetX = 0,
+                    offsetY = 0,
+                    isDragging = false;
+
+                noteEl.addEventListener("mousedown", (e) => {
+                    /* ignore edits, controls, and the bottom-right resize grip */
+                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
+                    /* || e.target.closest(".sticky-note-controls"); */
+
+                    const isResizeCorner = (() => {
+                        const corner = 37; // px
+                        return e.offsetX > noteEl.clientWidth - corner && e.offsetY > noteEl.clientHeight - corner;
+                    })();
+
+                    if (isControl || isResizeCorner) return; // let browser handle default
+
+                    isDragging = true;
+                    noteEl.classList.add("dragging");
+                    noteEl.style.zIndex = 12001;
+
+                    offsetX = e.offsetX;
+                    offsetY = e.offsetY;
+
+                    const onMove = (ev) => {
+                        noteEl.style.left = ev.pageX - offsetX + "px";
+                        noteEl.style.top = ev.pageY - offsetY + "px";
+                    };
+                    const onUp = () => {
+                        isDragging = false;
+                        noteEl.classList.remove("dragging");
+                        noteEl.style.zIndex = 12000;
+                        document.removeEventListener("mousemove", onMove);
+                        document.removeEventListener("mouseup", onUp);
+                        saveStickyNotes(); // persist new coords
+                    };
+
+                    document.addEventListener("mousemove", onMove);
+                    document.addEventListener("mouseup", onUp);
+                });
+
+                /* save edits, resizes, clicks that finish without drag */
+                body.addEventListener("input", saveStickyNotes);
+                noteEl.addEventListener("mouseup", () => {
+                    if (!isDragging) saveStickyNotes();
+                });
+                noteEl.addEventListener("mouseleave", () => {
+                    if (!isDragging) saveStickyNotes();
+                });
+
+                /* initial persist */
+                saveStickyNotes();
+            }
+            
             // Confetti background - unchanged!
             function drawConfetti() {
                 const svg = document.querySelector(".confetti");
@@ -1340,7 +1772,9 @@
             }
 
             // ==================================================================
-            // START: ALL CODE MOVED INSIDE DOCUMENT READY
+            // START: JAVASCRIPT FIX
+            // The $(document).ready() block is now placed *after* all the
+            // function and variable definitions above, just like in v6.html
             // ==================================================================
             $(document).ready(function () {
                 $("#edit-toggle").on("click", function () {
@@ -1425,20 +1859,24 @@
                     $("#tabEditor").hide();
                 });
 
-                // --- Search buttons ---
-                $("#bing-search-btn").on("click", function () {
-                    const query = $("#dual-search-input").val().trim();
-                    if (query) {
-                        const bingSearchUrl = "//www.bing.com/copilotsearch?q=" + encodeURIComponent(query);
-                        window.open(bingSearchUrl, "_blank");
-                    }
-                });
-                $("#ddg-search-btn").on("click", function () {
-                    const query = $("#dual-search-input").val().trim();
-                    if (query) {
-                        const duckSearchUrl = "//duckduckgo.com/?q=" + encodeURIComponent(query);
-                        window.open(duckSearchUrl, "&ia=web" + "&duckai=1", "_blank");
-                    }
+                $(function () {
+                    $("#bing-search-btn").on("click", function () {
+                        const query = $("#dual-search-input").val().trim();
+
+                        if (query) {
+                            const bingSearchUrl = "//www.bing.com/copilotsearch?q=" + encodeURIComponent(query);
+
+                            window.open(bingSearchUrl, "_blank");
+                        }
+                    });
+                    $("#ddg-search-btn").on("click", function () {
+                        const query = $("#dual-search-input").val().trim();
+                        if (query) {
+                            const duckSearchUrl = "//duckduckgo.com/?q=" + encodeURIComponent(query);
+
+                            window.open(duckSearchUrl, "&ia=web" + "&duckai=1", "_blank");
+                        }
+                    });
                 });
 
                 // --- Clock & Weather Init ---
@@ -1465,8 +1903,7 @@
                         document.body.classList.add("dark-mode");
                     } else if (theme === "light") {
                         document.body.classList.remove("dark-mode");
-                    } else {
-                        // "system"
+                    } else { // "system"
                         if (prefersDarkScheme.matches) {
                             document.body.classList.add("dark-mode");
                         } else {
@@ -1505,15 +1942,59 @@
                 const $topBar = $("#top-bar-row");
                 let topBarIsHidden = false; // <-- Create a variable for it
 
-                // Ensure the editor's checkbox always reflects the persisted value when the editor opens.
-                $(document).on("click.syncTopBar", "#open-editor", function () {
-                    try {
-                        const hidden = localStorage.getItem(KEY) === "1";
-                        $("#toggle-top-bar").prop("checked", hidden);
-                    } catch (e) {
-                        // ignore storage failures
+                // --- START: NEW Top Bar Item Toggles Init ---
+                const searchBarKey = "sx3-show-search";
+                const clockKey = "sx3-show-clock";
+                const passwordKey = "sx3-show-password";
+            
+                // 1. Find elements
+                const $searchCol = $("#search-bar-col");
+                const $clockCol = $("#clock-col");
+                const $passwordCol = $("#password-col");
+                
+                const $toggleSearch = $("#toggle-search-bar");
+                const $toggleClock = $("#toggle-clock");
+                const $togglePassword = $("#toggle-password-gen");
+
+                // 2. Load settings and apply them
+                let showSearch = localStorage.getItem(searchBarKey) !== "0"; // Default to show
+                $toggleSearch.prop("checked", showSearch);
+                $searchCol.toggleClass("top-bar-hidden", !showSearch);
+
+                let showClock = localStorage.getItem(clockKey) !== "0"; // Default to show
+                $toggleClock.prop("checked", showClock);
+                $clockCol.toggleClass("top-bar-hidden", !showClock);
+
+                let showPassword = localStorage.getItem(passwordKey) !== "0"; // Default to show
+                $togglePassword.prop("checked", showPassword);
+                $passwordCol.toggleClass("top-bar-hidden", !showPassword);
+
+                // 3. Add change listeners
+                $toggleSearch.on("change", function() {
+                    const isChecked = $(this).is(":checked");
+                    localStorage.setItem(searchBarKey, isChecked ? "1" : "0");
+                    $searchCol.toggleClass("top-bar-hidden", !isChecked);
+                });
+
+                $toggleClock.on("change", function() {
+                    const isChecked = $(this).is(":checked");
+                    localStorage.setItem(clockKey, isChecked ? "1" : "0");
+                    $clockCol.toggleClass("top-bar-hidden", !isChecked);
+                    // If we just hid the clock, hide weather. If we just showed it, re-init weather (if enabled)
+                    if (!isChecked) {
+                        $("#inline-weather").hide();
+                    } else if (showWeather && !topBarIsHidden) { // showWeather is the other toggle's var
+                        initWeather();
                     }
                 });
+
+                $togglePassword.on("change", function() {
+                    const isChecked = $(this).is(":checked");
+                    localStorage.setItem(passwordKey, isChecked ? "1" : "0");
+                    $passwordCol.toggleClass("top-bar-hidden", !isChecked);
+                });
+                
+                // --- END: NEW Top Bar Item Toggles Init ---
 
                 // Make sure the Save button persists and applies the current checkbox state
                 $(document).on("click.syncTopBar", "#save-tabs", function () {
@@ -1521,13 +2002,12 @@
                         const checked = $("#toggle-top-bar").is(":checked");
                         localStorage.setItem(KEY, checked ? "1" : "0");
                         $topBar.toggleClass("top-bar-hidden", checked);
-
+                        
                         // This logic is duplicated in the 'change' event, but it's safe to run here too
                         if (checked) {
                             $("#inline-weather").hide(); // Bar is hidden, hide weather
-                        } else if (showWeather) {
-                            // Bar is visible and user wants weather
-                            initWeather();
+                        } else if (showWeather) { // Bar is visible and user wants weather
+                            initWeather(); 
                         }
                     } catch (e) {
                         console.warn("Top bar persistence failed:", e);
@@ -1547,11 +2027,11 @@
                             $("#inline-weather").hide();
                         } else {
                             // Bar is now VISIBLE. Check if we should re-start weather.
-                            if (showWeather) {
-                                // 'showWeather' is the global var from the *other* toggle
+                            if (showWeather) { // 'showWeather' is the global var from the *other* toggle
                                 initWeather();
                             }
                         }
+
                     } catch (e) {
                         console.warn("Top bar toggle failed:", e);
                     }
@@ -1567,12 +2047,13 @@
                 }
                 // --- END Top Bar Toggle Init ---
 
+
                 // Start clock
                 updateInlineClock();
                 setInterval(updateInlineClock, 1000);
 
                 // Init weather if toggled on AND top bar is not hidden
-                if (showWeather && !topBarIsHidden) {
+                if (showWeather && !topBarIsHidden && showClock) { // <-- ADDED showClock check
                     initWeather();
                     $("#weather-options").show();
                 } else if (showWeather) {
@@ -1590,15 +2071,16 @@
                 $("#toggle-weather").on("change", function () {
                     showWeather = $(this).is(":checked");
                     localStorage.setItem(WEATHER_SHOW_KEY, showWeather ? "1" : "0");
-
+                    
                     const isTopBarHidden = $("#toggle-top-bar").is(":checked"); // Get top bar state
+                    const clockColEnabled = $("#toggle-clock").is(":checked"); // Get current clock state
 
-                    if (showWeather && !isTopBarHidden) {
-                        // Only init if bar is visible
+                    if (showWeather && !isTopBarHidden && clockColEnabled) { // <-- ADDED clockColEnabled check
+                        // Only init if bar AND clock are visible
                         initWeather();
                         $("#weather-options").show();
-                    } else if (showWeather && isTopBarHidden) {
-                        // User turned on weather, but bar is hidden.
+                    } else if (showWeather) {
+                        // User turned on weather, but bar or clock is hidden.
                         // Just show the options in the editor, do not init.
                         $("#weather-options").show();
                     } else {
@@ -1623,8 +2105,7 @@
                     currentCoords = null; // Clear auto-detected coords
 
                     if (showWeather) {
-                        // initWeather() already has the check for the top bar
-                        initWeather();
+                        initWeather(); // initWeather() already has the check for the top bar
                     }
                 });
 
@@ -1639,7 +2120,7 @@
                 const $copyMsg = $("#copy-success-msg");
                 const LS_KEY = "sx3-notes-content";
                 $note.val(localStorage.getItem(LS_KEY) || "");
-                // updateLineDots(); // This is called later, after function is defined
+                // updateLineDots(); // <-- This is now called by the tab click
                 $note.on("input", () => {
                     localStorage.setItem(LS_KEY, $note.val());
                     updateLineDots(); // Also update dots on input
@@ -1670,6 +2151,10 @@
 
                         $note.val("").trigger("input"); // This will trigger the 'input' event, saving "" and updating dots
                     });
+                
+                note.addEventListener("input", updateLineDots);
+                note.addEventListener("scroll", syncScroll);
+                window.addEventListener("resize", updateLineDots);
 
                 // --- Tab Navigation ---
                 $(".tab-links").on("click", "a", function () {
@@ -1681,13 +2166,21 @@
                     if (!isAlreadyActive) {
                         $panel.addClass("active");
                         $(this).addClass("active");
+
+                        // --- START: NEW DOTS FIX ---
+                        // If the panel we just opened is the notes panel,
+                        // refresh the line dots *after* it's visible.
+                        if (target === "#notes") {
+                            updateLineDots();
+                        }
+                        // --- END: NEW DOTS FIX ---
                     }
                 });
 
                 // Activate first tab (should be Notepad)
                 const $firstTab = $(".tab-links a").first();
                 if ($firstTab.length) {
-                    $firstTab.trigger("click");
+                    $firstTab.trigger("click"); // This will now correctly call updateLineDots()
                 }
 
                 // --- All-Caps TOGGLE + auto-capitalize logic ---
@@ -1773,95 +2266,6 @@
                     updateButtonUI();
                 })(); // <-- self-invoking function
 
-                const lineDots = document.getElementById("line-dots");
-                const lineDotsInner = document.getElementById("line-dots-inner");
-                const note = document.getElementById("note"); // NEW – textarea handle
-                // const copiedMsg = document.getElementById("copy-success-msg"); // Already defined as $copyMsg
-                const greenbarBg = document.querySelector(".greenbar-bg");
-
-                /* ---------- line-dot helpers ---------- */
-                function updateLineDots() {
-                    if (!lineDotsInner || !note) return; // Guard against race condition
-                    const lines = note.value.split("\n");
-                    lineDotsInner.innerHTML = "";
-                    // Setup mirror
-                    const mirror = document.getElementById("notepad-mirror");
-                    // Copy all style properties that affect wrapping
-                    const cs = window.getComputedStyle(note);
-                    mirror.style.width = note.offsetWidth + "px";
-                    mirror.style.fontFamily = cs.fontFamily;
-                    mirror.style.fontSize = cs.fontSize;
-                    mirror.style.fontWeight = cs.fontWeight;
-                    mirror.style.lineHeight = cs.lineHeight;
-                    mirror.style.letterSpacing = cs.letterSpacing;
-                    mirror.style.padding = cs.padding;
-                    mirror.style.border = cs.border;
-                    mirror.style.boxSizing = cs.boxSizing;
-                    mirror.style.whiteSpace = "pre-wrap";
-                    mirror.style.wordBreak = "break-word";
-                    mirror.style.overflowWrap = "break-word";
-                    // Find pixel value for a single row
-                    const singleLineTest = document.createElement("div");
-                    singleLineTest.style.display = "inline-block";
-                    singleLineTest.style.fontFamily = cs.fontFamily;
-                    singleLineTest.style.fontSize = cs.fontSize;
-                    singleLineTest.style.fontWeight = cs.fontWeight;
-                    singleLineTest.style.lineHeight = cs.lineHeight;
-                    singleLineTest.textContent = "A";
-                    mirror.appendChild(singleLineTest);
-                    const baseLineHeightPx = singleLineTest.offsetHeight;
-                    mirror.removeChild(singleLineTest);
-
-                    lines.forEach((ln, i) => {
-                        // Prepare mirror for this line
-                        mirror.textContent = ln || " ";
-                        // Calculate how many rows this line takes visually
-                        const visualRows = Math.max(1, Math.round(mirror.offsetHeight / baseLineHeightPx));
-                        // Create dot
-                        const dot = document.createElement("div");
-                        dot.className = "line-dot";
-                        dot.style.height = visualRows * baseLineHeightPx + "px";
-                        if (ln.trim() === "") {
-                            dot.classList.add("blank");
-                            dot.innerHTML = "&nbsp;";
-                        } else {
-                            dot.textContent = "•";
-                            dot.title = `Copy line ${i + 1}`;
-                            dot.dataset.idx = i;
-                            dot.addEventListener("click", copyCurrentLine);
-                        }
-                        lineDotsInner.appendChild(dot);
-                    });
-                    syncScroll();
-                }
-
-                function copyCurrentLine(e) {
-                    const idx = Number(e.currentTarget.dataset.idx);
-                    const lines = note.value.split("\n");
-                    const text = lines[idx] ?? "";
-                    navigator.clipboard.writeText(text);
-                    flashCopied(); // <-- Show feedback
-                }
-
-                function syncScroll() {
-                    if (!note || !lineDots || !greenbarBg || !lineDotsInner) return;
-                    const y = note.scrollTop;
-                    // Stripes scroll in both the dot column and the textarea bg
-                    lineDots.style.backgroundPositionY = `-${y}px`;
-                    greenbarBg.style.backgroundPositionY = `-${y}px`;
-                    // Move the dots in sync
-                    lineDotsInner.style.transform = `translateY(-${y}px)`;
-                }
-
-                // note.addEventListener("input", updateLineDots); // Already added
-                note.addEventListener("scroll", syncScroll);
-                updateLineDots(); // Call once on load
-
-                function flashCopied(msg = "Copied!") {
-                    $copyMsg.text(msg);
-                    $copyMsg.fadeIn(120, () => setTimeout(() => $copyMsg.fadeOut(300), 800));
-                }
-
                 // Sticky Notes Logic
                 const stickyPanel = document.getElementById("sticky-controls-panel");
                 const stickyToggle = document.getElementById("sticky-controls-toggle");
@@ -1871,7 +2275,9 @@
                 const STICKY_KEY = "sx3-sticky-notes";
 
                 stickyToggle.addEventListener("click", function () {
-                    stickyPanel.style.display = stickyPanel.style.display === "block" ? "none" : "block";
+                    // --- THIS IS THE FIX ---
+                    // The panel uses display:flex, not display:block
+                    stickyPanel.style.display = stickyPanel.style.display === "flex" ? "none" : "flex";
                 });
 
                 function saveStickyNotes() {
@@ -2059,117 +2465,6 @@
                     }
                 }
 
-                /* ========= Toggle wiring (same as before) ========= */
-                const orgToggle = document.getElementById("toggle-sticky-organization");
-                orgToggle?.addEventListener("change", (e) => {
-                    if (e.target.checked) {
-                        snapshotUserPositions();
-                        STICKY_ORGANIZED = true;
-                        localStorage.setItem(ORG_KEY, "1");
-                        document.body.classList.add("sticky-organized");
-                        applyOrganizedLayout("right");
-                    } else {
-                        STICKY_ORGANIZED = false;
-                        localStorage.setItem(ORG_KEY, "0");
-                        document.body.classList.remove("sticky-organized");
-                        restoreUserPositions();
-                        if (typeof saveStickyNotes === "function") saveStickyNotes();
-                    }
-                });
-
-                /* ========= Add-note while organized ========= */
-                document.getElementById("add-sticky-note")?.addEventListener("click", () => {
-                    if (STICKY_ORGANIZED) {
-                        // after your note is created, we’ll absorb it into the order on next layout
-                        snapshotUserPositions();
-                        applyOrganizedLayout("right");
-                    }
-                });
-
-                /* ========= Re-apply on load if left on ========= */
-                if (localStorage.getItem(ORG_KEY) === "1") {
-                    orgToggle && (orgToggle.checked = true);
-                    STICKY_ORGANIZED = true;
-                    document.body.classList.add("sticky-organized");
-                    snapshotUserPositions();
-                    applyOrganizedLayout("right");
-                }
-
-                /* ========= Drag the whole stack (unchanged)… but promote clicked note first ========= */
-                document.addEventListener("mousedown", (e) => {
-                    if (!STICKY_ORGANIZED) return;
-                    const note = e.target.closest(".sticky-note");
-                    if (!note) return;
-
-                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
-                    const corner = 37;
-                    const isResizeCorner = e.offsetX > note.clientWidth - corner && e.offsetY > note.clientHeight - corner;
-                    if (isControl || isResizeCorner) return;
-
-                    const key = colorKeyFor(note);
-
-                    // NEW: pop the clicked note to the top of its stack and re-layout
-                    bumpToTopInOrder(key, note);
-                    relayoutSingleStack(key);
-
-                    // Now start stack drag using the updated layout
-                    const group = Array.from(document.querySelectorAll(".sticky-note")).filter((n) => colorKeyFor(n) === key);
-                    const lefts = group.map((n) => parseInt(n.style.left || 0));
-                    const tops = group.map((n) => parseInt(n.style.top || 0));
-                    const anchorX = Math.min(...lefts);
-                    const anchorY = Math.min(...tops);
-
-                    const offsets = group.map((n) => ({
-                        el: n,
-                        dx: parseInt(n.style.left || 0) - anchorX,
-                        dy: parseInt(n.style.top || 0) - anchorY,
-                    }));
-
-                    stackDrag = { key, startX: e.clientX, startY: e.clientY, anchorX, anchorY, offsets };
-                    document.addEventListener("mousemove", onStackMove);
-                    document.addEventListener("mouseup", onStackUp, { once: true });
-                    e.preventDefault();
-                });
-
-                function onStackMove(e) {
-                    if (!stackDrag) return;
-                    const dx = e.clientX - stackDrag.startX;
-                    const dy = e.clientY - stackDrag.startY;
-                    const newX = Math.round(stackDrag.anchorX + dx);
-                    const newY = Math.round(stackDrag.anchorY + dy);
-
-                    stackDrag.offsets.forEach(({ el, dx, dy }) => {
-                        el.style.left = `${newX + dx}px`;
-                        el.style.top = `${newY + dy}px`;
-                    });
-                }
-
-                function onStackUp(e) {
-                    if (!stackDrag) return;
-                    const dx = e.clientX - stackDrag.startX;
-                    const dy = e.clientY - stackDrag.startY;
-                    const newX = Math.round(stackDrag.anchorX + dx);
-                    const newY = Math.round(stackDrag.anchorY + dy);
-
-                    setStackAnchor(stackDrag.key, newX, newY); // remember this stack’s dock/anchor
-                    document.removeEventListener("mousemove", onStackMove);
-                    stackDrag = null;
-                }
-
-                /* ========= Promote-on-click even without dragging (nice UX) ========= */
-                document.addEventListener("click", (e) => {
-                    if (!STICKY_ORGANIZED) return;
-                    const note = e.target.closest(".sticky-note");
-                    if (!note) return;
-
-                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
-                    if (isControl) return;
-
-                    const key = colorKeyFor(note);
-                    bumpToTopInOrder(key, note);
-                    relayoutSingleStack(key); // keeps peek and tilt while making this note topmost
-                });
-
                 /********************************************************************
                  * createStickyNote
                  * ------------------------------------------------------------------
@@ -2291,6 +2586,123 @@
                     saveStickyNotes();
                 }
 
+                /* ========= Sticky Note Organize Toggle ========= */
+                const orgToggle = document.getElementById("toggle-sticky-organization");
+                orgToggle?.addEventListener("change", (e) => {
+                    if (e.target.checked) {
+                        snapshotUserPositions();
+                        STICKY_ORGANIZED = true;
+                        localStorage.setItem(ORG_KEY, "1");
+                        document.body.classList.add("sticky-organized");
+                        applyOrganizedLayout("right");
+                    } else {
+                        STICKY_ORGANIZED = false;
+                        localStorage.setItem(ORG_KEY, "0");
+                        document.body.classList.remove("sticky-organized");
+                        restoreUserPositions();
+                        if (typeof saveStickyNotes === "function") saveStickyNotes();
+                    }
+                });
+
+                /* ========= Add-note while organized ========= */
+                document.getElementById("add-sticky-note")?.addEventListener("click", () => {
+                    if (STICKY_ORGANIZED) {
+                        // after your note is created, we’ll absorb it into the order on next layout
+                        snapshotUserPositions();
+                        applyOrganizedLayout("right");
+                    }
+                });
+
+                /* ========= Re-apply on load if left on ========= */
+                if (localStorage.getItem(ORG_KEY) === "1") {
+                    orgToggle && (orgToggle.checked = true);
+                    STICKY_ORGANIZED = true;
+                    document.body.classList.add("sticky-organized");
+                    snapshotUserPositions();
+                    applyOrganizedLayout("right");
+                }
+
+                /* ========= Drag the whole stack (unchanged)… but promote clicked note first ========= */
+                document.addEventListener("mousedown", (e) => {
+                    if (!STICKY_ORGANIZED) return;
+                    const note = e.target.closest(".sticky-note");
+                    if (!note) return;
+
+                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
+                    const corner = 37;
+                    const isResizeCorner = e.offsetX > note.clientWidth - corner && e.offsetY > note.clientHeight - corner;
+                    if (isControl || isResizeCorner) return;
+
+                    const key = colorKeyFor(note);
+
+                    // NEW: pop the clicked note to the top of its stack and re-layout
+                    bumpToTopInOrder(key, note);
+                    relayoutSingleStack(key);
+
+                    // Now start stack drag using the updated layout
+                    const group = Array.from(document.querySelectorAll(".sticky-note")).filter((n) => colorKeyFor(n) === key);
+                    const lefts = group.map((n) => parseInt(n.style.left || 0));
+                    const tops = group.map((n) => parseInt(n.style.top || 0));
+                    const anchorX = Math.min(...lefts);
+                    const anchorY = Math.min(...tops);
+
+                    const offsets = group.map((n) => ({
+                        el: n,
+                        dx: parseInt(n.style.left || 0) - anchorX,
+                        dy: parseInt(n.style.top || 0) - anchorY,
+                    }));
+
+                    stackDrag = { key, startX: e.clientX, startY: e.clientY, anchorX, anchorY, offsets };
+                    document.addEventListener("mousemove", onStackMove);
+                    document.addEventListener("mouseup", onStackUp, { once: true });
+                    e.preventDefault();
+                });
+
+                function onStackMove(e) {
+                    if (!stackDrag) return;
+                    const dx = e.clientX - stackDrag.startX;
+                    const dy = e.clientY - stackDrag.startY;
+                    const newX = Math.round(stackDrag.anchorX + dx);
+                    const newY = Math.round(stackDrag.anchorY + dy);
+
+                    stackDrag.offsets.forEach(({ el, dx, dy }) => {
+                        el.style.left = `${newX + dx}px`;
+                        el.style.top = `${newY + dy}px`;
+                    });
+                }
+
+                function onStackUp(e) {
+                    if (!stackDrag) return;
+                    const dx = e.clientX - stackDrag.startX;
+                    const dy = e.clientY - stackDrag.startY;
+                    const newX = Math.round(stackDrag.anchorX + dx);
+                    const newY = Math.round(stackDrag.anchorY + dy);
+
+                    setStackAnchor(stackDrag.key, newX, newY); // remember this stack’s dock/anchor
+                    document.removeEventListener("mousemove", onStackMove);
+                    stackDrag = null;
+                }
+
+                /* ========= Promote-on-click even without dragging (nice UX) ========= */
+                document.addEventListener("click", (e) => {
+                    if (!STICKY_ORGANIZED) return;
+                    const note = e.target.closest(".sticky-note");
+                    if (!note) return;
+
+                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
+                    if (isControl) return;
+
+                    const key = colorKeyFor(note);
+                    bumpToTopInOrder(key, note);
+                    relayoutSingleStack(key); // keeps peek and tilt while making this note topmost
+                });
+
+                stickyToggle.addEventListener("click", function () {
+                    // --- THIS IS THE FIX ---
+                    // The panel uses display:flex, not display:block
+                    stickyPanel.style.display = stickyPanel.style.display === "flex" ? "none" : "flex";
+                });
+
                 stickyAddBtn.addEventListener("click", function () {
                     createStickyNote("", 100, 100, "200px", "200px", stickyBgSelect.value);
                     saveStickyNotes();
@@ -2302,9 +2714,6 @@
                         localStorage.removeItem(STICKY_KEY);
                     }
                 });
-
-                // Re-sync notepad dots on various events
-                window.addEventListener("resize", updateLineDots);
 
                 // On load, render sticky notes
                 loadStickyNotes();
@@ -2370,6 +2779,8 @@
                 // --- Confetti ---
                 window.addEventListener("resize", drawConfetti);
                 drawConfetti();
+                
+                // --- END: JAVASCRIPT FIX ---
             });
             // ==================================================================
             // END: ALL CODE MOVED INSIDE DOCUMENT READY
@@ -2389,7 +2800,7 @@
                     g = d.createElement("script"),
                     s = d.getElementsByTagName("script")[0];
                 g.async = true;
-                g.src = u + "matHatmomo.js";
+                g.src = u + "matomo.js";
                 s.parentNode.insertBefore(g, s);
             })();
         </script>
