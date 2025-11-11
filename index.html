@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="UTF-8" />
+        <meta charset="UTF-8">
         <title>STROH HUB</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#114c3b" />
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="googlebot" content="noindex, nofollow" />
-        <link href="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-        <link href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#114c3b">
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="googlebot" content="noindex, nofollow">
+        <link href="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
         <script src="//code.jquery.com/jquery-3.7.1.min.js"></script>
         <script src="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
         <style>
@@ -663,7 +663,6 @@
             }
             /* --- END: FIX FOR TOP BAR TOGGLE --- */
         </style>
-        
         </head>
 
     <body>
@@ -675,7 +674,7 @@
                         <button class="btn btn-warning me-1" id="ddg-search-btn" type="button">
                             DUCK.AI Search
                         </button>
-                        <input id="dual-search-input" class="form-control" type="text" placeholder="OMNI-Search..." />
+                        <input id="dual-search-input" class="form-control" type="text" placeholder="OMNI-Search...">
                         <button class="btn btn-info ms-1" id="bing-search-btn" type="button">
                             Bing Copilot
                         </button>
@@ -696,11 +695,11 @@
 
                 <div class="col-md" id="password-col">
                     <form name="pgenerate" class="d-flex" onsubmit="return false;" style="margin-bottom: 0.6rem;">
-                        <input class="form-control me-2 input-length" type="number" name="thelength" value="12" min="4" max="128" />
+                        <input class="form-control me-2 input-length" type="number" name="thelength" value="12" min="4" max="128">
                         <button class="btn btn-light me-2" type="button" onclick="populateform(document.pgenerate.thelength.value)">
                             Generate
                         </button>
-                        <input class="form-control" type="text" name="output" readonly />
+                        <input class="form-control" type="text" name="output" readonly>
                     </form>
                 </div>
             </div>
@@ -784,46 +783,52 @@
                 Add Tab
             </button>
             <div id="clock-weather-settings" class="mt-4" style="border-top: 1px solid #555; padding-top: 1rem;">
-                <strong>Clock &amp; Weather Settings</strong>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Clock &amp; Weather Settings</strong>
 
-                <div class="form-check form-switch mt-2">
-                    <input class="form-check-input" type="checkbox" id="toggle-24h" />
-                    <label class="form-check-label" for="toggle-24h">Use 24-Hour Format</label>
-                </div>
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" id="toggle-24h">
+                            <label class="form-check-label" for="toggle-24h">Use 24-Hour Format</label>
+                        </div>
 
-                <div class="form-check form-switch mt-2">
-                    <input class="form-check-input" type="checkbox" id="toggle-weather" />
-                    <label class="form-check-label" for="toggle-weather">Show Weather</label>
-                </div>
+                        <div class="form-check form-switch mt-2">
+                            <input class="form-check-input" type="checkbox" id="toggle-weather">
+                            <label class="form-check-label" for="toggle-weather">Show Weather</label>
+                        </div>
 
-                <div id="weather-options" style="display: none; padding-left: 1rem; border-left: 2px solid #444; margin-top: 0.5rem;">
-                    <div class="form-check form-switch mt-2">
-                        <input class="form-check-input" type="checkbox" id="toggle-temp-unit" />
-                        <label class="form-check-label" for="toggle-temp-unit">Show °F (default °C)</label>
-                    </div>
+                        <div id="weather-options" style="display: none; padding-left: 1rem; border-left: 2px solid #444; margin-top: 0.5rem;">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" id="toggle-temp-unit">
+                                <label class="form-check-label" for="toggle-temp-unit">Show °F (default °C)</label>
+                            </div>
 
-                    <div id="weather-location-settings" class="mt-3">
-                        <label for="weather-location-input" class="form-label small">Custom Location (blank for auto-detect)</label>
-                        <div class="d-flex">
-                            <input type="text" id="weather-location-input" class="form-control form-control-sm" placeholder="e.g., Denver, US" />
-                            <button type="button" id="set-weather-location" class="btn btn-sm btn-secondary ms-2">Set</button>
+                            <div id="weather-location-settings" class="mt-3">
+                                <label for="weather-location-input" class="form-label small">Custom Location (blank for auto-detect)</label>
+                                <div class="d-flex">
+                                    <input type="text" id="weather-location-input" class="form-control form-control-sm" placeholder="e.g., Denver, US">
+                                    <button type="button" id="set-weather-location" class="btn btn-sm btn-secondary ms-2">Set</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="pt-3" style="border-top: 1px solid #555; margin-top: 1rem;">
-                    <label class="form-label" style="margin-bottom: 0.25rem;">Top Bar Items</label>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="toggle-search-bar">
-                        <label class="form-check-label" for="toggle-search-bar">Show Search Bar</label>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="toggle-clock">
-                        <label class="form-check-label" for="toggle-clock">Show Clock/Weather</label>
-                    </div>
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="toggle-password-gen">
-                        <label class="form-check-label" for="toggle-password-gen">Show Password Gen</label>
+                    <div class="col-md-6">
+                        <div>
+                            <label class="form-label" style="margin-bottom: 0.25rem;">Top Bar Items</label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="toggle-search-bar">
+                                <label class="form-check-label" for="toggle-search-bar">Show Search Bar</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="toggle-clock">
+                                <label class="form-check-label" for="toggle-clock">Show Clock/Weather</label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="toggle-password-gen">
+                                <label class="form-check-label" for="toggle-password-gen">Show Password Gen</label>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="mt-3 pt-3" style="border-top: 1px solid #555;">
@@ -835,7 +840,7 @@
                     </select>
                 </div>
                 <div class="form-check form-switch mt-2">
-                    <input class="form-check-input" type="checkbox" id="toggle-top-bar" />
+                    <input class="form-check-input" type="checkbox" id="toggle-top-bar">
                     <label class="form-check-label" for="toggle-top-bar">Hide Top Bar</label>
                 </div>
             </div>
@@ -870,10 +875,10 @@
                 <button type="button" id="import-sticky-notes" title="Import Sticky Notes">
                     📂 Import
                 </button>
-                <input type="file" id="import-sticky-file" accept="application/json" style="display: none;" />
+                <input type="file" id="import-sticky-file" accept="application/json" style="display: none;">
             </div>
             <label id="organize-toggle-wrap" title="Group by color and dock">
-                <input type="checkbox" id="toggle-sticky-organization" />
+                <input type="checkbox" id="toggle-sticky-organization">
                 <span>🧹 Organize</span>
             </label>
         </div>
@@ -1161,7 +1166,7 @@
                 // Removed Clock, Tasks, Stopwatch, IDE
             };
             // Removed tab1, tab2, tab3, tab4 from availablePanels
-            const availablePanels = ["#notes", "#tab5", "#tab6", "#tab7", "#tab8", "#tab9", "#tab10"];
+            const availablePanels = ["#notes", "#tab0", "#tab1", "#tab2", "#tab3", "#tab4", "#tab5", "#tab6", "#tab7", "#tab8", "#tab9", "#tab10"];
 
             function getAvailablePanel(usedPanels) {
                 for (const panel of availablePanels) {
@@ -1345,13 +1350,16 @@
                 });
             }
 
-            /* ---------- line-dot helpers ---------- */
+            // --- START: JAVASCRIPT FIX ---
+            // All Notepad and Sticky Note code is defined *before* $(document).ready()
+            
             const lineDots = document.getElementById("line-dots");
             const lineDotsInner = document.getElementById("line-dots-inner");
             const note = document.getElementById("note"); // NEW – textarea handle
             const copiedMsg = document.getElementById("copy-success-msg");
             const greenbarBg = document.querySelector(".greenbar-bg");
             
+            /* ---------- line-dot helpers ---------- */
             function updateLineDots() {
                 if (!lineDotsInner || !note) return; // Guard against race condition
                 
@@ -1748,7 +1756,7 @@
                 saveStickyNotes();
             }
             
-            // Confetti background - unchanged!
+            // Confetti background
             function drawConfetti() {
                 const svg = document.querySelector(".confetti");
                 if (!svg) return;
@@ -1771,12 +1779,8 @@
                 }
             }
 
-            // ==================================================================
-            // START: JAVASCRIPT FIX
-            // The $(document).ready() block is now placed *after* all the
-            // function and variable definitions above, just like in v6.html
-            // ==================================================================
             $(document).ready(function () {
+            
                 $("#edit-toggle").on("click", function () {
                     const $editor = $("#tabEditor");
                     const visible = $editor.is(":visible");
@@ -1941,7 +1945,7 @@
                 const KEY = "sx3-top-bar-hidden";
                 const $topBar = $("#top-bar-row");
                 let topBarIsHidden = false; // <-- Create a variable for it
-
+                
                 // --- START: NEW Top Bar Item Toggles Init ---
                 const searchBarKey = "sx3-show-search";
                 const clockKey = "sx3-show-clock";
@@ -2167,13 +2171,12 @@
                         $panel.addClass("active");
                         $(this).addClass("active");
 
-                        // --- START: NEW DOTS FIX ---
                         // If the panel we just opened is the notes panel,
                         // refresh the line dots *after* it's visible.
                         if (target === "#notes") {
                             updateLineDots();
                         }
-                        // --- END: NEW DOTS FIX ---
+                        
                     }
                 });
 
@@ -2266,326 +2269,6 @@
                     updateButtonUI();
                 })(); // <-- self-invoking function
 
-                // Sticky Notes Logic
-                const stickyPanel = document.getElementById("sticky-controls-panel");
-                const stickyToggle = document.getElementById("sticky-controls-toggle");
-                const stickyAddBtn = document.getElementById("add-sticky-note");
-                const stickyClearBtn = document.getElementById("clear-sticky-notes");
-                const stickyBgSelect = document.getElementById("sticky-background-select");
-                const STICKY_KEY = "sx3-sticky-notes";
-
-                stickyToggle.addEventListener("click", function () {
-                    // --- THIS IS THE FIX ---
-                    // The panel uses display:flex, not display:block
-                    stickyPanel.style.display = stickyPanel.style.display === "flex" ? "none" : "flex";
-                });
-
-                function saveStickyNotes() {
-                    const notes = [];
-                    document.querySelectorAll(".sticky-note").forEach((note) => {
-                        notes.push({
-                            content: note.querySelector(".sticky-note-content").innerHTML,
-                            x: parseInt(note.style.left),
-                            y: parseInt(note.style.top),
-                            width: note.style.width,
-                            height: note.style.height,
-                            color: note.style.backgroundColor,
-                        });
-                    });
-                    localStorage.setItem(STICKY_KEY, JSON.stringify(notes));
-                }
-
-                function loadStickyNotes() {
-                    document.querySelectorAll(".sticky-note").forEach((n) => n.remove());
-                    const notes = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
-                    notes.forEach((note) => createStickyNote(note.content, note.x || 100, note.y || 100, note.width || "200px", note.height || "200px", note.color || "#fff475"));
-                }
-
-                /* ========= Config / storage keys (keep or merge with your existing) ========= */
-                const ORG_KEY = "sx3-sticky-organized";
-                const STACK_ANCHORS_KEY = "sx3-sticky-stack-anchors"; // { [colorKey]: {x,y} }
-                const STACK_ORDER_KEY = "sx3-sticky-stack-order"; // { [colorKey]: [noteId,...] }
-
-                let STICKY_ORGANIZED = false;
-                let stackDrag = null;
-
-                /* ========= Helpers ========= */
-                function colorKeyFor(el) {
-                    return getComputedStyle(el).backgroundColor.replace(/\s+/g, "");
-                }
-                function getStackAnchors() {
-                    try {
-                        return JSON.parse(localStorage.getItem(STACK_ANCHORS_KEY) || "{}");
-                    } catch {
-                        return {};
-                    }
-                }
-                function setStackAnchor(key, x, y) {
-                    const a = getStackAnchors();
-                    a[key] = { x, y };
-                    localStorage.setItem(STACK_ANCHORS_KEY, JSON.stringify(a));
-                }
-                function getStackOrders() {
-                    try {
-                        return JSON.parse(localStorage.getItem(STACK_ORDER_KEY) || "{}");
-                    } catch {
-                        return {};
-                    }
-                }
-                function setStackOrders(obj) {
-                    localStorage.setItem(STACK_ORDER_KEY, JSON.stringify(obj));
-                }
-                function ensureNoteId(n) {
-                    if (!n.dataset.noteId) {
-                        // prefer an existing id if present
-                        n.dataset.noteId = n.id || `sn-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-                    }
-                    return n.dataset.noteId;
-                }
-                function getOrderedGroup(colorKey, nodes) {
-                    // Merge persisted order with present notes
-                    const orders = getStackOrders();
-                    const present = nodes.map((n) => ensureNoteId(n));
-                    const saved = (orders[colorKey] || []).filter((id) => present.includes(id));
-                    const missing = present.filter((id) => !saved.includes(id));
-                    const mergedIds = [...saved, ...missing]; // new/unknown notes go on top
-                    // Return [nodesInOrder]
-                    const byId = new Map(nodes.map((n) => [n.dataset.noteId, n]));
-                    return mergedIds.map((id) => byId.get(id)).filter(Boolean);
-                }
-                function bumpToTopInOrder(colorKey, noteEl) {
-                    const orders = getStackOrders();
-                    const id = ensureNoteId(noteEl);
-                    const arr = (orders[colorKey] || []).filter((x) => x !== id);
-                    arr.push(id);
-                    orders[colorKey] = arr;
-                    setStackOrders(orders);
-                }
-
-                /* ========= Snapshot / Restore free layout (unchanged behavior) ========= */
-                function snapshotUserPositions() {
-                    document.querySelectorAll(".sticky-note").forEach((n) => {
-                        ensureNoteId(n);
-                        if (!n.dataset.userLeft) {
-                            n.dataset.userLeft = n.style.left || "100px";
-                            n.dataset.userTop = n.style.top || "100px";
-                            n.dataset.userZ = n.style.zIndex || "";
-                            n.dataset.userTilt = n.style.getPropertyValue("--tilt") || "";
-                            n.dataset.userXfrm = n.style.transform || "";
-                        }
-                    });
-                }
-                function restoreUserPositions() {
-                    document.querySelectorAll(".sticky-note").forEach((n) => {
-                        if (n.dataset.userLeft) {
-                            n.style.left = n.dataset.userLeft;
-                            n.style.top = n.dataset.userTop;
-                            n.style.zIndex = n.dataset.userZ || "";
-                            n.classList.remove("sticky-stacked");
-                            n.style.removeProperty("--tilt");
-                            n.style.transform = n.dataset.userXfrm || "";
-                        }
-                    });
-                }
-
-                /* ========= Layout constants ========= */
-                const margin = 16,
-                    columnGap = 24,
-                    stackGap = 20,
-                    peek = 28,
-                    maxTilt = 4;
-
-                /* ========= Re-layout a single stack at known or inferred anchor ========= */
-                function relayoutSingleStack(colorKey, anchorX = null, anchorY = null) {
-                    const group = Array.from(document.querySelectorAll(".sticky-note")).filter((n) => colorKeyFor(n) === colorKey);
-
-                    if (!group.length) return;
-
-                    const ordered = getOrderedGroup(colorKey, group);
-
-                    // infer anchor if not given
-                    if (anchorX == null || anchorY == null) {
-                        const xs = ordered.map((n) => parseInt(n.style.left || 0));
-                        const ys = ordered.map((n) => parseInt(n.style.top || 0));
-                        anchorX = Math.min(...xs);
-                        anchorY = Math.min(...ys);
-                    }
-
-                    ordered.forEach((n, i) => {
-                        n.style.left = `${anchorX}px`;
-                        n.style.top = `${Math.round(anchorY + i * peek)}px`;
-                        const tilt = (i % 2 === 0 ? -1 : 1) * (2 + Math.random() * (maxTilt - 2));
-                        n.classList.add("sticky-stacked");
-                        n.style.setProperty("--tilt", `${tilt}deg`);
-                        n.style.zIndex = String(12000 + i); // topmost has the highest i
-                    });
-                }
-
-                /* ========= Organized layout for all stacks ========= */
-                function applyOrganizedLayout(side = "right") {
-                    const notes = Array.from(document.querySelectorAll(".sticky-note"));
-                    if (!notes.length) return;
-
-                    const anchors = getStackAnchors();
-                    const widest = Math.max(...notes.map((n) => n.getBoundingClientRect().width));
-                    const viewportW = window.innerWidth,
-                        viewportH = window.innerHeight;
-
-                    let colX = side === "right" ? Math.max(margin, Math.round(viewportW - margin - widest)) : margin;
-                    let y = margin;
-
-                    // group by color
-                    const groups = new Map();
-                    for (const n of notes) {
-                        const key = colorKeyFor(n);
-                        if (!groups.has(key)) groups.set(key, []);
-                        groups.get(key).push(n);
-                    }
-
-                    for (const [key, groupNotes] of Array.from(groups.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
-                        // default stack height to plan docking
-                        const tallest = Math.max(...groupNotes.map((n) => n.getBoundingClientRect().height)) || 200;
-                        const needed = tallest + (groupNotes.length - 1) * peek;
-
-                        let anchorX, anchorY;
-                        if (anchors[key]) {
-                            ({ x: anchorX, y: anchorY } = anchors[key]);
-                        } else {
-                            if (y + needed > viewportH - margin) {
-                                colX += side === "right" ? -(widest + columnGap) : widest + columnGap;
-                                y = margin;
-                            }
-                            anchorX = colX;
-                            anchorY = y;
-                            y += needed + stackGap;
-                        }
-
-                        // Lay out this one stack using its saved order (or a merged default)
-                        relayoutSingleStack(key, anchorX, anchorY);
-                    }
-                }
-
-                /********************************************************************
-                 * createStickyNote
-                 * ------------------------------------------------------------------
-                 * content  : string  – raw text with \n’s  (import handles <br> fine)
-                 * x, y     : number  – initial coordinates (px)
-                 * width    : string  – e.g. "200px"
-                 * height   : string  – e.g. "200px"
-                 * color    : string  – hex or css color
-                 ********************************************************************/
-                function createStickyNote(content = "", x = 100, y = 100, width = "200px", height = "200px", color = "#fff475") {
-                    /* convert \n → <br> only if no <br> yet */
-                    const htmlContent = typeof content === "string" && !content.includes("<br") ? content.replace(/\n/g, "<br>") : content;
-
-                    /* ── shell ── */
-                    const noteEl = document.createElement("div"); // Renamed to avoid conflict
-                    noteEl.className = "sticky-note";
-                    Object.assign(noteEl.style, {
-                        left: x + "px",
-                        top: y + "px",
-                        width,
-                        height,
-                        backgroundColor: color,
-                        resize: "both", // assumes CSS has .sticky-note { position:absolute; }
-                    });
-
-                    /* ── editable body ── */
-                    const body = document.createElement("div");
-                    body.className = "sticky-note-content";
-                    body.contentEditable = true;
-                    body.innerHTML = htmlContent;
-
-                    /* ── controls row ── */
-                    const controls = document.createElement("div");
-                    controls.className = "sticky-note-controls";
-
-                    const btnCopy = document.createElement("button");
-                    btnCopy.textContent = "📋";
-                    btnCopy.title = "Copy to clipboard";
-                    btnCopy.onclick = () => navigator.clipboard.writeText(body.innerText);
-
-                    const btnToPad = document.createElement("button");
-                    btnToPad.textContent = "↩️";
-                    btnToPad.title = "Send to Notepad & delete";
-                    btnToPad.onclick = () => {
-                        const txt = body.innerText.trimEnd();
-                        if (txt) {
-                            const $pad = $("#note");
-                            const existing = $pad.val().trimEnd();
-                            $pad.val(existing ? existing + "\n" + txt : txt).trigger("input");
-                            if (typeof updateLineDots === "function") updateLineDots();
-                        }
-                        noteEl.remove();
-                        saveStickyNotes();
-                    };
-
-                    const btnDel = document.createElement("button");
-                    btnDel.textContent = "🗑️";
-                    btnDel.title = "Delete sticky";
-                    btnDel.onclick = () => {
-                        noteEl.remove();
-                        saveStickyNotes();
-                    };
-
-                    controls.append(btnCopy, btnToPad, btnDel);
-                    noteEl.append(body, controls);
-                    document.body.appendChild(noteEl);
-
-                    /* ── drag-to-move (while preserving resize) ── */
-                    let offsetX = 0,
-                        offsetY = 0,
-                        isDragging = false;
-
-                    noteEl.addEventListener("mousedown", (e) => {
-                        /* ignore edits, controls, and the bottom-right resize grip */
-                        const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
-                        /* || e.target.closest(".sticky-note-controls"); */
-
-                        const isResizeCorner = (() => {
-                            const corner = 37; // px
-                            return e.offsetX > noteEl.clientWidth - corner && e.offsetY > noteEl.clientHeight - corner;
-                        })();
-
-                        if (isControl || isResizeCorner) return; // let browser handle default
-
-                        isDragging = true;
-                        noteEl.classList.add("dragging");
-                        noteEl.style.zIndex = 12001;
-
-                        offsetX = e.offsetX;
-                        offsetY = e.offsetY;
-
-                        const onMove = (ev) => {
-                            noteEl.style.left = ev.pageX - offsetX + "px";
-                            noteEl.style.top = ev.pageY - offsetY + "px";
-                        };
-                        const onUp = () => {
-                            isDragging = false;
-                            noteEl.classList.remove("dragging");
-                            noteEl.style.zIndex = 12000;
-                            document.removeEventListener("mousemove", onMove);
-                            document.removeEventListener("mouseup", onUp);
-                            saveStickyNotes(); // persist new coords
-                        };
-
-                        document.addEventListener("mousemove", onMove);
-                        document.addEventListener("mouseup", onUp);
-                    });
-
-                    /* save edits, resizes, clicks that finish without drag */
-                    body.addEventListener("input", saveStickyNotes);
-                    noteEl.addEventListener("mouseup", () => {
-                        if (!isDragging) saveStickyNotes();
-                    });
-                    noteEl.addEventListener("mouseleave", () => {
-                        if (!isDragging) saveStickyNotes();
-                    });
-
-                    /* initial persist */
-                    saveStickyNotes();
-                }
-
                 /* ========= Sticky Note Organize Toggle ========= */
                 const orgToggle = document.getElementById("toggle-sticky-organization");
                 orgToggle?.addEventListener("change", (e) => {
@@ -2635,7 +2318,7 @@
 
                     const key = colorKeyFor(note);
 
-                    // NEW: pop the clicked note to the top of its stack and re-layout
+                    // pop the clicked note to the top of its stack and re-layout
                     bumpToTopInOrder(key, note);
                     relayoutSingleStack(key);
 
@@ -2698,7 +2381,6 @@
                 });
 
                 stickyToggle.addEventListener("click", function () {
-                    // --- THIS IS THE FIX ---
                     // The panel uses display:flex, not display:block
                     stickyPanel.style.display = stickyPanel.style.display === "flex" ? "none" : "flex";
                 });
@@ -2780,11 +2462,7 @@
                 window.addEventListener("resize", drawConfetti);
                 drawConfetti();
                 
-                // --- END: JAVASCRIPT FIX ---
             });
-            // ==================================================================
-            // END: ALL CODE MOVED INSIDE DOCUMENT READY
-            // ==================================================================
         </script>
         <script>
             var _paq = (window._paq = window._paq || []);
@@ -2805,7 +2483,7 @@
             })();
         </script>
         <noscript>
-            <p><img src="//analytics.stroh.io/matomo.php?idsite=1&amp;rec=1" style="border: 0;" alt="" /></p>
+            <p><img src="//analytics.stroh.io/matomo.php?idsite=1&amp;rec=1" style="border: 0;" alt=""></p>
         </noscript>
     </body>
 </html>
