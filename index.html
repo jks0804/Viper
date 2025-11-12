@@ -380,8 +380,8 @@
                 position: relative;
                 display: block;
                 /* height: 700px; */ /* <-- REMOVED */
-                height: 50vh; /* Initial height is 50% of the viewport height */
-                min-height: 250px; /* Don't let it get too small */
+                height: 60vh; /* Initial height is 50% of the viewport height */
+                min-height: 300px; /* Don't let it get too small */
                 max-height: 80vh; /* Let it get a bit bigger than 700px if needed */
                 resize: vertical; /* Allow user to resize the whole container */
                 overflow: hidden; /* <-- CORRECTED: Was 'auto', needs to be 'hidden' */
@@ -662,8 +662,54 @@
                 display: none !important;
             }
             /* --- END: FIX FOR TOP BAR TOGGLE --- */
+
+            /* --- START: MOBILE RESPONSIVE FIXES --- */
+            @media (max-width: 767px) {
+                #top-bar-row {
+                    justify-content: flex-start !important;
+                }
+
+                #dual-search-form {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+
+                #dual-search-form .btn {
+                    margin: 0.25rem 0 !important;
+                }
+
+                .notepad-container {
+                    height: 60vh; /* Taller on mobile */
+                }
+
+                #edit-toggle {
+                    bottom: 10px;
+                    right: 10px;
+                }
+                #sticky-controls-toggle {
+                    bottom: 10px;
+                    left: 10px;
+                }
+                #sticky-controls-panel {
+                    bottom: 70px; /* Position above toggle */
+                    left: 10px;
+                    width: 280px; /* A bit wider */
+                }
+
+                #tabEditor {
+                    min-width: 0;
+                    width: 95vw;
+                    right: 2.5vw;
+                    bottom: 10px;
+                }
+
+                #tabEditor input[type="url"] {
+                    width: 150px; /* Shrink URL input to fit */
+                }
+            }
+            /* --- END: MOBILE RESPONSIVE FIXES --- */
         </style>
-        </head>
+    </head>
 
     <body>
         <svg class="confetti"></svg>
@@ -715,7 +761,7 @@
                     <span class="copy-success" id="copy-success-msg">Copied!</span>
                 </div>
                 <div class="notepad-container">
-                <div class="notepad-scroll-inner">
+                    <div class="notepad-scroll-inner">
                         <div id="line-dots" aria-hidden="true">
                             <div id="line-dots-inner"></div>
                         </div>
@@ -783,7 +829,6 @@
                 Add Tab
             </button>
             <div id="clock-weather-settings" class="mt-4" style="border-top: 1px solid #555; padding-top: 1rem;">
-                
                 <div class="row">
                     <div class="col-md-6">
                         <strong>Clock &amp; Weather Settings</strong>
@@ -892,10 +937,10 @@
             let currentCoords = null; // Geolocation coords
             let lastTempC = null;
 
-            const CLOCK_24H_KEY = "sx3-clock-24h";
-            const WEATHER_SHOW_KEY = "sx3-weather-show";
-            const WEATHER_LOCATION_KEY = "sx3-weather-location";
-            const WEATHER_UNIT_KEY = "sx3-weather-unit"; // New key
+            const CLOCK_24H_KEY = "stroh-clock-24h";
+            const WEATHER_SHOW_KEY = "stroh-weather-show";
+            const WEATHER_LOCATION_KEY = "stroh-weather-location";
+            const WEATHER_UNIT_KEY = "stroh-weather-unit"; // New key
 
             function updateInlineClock() {
                 const now = new Date();
@@ -931,9 +976,9 @@
                 // --- FIX: Check if bar is hidden before running ---
                 const isTopBarHidden = $("#toggle-top-bar").is(":checked");
                 // --- START: ADDED CLOCK TOGGLE CHECK ---
-                const isClockHidden = localStorage.getItem("sx3-show-clock") === "0";
+                const isClockHidden = localStorage.getItem("stroh-show-clock") === "0";
                 if (isTopBarHidden || isClockHidden) {
-                // --- END: ADDED CLOCK TOGGLE CHECK ---
+                    // --- END: ADDED CLOCK TOGGLE CHECK ---
                     $("#inline-weather").hide(); // Ensure it's hidden
                     return; // Do not make API calls
                 }
@@ -989,7 +1034,7 @@
 
             async function updateWeather() {
                 // --- FIX: Check if bar is hidden before running ---
-                if ($("#toggle-top-bar").is(":checked") || localStorage.getItem("sx3-show-clock") === "0") {
+                if ($("#toggle-top-bar").is(":checked") || localStorage.getItem("stroh-show-clock") === "0") {
                     $("#inline-weather").hide();
                     return; // Do not make API calls
                 }
@@ -1157,7 +1202,7 @@
             }
 
             // Map tabs to their DOM panel and default iframe URLs (if any)
-            const tabSettingsKey = "sx3-tab-settings";
+            const tabSettingsKey = "stroh-tab-settings";
             const tabMap = {
                 Notepad: {
                     panel: "#notes",
@@ -1166,7 +1211,7 @@
                 // Removed Clock, Tasks, Stopwatch, IDE
             };
             // Removed tab1, tab2, tab3, tab4 from availablePanels
-            const availablePanels = ["#notes", "#tab0", "#tab1", "#tab2", "#tab3", "#tab4", "#tab5", "#tab6", "#tab7", "#tab8", "#tab9", "#tab10"];
+            const availablePanels = ["#notes", "#tab5", "#tab6", "#tab7", "#tab8", "#tab9", "#tab10"];
 
             function getAvailablePanel(usedPanels) {
                 for (const panel of availablePanels) {
@@ -1350,22 +1395,19 @@
                 });
             }
 
-            // --- START: JAVASCRIPT FIX ---
-            // All Notepad and Sticky Note code is defined *before* $(document).ready()
-            
+            /* ---------- line-dot helpers ---------- */
             const lineDots = document.getElementById("line-dots");
             const lineDotsInner = document.getElementById("line-dots-inner");
             const note = document.getElementById("note"); // NEW – textarea handle
             const copiedMsg = document.getElementById("copy-success-msg");
             const greenbarBg = document.querySelector(".greenbar-bg");
-            
-            /* ---------- line-dot helpers ---------- */
+
             function updateLineDots() {
                 if (!lineDotsInner || !note) return; // Guard against race condition
-                
+
                 // --- FIX: Check for visibility ---
                 if (note.offsetWidth === 0) return; // Don't run if hidden
-                
+
                 const lines = note.value.split("\n");
                 lineDotsInner.innerHTML = "";
                 // Setup mirror
@@ -1439,7 +1481,9 @@
 
             function flashCopied(msg = "Copied!") {
                 // Use the jQuery object for consistency
-                $(copiedMsg).text(msg).fadeIn(120, () => setTimeout(() => $(copiedMsg).fadeOut(300), 800));
+                $(copiedMsg)
+                    .text(msg)
+                    .fadeIn(120, () => setTimeout(() => $(copiedMsg).fadeOut(300), 800));
             }
 
             // Sticky Notes Logic
@@ -1448,7 +1492,7 @@
             const stickyAddBtn = document.getElementById("add-sticky-note");
             const stickyClearBtn = document.getElementById("clear-sticky-notes");
             const stickyBgSelect = document.getElementById("sticky-background-select");
-            const STICKY_KEY = "sx3-sticky-notes";
+            const STICKY_KEY = "stroh-sticky-notes";
 
             function saveStickyNotes() {
                 const notes = [];
@@ -1472,9 +1516,9 @@
             }
 
             /* ========= Config / storage keys (keep or merge with your existing) ========= */
-            const ORG_KEY = "sx3-sticky-organized";
-            const STACK_ANCHORS_KEY = "sx3-sticky-stack-anchors"; // { [colorKey]: {x,y} }
-            const STACK_ORDER_KEY = "sx3-sticky-stack-order"; // { [colorKey]: [noteId,...] }
+            const ORG_KEY = "stroh-sticky-organized";
+            const STACK_ANCHORS_KEY = "stroh-sticky-stack-anchors"; // { [colorKey]: {x,y} }
+            const STACK_ORDER_KEY = "stroh-sticky-stack-order"; // { [colorKey]: [noteId,...] }
 
             let STICKY_ORGANIZED = false;
             let stackDrag = null;
@@ -1702,50 +1746,134 @@
                 noteEl.append(body, controls);
                 document.body.appendChild(noteEl);
 
-                /* ── drag-to-move (while preserving resize) ── */
+                // --- START: TOUCH/PINCH/DRAG FIX ---
                 let offsetX = 0,
                     offsetY = 0,
                     isDragging = false;
+                let isPinching = false,
+                    initialPinchDistance = 0,
+                    initialPinchWidth = 0,
+                    initialPinchHeight = 0;
 
-                noteEl.addEventListener("mousedown", (e) => {
-                    /* ignore edits, controls, and the bottom-right resize grip */
-                    const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
-                    /* || e.target.closest(".sticky-note-controls"); */
+                function getPointerOffset(e) {
+                    const touch = e.touches ? e.touches[0] : null;
+                    const clientX = touch ? touch.clientX : e.clientX;
+                    const clientY = touch ? touch.clientY : e.clientY;
+                    const rect = noteEl.getBoundingClientRect();
+                    return {
+                        x: clientX - rect.left,
+                        y: clientY - rect.top,
+                    };
+                }
 
-                    const isResizeCorner = (() => {
-                        const corner = 37; // px
-                        return e.offsetX > noteEl.clientWidth - corner && e.offsetY > noteEl.clientHeight - corner;
-                    })();
+                function isResizeCorner(e) {
+                    const offset = getPointerOffset(e);
+                    const corner = 37; // px
+                    return offset.x > noteEl.clientWidth - corner && offset.y > noteEl.clientHeight - corner;
+                }
 
-                    if (isControl || isResizeCorner) return; // let browser handle default
+                function onMouseDown(e) {
+                    if (isResizeCorner(e) || e.target.isContentEditable || e.target.tagName === "BUTTON") return;
 
                     isDragging = true;
                     noteEl.classList.add("dragging");
                     noteEl.style.zIndex = 12001;
 
-                    offsetX = e.offsetX;
-                    offsetY = e.offsetY;
+                    offsetX = e.pageX - noteEl.offsetLeft;
+                    offsetY = e.pageY - noteEl.offsetTop;
 
-                    const onMove = (ev) => {
-                        noteEl.style.left = ev.pageX - offsetX + "px";
-                        noteEl.style.top = ev.pageY - offsetY + "px";
-                    };
-                    const onUp = () => {
-                        isDragging = false;
-                        noteEl.classList.remove("dragging");
-                        noteEl.style.zIndex = 12000;
-                        document.removeEventListener("mousemove", onMove);
-                        document.removeEventListener("mouseup", onUp);
-                        saveStickyNotes(); // persist new coords
-                    };
+                    document.addEventListener("mousemove", onMouseMove);
+                    document.addEventListener("mouseup", onMouseUp, { once: true });
+                }
 
-                    document.addEventListener("mousemove", onMove);
-                    document.addEventListener("mouseup", onUp);
-                });
+                function onTouchStart(e) {
+                    if (e.target.isContentEditable || e.target.tagName === "BUTTON") return;
 
-                /* save edits, resizes, clicks that finish without drag */
+                    if (e.touches.length === 1 && !isResizeCorner(e)) {
+                        e.preventDefault();
+                        isDragging = true;
+                        noteEl.classList.add("dragging");
+                        noteEl.style.zIndex = 12001;
+
+                        const touch = e.touches[0];
+                        offsetX = touch.pageX - noteEl.offsetLeft;
+                        offsetY = touch.pageY - noteEl.offsetTop;
+
+                        document.addEventListener("touchmove", onTouchMove, { passive: false });
+                        document.addEventListener("touchend", onTouchEnd, { once: true });
+                    } else if (e.touches.length === 2) {
+                        e.preventDefault();
+                        isDragging = false; // Stop any dragging
+                        isPinching = true;
+                        noteEl.classList.add("dragging"); // Use dragging style for feedback
+                        noteEl.style.zIndex = 12001;
+
+                        let touch1 = e.touches[0];
+                        let touch2 = e.touches[1];
+                        initialPinchDistance = Math.hypot(touch2.pageX - touch1.pageX, touch2.pageY - touch1.pageY);
+                        initialPinchWidth = noteEl.offsetWidth;
+                        initialPinchHeight = noteEl.offsetHeight;
+
+                        document.addEventListener("touchmove", onTouchMove, { passive: false });
+                        document.addEventListener("touchend", onTouchEnd, { once: true });
+                    }
+                }
+
+                function onMouseMove(e) {
+                    if (!isDragging) return;
+                    noteEl.style.left = e.pageX - offsetX + "px";
+                    noteEl.style.top = e.pageY - offsetY + "px";
+                }
+
+                function onTouchMove(e) {
+                    if (!isDragging && !isPinching) return;
+
+                    e.preventDefault(); // Always prevent scroll while moving/pinching
+
+                    if (isPinching && e.touches.length === 2) {
+                        let touch1 = e.touches[0];
+                        let touch2 = e.touches[1];
+                        let currentDist = Math.hypot(touch2.pageX - touch1.pageX, touch2.pageY - touch1.pageY);
+                        let scale = currentDist / initialPinchDistance;
+
+                        let newWidth = initialPinchWidth * scale;
+                        let newHeight = initialPinchHeight * scale;
+
+                        noteEl.style.width = Math.max(100, newWidth) + "px";
+                        noteEl.style.height = Math.max(100, newHeight) + "px";
+                    } else if (isDragging && e.touches.length === 1) {
+                        const touch = e.touches[0];
+                        noteEl.style.left = touch.pageX - offsetX + "px";
+                        noteEl.style.top = touch.pageY - offsetY + "px";
+                    }
+                }
+
+                function onMouseUp() {
+                    isDragging = false;
+                    noteEl.classList.remove("dragging");
+                    noteEl.style.zIndex = 12000;
+                    document.removeEventListener("mousemove", onMouseMove);
+                    saveStickyNotes();
+                }
+
+                function onTouchEnd() {
+                    isDragging = false;
+                    isPinching = false;
+                    noteEl.classList.remove("dragging");
+                    noteEl.style.zIndex = 12000;
+                    document.removeEventListener("touchmove", onTouchMove);
+                    saveStickyNotes();
+                }
+
+                noteEl.addEventListener("mousedown", onMouseDown);
+                noteEl.addEventListener("touchstart", onTouchStart, { passive: false });
+
+                // --- END: TOUCH/PINCH/DRAG FIX ---
+
+                /* save edits, resizes (desktop), clicks that finish without drag */
                 body.addEventListener("input", saveStickyNotes);
                 noteEl.addEventListener("mouseup", () => {
+                    // This now handles both mouse drag end AND desktop resize end
                     if (!isDragging) saveStickyNotes();
                 });
                 noteEl.addEventListener("mouseleave", () => {
@@ -1755,7 +1883,7 @@
                 /* initial persist */
                 saveStickyNotes();
             }
-            
+
             // Confetti background
             function drawConfetti() {
                 const svg = document.querySelector(".confetti");
@@ -1780,7 +1908,6 @@
             }
 
             $(document).ready(function () {
-            
                 $("#edit-toggle").on("click", function () {
                     const $editor = $("#tabEditor");
                     const visible = $editor.is(":visible");
@@ -1898,7 +2025,7 @@
                 $("#weather-location-input").val(currentLocation);
 
                 // --- START: NEW THEME (System/Light/Dark) INIT ---
-                const THEME_KEY = "sx3-theme"; // New key
+                const THEME_KEY = "stroh-theme"; // New key
                 const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
                 // Main function to apply the theme
@@ -1907,7 +2034,8 @@
                         document.body.classList.add("dark-mode");
                     } else if (theme === "light") {
                         document.body.classList.remove("dark-mode");
-                    } else { // "system"
+                    } else {
+                        // "system"
                         if (prefersDarkScheme.matches) {
                             document.body.classList.add("dark-mode");
                         } else {
@@ -1942,20 +2070,20 @@
                 // --- END: NEW THEME INIT ---
 
                 // --- Top Bar Toggle Init ---
-                const KEY = "sx3-top-bar-hidden";
+                const KEY = "stroh-top-bar-hidden";
                 const $topBar = $("#top-bar-row");
                 let topBarIsHidden = false; // <-- Create a variable for it
-                
+
                 // --- START: NEW Top Bar Item Toggles Init ---
-                const searchBarKey = "sx3-show-search";
-                const clockKey = "sx3-show-clock";
-                const passwordKey = "sx3-show-password";
-            
+                const searchBarKey = "stroh-show-search";
+                const clockKey = "stroh-show-clock";
+                const passwordKey = "stroh-show-password";
+
                 // 1. Find elements
                 const $searchCol = $("#search-bar-col");
                 const $clockCol = $("#clock-col");
                 const $passwordCol = $("#password-col");
-                
+
                 const $toggleSearch = $("#toggle-search-bar");
                 const $toggleClock = $("#toggle-clock");
                 const $togglePassword = $("#toggle-password-gen");
@@ -1974,30 +2102,31 @@
                 $passwordCol.toggleClass("top-bar-hidden", !showPassword);
 
                 // 3. Add change listeners
-                $toggleSearch.on("change", function() {
+                $toggleSearch.on("change", function () {
                     const isChecked = $(this).is(":checked");
                     localStorage.setItem(searchBarKey, isChecked ? "1" : "0");
                     $searchCol.toggleClass("top-bar-hidden", !isChecked);
                 });
 
-                $toggleClock.on("change", function() {
+                $toggleClock.on("change", function () {
                     const isChecked = $(this).is(":checked");
                     localStorage.setItem(clockKey, isChecked ? "1" : "0");
                     $clockCol.toggleClass("top-bar-hidden", !isChecked);
                     // If we just hid the clock, hide weather. If we just showed it, re-init weather (if enabled)
                     if (!isChecked) {
                         $("#inline-weather").hide();
-                    } else if (showWeather && !topBarIsHidden) { // showWeather is the other toggle's var
+                    } else if (showWeather && !topBarIsHidden) {
+                        // showWeather is the other toggle's var
                         initWeather();
                     }
                 });
 
-                $togglePassword.on("change", function() {
+                $togglePassword.on("change", function () {
                     const isChecked = $(this).is(":checked");
                     localStorage.setItem(passwordKey, isChecked ? "1" : "0");
                     $passwordCol.toggleClass("top-bar-hidden", !isChecked);
                 });
-                
+
                 // --- END: NEW Top Bar Item Toggles Init ---
 
                 // Make sure the Save button persists and applies the current checkbox state
@@ -2006,12 +2135,13 @@
                         const checked = $("#toggle-top-bar").is(":checked");
                         localStorage.setItem(KEY, checked ? "1" : "0");
                         $topBar.toggleClass("top-bar-hidden", checked);
-                        
+
                         // This logic is duplicated in the 'change' event, but it's safe to run here too
                         if (checked) {
                             $("#inline-weather").hide(); // Bar is hidden, hide weather
-                        } else if (showWeather) { // Bar is visible and user wants weather
-                            initWeather(); 
+                        } else if (showWeather) {
+                            // Bar is visible and user wants weather
+                            initWeather();
                         }
                     } catch (e) {
                         console.warn("Top bar persistence failed:", e);
@@ -2031,11 +2161,11 @@
                             $("#inline-weather").hide();
                         } else {
                             // Bar is now VISIBLE. Check if we should re-start weather.
-                            if (showWeather) { // 'showWeather' is the global var from the *other* toggle
+                            if (showWeather) {
+                                // 'showWeather' is the global var from the *other* toggle
                                 initWeather();
                             }
                         }
-
                     } catch (e) {
                         console.warn("Top bar toggle failed:", e);
                     }
@@ -2051,13 +2181,13 @@
                 }
                 // --- END Top Bar Toggle Init ---
 
-
                 // Start clock
                 updateInlineClock();
                 setInterval(updateInlineClock, 1000);
 
                 // Init weather if toggled on AND top bar is not hidden
-                if (showWeather && !topBarIsHidden && showClock) { // <-- ADDED showClock check
+                if (showWeather && !topBarIsHidden && showClock) {
+                    // <-- ADDED showClock check
                     initWeather();
                     $("#weather-options").show();
                 } else if (showWeather) {
@@ -2075,11 +2205,12 @@
                 $("#toggle-weather").on("change", function () {
                     showWeather = $(this).is(":checked");
                     localStorage.setItem(WEATHER_SHOW_KEY, showWeather ? "1" : "0");
-                    
+
                     const isTopBarHidden = $("#toggle-top-bar").is(":checked"); // Get top bar state
                     const clockColEnabled = $("#toggle-clock").is(":checked"); // Get current clock state
 
-                    if (showWeather && !isTopBarHidden && clockColEnabled) { // <-- ADDED clockColEnabled check
+                    if (showWeather && !isTopBarHidden && clockColEnabled) {
+                        // <-- ADDED clockColEnabled check
                         // Only init if bar AND clock are visible
                         initWeather();
                         $("#weather-options").show();
@@ -2122,7 +2253,7 @@
                 const $copyBtn = $("#copy-notepad");
                 const $clearBtn = $("#clear-notepad");
                 const $copyMsg = $("#copy-success-msg");
-                const LS_KEY = "sx3-notes-content";
+                const LS_KEY = "stroh-notes-content";
                 $note.val(localStorage.getItem(LS_KEY) || "");
                 // updateLineDots(); // <-- This is now called by the tab click
                 $note.on("input", () => {
@@ -2155,7 +2286,7 @@
 
                         $note.val("").trigger("input"); // This will trigger the 'input' event, saving "" and updating dots
                     });
-                
+
                 note.addEventListener("input", updateLineDots);
                 note.addEventListener("scroll", syncScroll);
                 window.addEventListener("resize", updateLineDots);
@@ -2176,7 +2307,6 @@
                         if (target === "#notes") {
                             updateLineDots();
                         }
-                        
                     }
                 });
 
@@ -2188,7 +2318,7 @@
 
                 // --- All-Caps TOGGLE + auto-capitalize logic ---
                 (function () {
-                    const CAPS_LS_KEY = "sx3-notes-allcaps";
+                    const CAPS_LS_KEY = "stroh-notes-allcaps";
                     const $capBtn = $("#capitalize-notepad");
                     const noteEl = document.getElementById("note");
 
@@ -2318,7 +2448,7 @@
 
                     const key = colorKeyFor(note);
 
-                    // pop the clicked note to the top of its stack and re-layout
+                    // NEW: pop the clicked note to the top of its stack and re-layout
                     bumpToTopInOrder(key, note);
                     relayoutSingleStack(key);
 
@@ -2381,6 +2511,7 @@
                 });
 
                 stickyToggle.addEventListener("click", function () {
+                    // --- THIS IS THE FIX ---
                     // The panel uses display:flex, not display:block
                     stickyPanel.style.display = stickyPanel.style.display === "flex" ? "none" : "flex";
                 });
@@ -2461,7 +2592,6 @@
                 // --- Confetti ---
                 window.addEventListener("resize", drawConfetti);
                 drawConfetti();
-                
             });
         </script>
         <script>
