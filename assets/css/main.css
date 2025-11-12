@@ -1,0 +1,57 @@
+@charset "UTF-8";
+@import url(font-awesome.min.css);
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300");
+#systems.hidden {
+    display: none;
+}
+
+#wrap {
+    width: 100%;
+    height: 90%;
+    padding: 15px;
+    overflow: auto;
+}
+
+#note {
+    width: 100%;
+    height: 700px;
+    border: 1px solid green;
+}
+
+#tab6 {
+    width: 100%;
+    height: 50%;
+    background-color: white;
+}
+
+#tab4 {
+    overflow: hidden;
+}
+
+body {
+    background: url(https://res.cloudinary.com/stroh-sentral/image/upload/e_blur:888,q_auto/v1542311273/stroh.io/hub/img/maxresdefault.jpg) no-repeat center center fixed;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    color: rgb(255, 255, 255);
+}
+
+.left-bar {
+    display: flex;
+    align-items: left;
+    padding-left: 30%;
+}
+
+.responded {
+    color: rgb(52, 255, 52);
+}
+
+.checking,
+.unchecked {
+    color: rgb(255, 161, 46);
+}
+
+.timeout {
+    color: rgb(255, 66, 66);
+}
