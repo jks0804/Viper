@@ -13,21 +13,6 @@
     <script src="//code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="//cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <style>
-        /*body {
-                background: url(//res.cloudinary.com/stroh-sentral/image/upload/e_blur:888,q_auto/v1542311273/stroh.io/hub/img/maxresdefault.jpg) no-repeat center center fixed;
-                background-size: cover;
-                color: #fff;
-            }
-            
-            body {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgICAgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KCiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJub25lIi8+CgogIDwhLS0gOTAncyBjb25mZXR0aSBiaXRzIC0tPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjQiIGZpbGw9IiNGRjZFQzciLz4KICA8Y2lyY2xlIGN4PSI3NSIgY3k9IjMwIiByPSIzIiBmaWxsPSIjMDBGRkQxIi8+CiAgPGNpcmNsZSBjeT0iNTAiIGN5PSI4MCIgcj0iNSIgZmlsbD0iI0ZGRDcwMCIvPgoKICA8cG9seWdvbiBwb2ludHM9IjEwLDgwIDE1LDcwIDIwLDgwIiBmaWxsPSIjN0I2OEVFIi8+CiAgPHBvbHlnW4gcG9pbnRzPSI4MCwxNSA4NSwyNSA3NSwyNSIgZmlsbD0iI0ZGNDUwMCIvPgogIDxwb2x5Z29uIHBvaW50cz0iNDAsNTAgNDUsNDAgNTAsNTAiIGZpbGw9IiMwMEJGRkYiLz4KCiAgPHBhdGggZD0iTTYwLDYwIHE1LC01IDEwLDAgdDEwLDAiIHN0cm9rZT0iI0ZGMTQ5MyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTEwLDQwIHEzLC0zIDYsMCB0NiwwIiBzdHJva2U9IiMzMkNEMzIiIHN0cm9rZS1pZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNODE1LDg1IHE0LC00IDgsMCIgc3Ryb2tlPSIjRkY4QzAwIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIvPgoKICA8IS0tICJTdHJvaCIgd2F0ZXJtYXJrLCBzbGFudGVkICszMMKwIC0tPgogIDx0ZXh0IHg9Ijg0IiB5PSI0MCIKICAgICAgICB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgIGZpbGw9IiMwMDAiCiAgICAgICAgZmlsbC1vcGFjaXR5PSIwLjA3IgogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjIwIgogICAgICAgIHRyYW5zZm9ybT0icm90YXRlKDMwIDUwIDUwKSI+CiAgICBTdHJvaAogIDwvdGV4dD4KCiAgPCEtLSBTZWNvbmQgY29weSwgb2Zmc2V0IG91dHNpZGUgdGhlIGJveCBmb3Igc2VhbWxlc3MgdGlsaW5nIC0tPgogIDx0ZXh0IHg9Ii0yNiIgeT0iNjUiCiAgICAgICAgdGV4dC1WGuY2hvcj0ibWlkZGxlIgogICAgICAgIGZpbGw9IiMwMDAiCiAgICAgICAgZmlsbC1vcGFjaXR5PSIwLjA3IgogICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjIwIgogICAgICAgIHRyYW5zZm9ybT0icm90YXRlKDMwID0xMCA4MCkiPgogICAgU3Ryb2gKICA8L3RleHQ+Cjwvc3ZnPg==");
-                background-repeat: repeat;
-                background-color: transparent;
-            }
-            */
         body {
             background: linear-gradient(135deg, #f7f7f7 0%, #f5f5e6 100%);
             color: #f7f7f7;
@@ -85,8 +70,6 @@
 
         .search-form-compact .form-control {
             min-width: 0;
-            /* width: 180px; */
-            /* Removed fixed width to allow responsive shrink/grow */
         }
 
         .search-form-compact .btn {
@@ -380,8 +363,6 @@
         .notepad-container {
             position: relative;
             display: block;
-            /* height: 700px; */
-            /* <-- REMOVED */
             height: 60vh;
             /* Initial height is 50% of the viewport height */
             min-height: 300px;
@@ -597,6 +578,10 @@
             border: 1px solid rgba(0, 0, 0, 0.05);
             white-space: nowrap;
             /* Keep clock/weather content on one line */
+            cursor: pointer;
+            /* Indicates interactive */
+            user-select: none;
+            position: relative;
         }
 
         #inline-clock {
@@ -615,6 +600,11 @@
         #inline-weather-location {
             font-weight: 500;
             margin-left: 5px;
+        }
+
+        /* Stopwatch Controls */
+        #view-stopwatch .btn-link {
+            text-decoration: none;
         }
 
         @keyframes spin {
@@ -642,6 +632,16 @@
             background: rgba(0, 0, 0, 0.3);
             border-color: rgba(255, 255, 255, 0.1);
         }
+
+        /* Ensure stopwatch icons are visible in dark mode */
+        .dark-mode #sw-btn-toggle {
+            color: #fff !important;
+        }
+
+        .dark-mode #sw-btn-reset {
+            color: #ff6b6b !important;
+        }
+
 
         .dark-mode .nav-tabs .nav-link {
             color: #adb5bd;
@@ -751,13 +751,28 @@
             </div>
 
             <div class="col-md-auto" id="clock-col">
-                <div id="inline-clock-weather-display" class="text-center mx-2" style="margin-bottom: 0.6rem;">
-                    <div id="inline-clock" class="h4" style="font-weight: 300; margin-bottom: 0;">--:--:--</div>
-                    <div id="inline-weather" class="small" style="display: none;">
-                        <i id="inline-weather-icon" class="fas fa-spinner loading"></i>
-                        <span id="inline-weather-temp">--°</span>
-                        <span id="inline-weather-desc">Loading...</span>
-                        <span id="inline-weather-location"></span>
+                <div id="inline-clock-weather-display" class="text-center mx-2" style="margin-bottom: 0.6rem;"
+                    title="Click to toggle Stopwatch">
+                    <div id="view-clock">
+                        <div id="inline-clock" class="h4" style="font-weight: 300; margin-bottom: 0;">--:--:--</div>
+                        <div id="inline-weather" class="small" style="display: none;">
+                            <i id="inline-weather-icon" class="fas fa-spinner loading"></i>
+                            <span id="inline-weather-temp">--°</span>
+                            <span id="inline-weather-desc">Loading...</span>
+                            <span id="inline-weather-location"></span>
+                        </div>
+                    </div>
+
+                    <div id="view-stopwatch" style="display: none;">
+                        <div id="stopwatch-display" class="h4"
+                            style="font-weight: 300; margin-bottom: 0; font-family: 'Courier New', monospace;">
+                            00:00:00.0</div>
+                        <div class="stopwatch-controls small">
+                            <button id="sw-btn-toggle" class="btn btn-sm btn-link text-dark p-0 me-2"
+                                title="Start/Pause"><i class="fas fa-play"></i></button>
+                            <button id="sw-btn-reset" class="btn btn-sm btn-link text-danger p-0" title="Reset"><i
+                                    class="fas fa-redo"></i></button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2283,6 +2298,68 @@
                     initWeather(); // initWeather() already has the check for the top bar
                 }
             });
+
+            /* --- STOPWATCH LOGIC START --- */
+            let swInterval = null;
+            let swElapsed = 0;
+            let swRunning = false;
+
+            function formatTime(ms) {
+                const d = new Date(ms);
+                const h = String(Math.floor(ms / 3600000)).padStart(2, '0');
+                const m = String(d.getUTCMinutes()).padStart(2, '0');
+                const s = String(d.getUTCSeconds()).padStart(2, '0');
+                const f = String(Math.floor(d.getUTCMilliseconds() / 100)).slice(0, 1); // tenths
+                return `${h}:${m}:${s}.${f}`;
+            }
+
+            // Toggle between Clock and Stopwatch view
+            $("#inline-clock-weather-display").on("click", function (e) {
+                // Prevent toggling if user clicked a button inside the stopwatch controls
+                if ($(e.target).closest("button").length) return;
+
+                const $clockView = $("#view-clock");
+                const $stopwatchView = $("#view-stopwatch");
+
+                if ($clockView.is(":visible")) {
+                    $clockView.hide();
+                    $stopwatchView.show();
+                } else {
+                    $stopwatchView.hide();
+                    $clockView.show();
+                }
+            });
+
+            // Start/Pause Button
+            $("#sw-btn-toggle").on("click", function (e) {
+                e.stopPropagation(); // Prevent view toggle
+                if (swRunning) {
+                    clearInterval(swInterval);
+                    $(this).html('<i class="fas fa-play"></i>');
+                    $(this).attr('title', 'Start');
+                } else {
+                    const start = Date.now() - swElapsed;
+                    swInterval = setInterval(() => {
+                        swElapsed = Date.now() - start;
+                        $("#stopwatch-display").text(formatTime(swElapsed));
+                    }, 100);
+                    $(this).html('<i class="fas fa-pause"></i>');
+                    $(this).attr('title', 'Pause');
+                }
+                swRunning = !swRunning;
+            });
+
+            // Reset Button
+            $("#sw-btn-reset").on("click", function (e) {
+                e.stopPropagation(); // Prevent view toggle
+                clearInterval(swInterval);
+                swRunning = false;
+                swElapsed = 0;
+                $("#stopwatch-display").text("00:00:00.0");
+                $("#sw-btn-toggle").html('<i class="fas fa-play"></i>');
+                $("#sw-btn-toggle").attr('title', 'Start');
+            });
+            /* --- STOPWATCH LOGIC END --- */
 
             // --- Tab Init ---
             const settings = loadTabSettings();
