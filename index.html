@@ -38,14 +38,6 @@
             mix-blend-mode: var(--bg-logo-blend);
         }
 
-        body.sticky-organized .sticky-note {
-            cursor: grab;
-        }
-
-        body.sticky-organized .sticky-note:active {
-            cursor: grabbing;
-        }
-
         .confetti {
             pointer-events: none;
             position: fixed;
@@ -214,123 +206,670 @@
             background: #f7eebb;
         }
 
+        /* === NeoBoard v10 (HUB integration) === */
+        .nb-note {
+            position: absolute;
+            min-width: 140px;
+            min-height: 120px;
+            width: 240px;
+            height: 220px;
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 2px 4px rgba(0, 0, 0, 0.15);
+            background: #fff475;
+            color: #2a2a1a;
+            resize: both;
+            overflow: hidden;
+            transition: box-shadow 0.25s, transform 0.25s, opacity 0.25s;
+            animation: nbNoteIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 12000;
+            touch-action: none;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        @keyframes nbNoteIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85) rotate(-2deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .nb-note.nb-dragging {
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.15);
+            transform: rotate(-1deg) scale(1.02);
+            z-index: 12999 !important;
+            cursor: grabbing;
+        }
+
+        .nb-note.nb-pinned {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 2px #ff7ae9;
+        }
+
+        .nb-note.nb-pinned::after {
+            content: "📌";
+            position: absolute;
+            top: -10px;
+            right: -8px;
+            font-size: 18px;
+            transform: rotate(20deg);
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+            pointer-events: none;
+        }
+
+        .nb-note.nb-dim {
+            opacity: 0.18;
+        }
+
+        .nb-note.nb-hit {
+            box-shadow: 0 0 0 2px #5ee2c7, 0 8px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Organize-by-color stacking */
+        .nb-note.nb-stacked {
+            transform: rotate(var(--nb-tilt, 0deg));
+            transition: transform 0.18s, left 0.25s cubic-bezier(.4, 0, .2, 1), top 0.25s cubic-bezier(.4, 0, .2, 1), box-shadow 0.25s;
+        }
+
+        body.nb-organized .nb-note {
+            cursor: grab;
+        }
+
+        body.nb-organized .nb-note:active {
+            cursor: grabbing;
+        }
+
+        body.nb-organized .nb-note.nb-stack-dragging {
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+            z-index: 13000 !important;
+        }
+
+        .nb-pbtn.nb-active {
+            background: linear-gradient(135deg, #5ee2c7, #4cc9b0);
+            border-color: transparent;
+            color: #0a1d1a;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(94, 226, 199, 0.3);
+        }
+
+        .nb-pbtn.nb-active:hover {
+            box-shadow: 0 6px 18px rgba(94, 226, 199, 0.45);
+        }
+
+        .nb-note-header {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 4px 6px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            cursor: grab;
+            flex-shrink: 0;
+        }
+
+        .nb-note-header:active {
+            cursor: grabbing;
+        }
+
+        .nb-note-title {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: inherit;
+            min-width: 0;
+            user-select: text;
+            -webkit-user-select: text;
+            font-family: inherit;
+        }
+
+        .nb-note-title::placeholder {
+            color: rgba(0, 0, 0, 0.35);
+            font-weight: 500;
+        }
+
+        .nb-btn {
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            border-radius: 6px;
+            width: 22px;
+            height: 22px;
+            font-size: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: inherit;
+            transition: background 0.25s, transform 0.1s;
+            flex-shrink: 0;
+            padding: 0;
+            font-family: inherit;
+        }
+
+        .nb-btn:hover {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .nb-btn:active {
+            transform: scale(0.92);
+        }
+
+        .nb-btn.nb-danger:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .nb-note-content {
+            flex: 1;
+            outline: none;
+            font-size: 13.5px;
+            line-height: 1.5;
+            padding: 6px 4px 4px;
+            overflow-y: auto;
+            user-select: text;
+            -webkit-user-select: text;
+            cursor: text;
+            word-wrap: break-word;
+            color: inherit;
+        }
+
+        .nb-note-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .nb-note-content::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 3px;
+        }
+
+        .nb-note-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 4px 0;
+            font-size: 10px;
+            opacity: 0.55;
+            flex-shrink: 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            margin-top: 4px;
+        }
+
+        .nb-format-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            padding: 4px;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: 6px;
+            margin-bottom: 4px;
+            animation: nbSlideDown 0.2s ease;
+        }
+
+        @keyframes nbSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nb-format-bar button {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 11px;
+            cursor: pointer;
+            color: #222;
+            font-weight: 600;
+        }
+
+        .nb-format-bar button:hover {
+            background: white;
+        }
+
+        .nb-format-bar input[type=color] {
+            width: 22px;
+            height: 22px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        /* NeoBoard panel (replaces #sticky-controls-panel) */
         #sticky-controls-panel {
             display: none;
             position: fixed;
-            left: 20px;
             bottom: 80px;
-            background-color: #fff475;
-            color: #222;
+            left: 20px;
+            width: 280px;
+            background: rgba(16, 18, 27, 0.85);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
             z-index: 18001;
-            width: 260px;
-            min-height: 120px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-            border-radius: 10px;
-            border: 1px solid #cbbe8e;
-            padding: 16px 12px 12px 12px;
-            flex-direction: column;
-            gap: 8px;
-            font-size: 16px;
+            color: rgba(255, 255, 255, 0.92);
+            overflow: hidden;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
             user-select: none;
         }
 
-        #sticky-controls-panel select,
-        #sticky-controls-panel button,
-        #sticky-controls-panel input[type="text"] {
-            margin-bottom: 8px;
-            font-size: 15px;
+        #sticky-controls-panel.nb-open {
+            display: block;
         }
 
-        #sticky-controls-panel .bottom-buttons {
+        .nb-panel-head {
             display: flex;
+            align-items: center;
             gap: 8px;
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .sticky-note {
-            width: 200px;
-            height: 200px;
-            min-width: 100px;
-            min-height: 100px;
-            padding: 12px 10px 10px 16px;
-            box-shadow: 0 2px 13px rgba(70, 70, 60, 0.22);
-            position: absolute;
+        .nb-panel-logo {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #8ab4f8, #ff7ae9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(138, 180, 248, 0.4);
+            flex-shrink: 0;
+        }
+
+        .nb-panel-title {
+            flex: 1;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            background: linear-gradient(to right, #8ab4f8, #ff7ae9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nb-panel-body {
+            padding: 12px;
             display: flex;
             flex-direction: column;
-            border-radius: 12px;
-            cursor: move;
-            resize: both;
-            overflow: auto;
-            background: #fff475;
-            color: #181818;
-            z-index: 12000;
-            border: 1px solid #e3e3b0;
-            transition: box-shadow 0.15s, border 0.15s;
-        }
-
-        .sticky-note:active,
-        .sticky-note.dragging {
-            box-shadow: 0 8px 24px rgba(70, 70, 60, 0.22);
-            border: 2px solid #babc7a;
-        }
-
-        .sticky-note-content {
-            flex: 1;
-            min-height: 50px;
-            outline: none;
-            border: none;
-            background: transparent;
-            font-size: 15px;
-            padding: 0;
-            margin: 0;
-            resize: none;
+            gap: 10px;
+            max-height: calc(100vh - 180px);
             overflow-y: auto;
-            word-break: break-word;
         }
 
-        .sticky-note-controls {
+        .nb-panel-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .nb-panel-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+
+        .nb-field {
             display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 6px;
-            margin-top: 5px;
+            flex-direction: column;
+            gap: 4px;
         }
 
-        .sticky-note button,
-        .sticky-note .clipboard-btn {
-            background: #fff;
-            color: #444;
-            border: 1px solid #d6d6a8;
-            padding: 2px 10px;
-            font-size: 14px;
-            cursor: pointer;
-            border-radius: 7px;
-            box-shadow: 0 1px 4px rgba(180, 180, 90, 0.08);
-            line-height: 1;
-            transition: background 0.15s, border 0.15s;
+        .nb-field-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.6);
         }
 
-        .sticky-note button:hover,
-        .sticky-note .clipboard-btn:hover {
-            background: #f7eebb;
-            border-color: #babc7a;
-        }
-
-        .sticky-note .clipboard-btn {
-            font-size: 17px;
-            padding: 2px 8px;
-        }
-
-        .sticky-note .clipboard-success {
-            color: #21d157;
+        .nb-select,
+        .nb-input {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: rgba(255, 255, 255, 0.92);
             font-size: 13px;
-            padding-left: 5px;
-            display: none;
+            font-family: inherit;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s;
+            margin: 0;
         }
 
-        /* Highlight sticky note on match */
-        .sticky-note-dim {
-            opacity: 0.28 !important;
-            filter: grayscale(60%);
+        .nb-select:focus,
+        .nb-input:focus {
+            border-color: #8ab4f8;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nb-select option {
+            background: #1a1d2e;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .nb-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .nb-row>* {
+            flex: 1;
+        }
+
+        .nb-pbtn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.25s;
+            white-space: nowrap;
+            margin: 0;
+        }
+
+        .nb-pbtn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .nb-pbtn:active {
+            transform: translateY(0);
+        }
+
+        .nb-pbtn.nb-primary {
+            background: linear-gradient(135deg, #8ab4f8, #6c9ef0);
+            border-color: transparent;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(138, 180, 248, 0.3);
+        }
+
+        .nb-pbtn.nb-primary:hover {
+            box-shadow: 0 6px 18px rgba(138, 180, 248, 0.45);
+        }
+
+        .nb-pbtn.nb-pdanger:hover {
+            background: rgba(231, 76, 60, 0.25);
+            border-color: #e74c3c;
+        }
+
+        .nb-pbtn.nb-icon {
+            padding: 8px;
+            min-width: 36px;
+            flex: 0 0 auto;
+        }
+
+        .nb-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 4px 2px 0;
+        }
+
+        .nb-help-key {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 10px;
+            font-family: monospace;
+            margin: 0 1px;
+        }
+
+        details.nb-shortcuts {
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+
+        details.nb-shortcuts summary {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            padding: 2px 0;
+            list-style: none;
+        }
+
+        details.nb-shortcuts summary::before {
+            content: "▸ ";
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        details.nb-shortcuts[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        .nb-shortcut-list {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.7;
+            padding-top: 6px;
+        }
+
+        /* Color popup */
+        .nb-color-popup {
+            position: absolute;
+            background: rgba(16, 18, 27, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 8px;
+            display: none;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            z-index: 18002;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .nb-color-popup.nb-open {
+            display: grid;
+        }
+
+        .nb-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .nb-swatch:hover {
+            transform: scale(1.15);
+        }
+
+        .nb-swatch.nb-custom {
+            background: conic-gradient(from 0deg, red, yellow, lime, cyan, blue, magenta, red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nb-swatch.nb-custom input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        #nb-toast-stack {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99001;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .nb-toast {
+            background: rgba(16, 18, 27, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            animation: nbToastIn 0.3s ease, nbToastOut 0.3s ease 2.7s forwards;
+            max-width: 320px;
+        }
+
+        .nb-toast.nb-success {
+            border-left: 3px solid #5ee2c7;
+        }
+
+        .nb-toast.nb-error {
+            border-left: 3px solid #e74c3c;
+        }
+
+        .nb-toast.nb-info {
+            border-left: 3px solid #8ab4f8;
+        }
+
+        @keyframes nbToastIn {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes nbToastOut {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+
+        /* Modal */
+        .nb-modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 99002;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.92);
+            font-family: 'Inter', system-ui, sans-serif;
+            animation: nbFadeIn 0.2s ease;
+        }
+
+        .nb-modal-bg.nb-open {
+            display: flex;
+        }
+
+        @keyframes nbFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .nb-modal {
+            background: rgba(16, 18, 27, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 24px;
+            min-width: 320px;
+            max-width: 90vw;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            animation: nbModalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes nbModalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .nb-modal h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .nb-modal p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .nb-modal-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .nb-modal input[type=text] {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 10px;
+            color: rgba(255, 255, 255, 0.92);
+            font-family: inherit;
+            font-size: 14px;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        .nb-modal input[type=text]:focus {
+            border-color: #8ab4f8;
+        }
+
+        #nb-import-file {
+            display: none;
         }
 
         .notepad-controls {
@@ -515,26 +1054,6 @@
             outline: none;
             flex: 1;
             overflow-y: scroll;
-        }
-
-        /* stacked look while organized */
-        .sticky-note.sticky-stacked {
-            transform: rotate(var(--tilt, 0deg));
-            transition: transform 0.15s, left 0.2s, top 0.2s;
-        }
-
-        /* optional: make the label look like a compact toggle */
-        #organize-toggle-wrap {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            cursor: pointer;
-            user-select: none;
-            margin-top: 0.35rem;
-        }
-
-        #organize-toggle-wrap input {
-            transform: scale(1.2);
         }
 
         /* --- New Clock/Weather Styles --- */
@@ -740,12 +1259,13 @@
                             style="font-weight: 300; margin-bottom: 0; font-family: 'Courier New', monospace;">
                             00:00:00.0</div>
                         <div class="stopwatch-controls small">
-                            <button type="button" id="sw-btn-toggle" class="btn btn-sm btn-link text-dark p-0" title="Start/Pause"><i
-                                    class="fas fa-play"></i></button>
-                            <button type="button" id="sw-btn-reverse" class="btn btn-sm btn-link text-secondary p-0 mx-3"
-                                title="Reverse Direction"><i class="fas fa-arrow-up"></i></button>
-                            <button type="button" id="sw-btn-reset" class="btn btn-sm btn-link text-danger p-0" title="Reset"><i
-                                    class="fas fa-redo"></i></button>
+                            <button type="button" id="sw-btn-toggle" class="btn btn-sm btn-link text-dark p-0"
+                                title="Start/Pause"><i class="fas fa-play"></i></button>
+                            <button type="button" id="sw-btn-reverse"
+                                class="btn btn-sm btn-link text-secondary p-0 mx-3" title="Reverse Direction"><i
+                                    class="fas fa-arrow-up"></i></button>
+                            <button type="button" id="sw-btn-reset" class="btn btn-sm btn-link text-danger p-0"
+                                title="Reset"><i class="fas fa-redo"></i></button>
                         </div>
                     </div>
                 </div>
@@ -919,36 +1439,69 @@
         🗒️
     </button>
     <div id="sticky-controls-panel">
-        <select id="sticky-background-select">
-            <option value="#fff475">Yellow</option>
-            <option value="#f28b82">Red</option>
-            <option value="#ccff90">Green</option>
-            <option value="#a7ffeb">Turquoise</option>
-            <option value="#d7aefb">Purple</option>
-            <option value="#fdcfe8">Pink</option>
-            <option value="#e6c9a8">Brown</option>
-            <option value="#e8eaed">Gray</option>
-        </select>
-        <button type="button" id="add-sticky-note">
-            + Add Sticky Note
-        </button>
-        <div class="bottom-buttons">
-            <button type="button" id="clear-sticky-notes" title="Clear All Sticky Notes">
-                🗑️
-            </button>
-            <button type="button" id="export-sticky-notes" title="Export Sticky Notes">
-                💾 Export
-            </button>
-            <button type="button" id="import-sticky-notes" title="Import Sticky Notes">
-                📂 Import
-            </button>
-            <input type="file" id="import-sticky-file" accept="application/json" style="display: none;">
+        <div class="nb-panel-body">
+            <div class="nb-field">
+                <label class="nb-field-label">Workspace</label>
+                <div class="nb-row">
+                    <select id="nb-workspace-select" class="nb-select"></select>
+                    <button type="button" class="nb-pbtn nb-icon" id="nb-rename-ws-btn"
+                        title="Rename workspace">✏️</button>
+                    <button type="button" class="nb-pbtn nb-icon nb-pdanger" id="nb-delete-ws-btn"
+                        title="Delete workspace">🗑️</button>
+                </div>
+            </div>
+
+            <div class="nb-field">
+                <label class="nb-field-label">Default new-note color</label>
+                <select id="sticky-background-select" class="nb-select">
+                    <option value="#fff475">Yellow</option>
+                    <option value="#f28b82">Red</option>
+                    <option value="#ccff90">Green</option>
+                    <option value="#a7ffeb">Turquoise</option>
+                    <option value="#d7aefb">Purple</option>
+                    <option value="#fdcfe8">Pink</option>
+                    <option value="#e6c9a8">Brown</option>
+                    <option value="#e8eaed">Gray</option>
+                </select>
+            </div>
+
+            <button type="button" class="nb-pbtn nb-primary" id="add-sticky-note">＋ New Note</button>
+
+            <button type="button" class="nb-pbtn" id="nb-organize-btn" aria-pressed="false"
+                title="Group same-colored notes into draggable stacks">🧹 Organize by color</button>
+
+            <div class="nb-row">
+                <button type="button" class="nb-pbtn" id="export-sticky-notes" title="Export all data">⬇ Export</button>
+                <button type="button" class="nb-pbtn" id="import-sticky-notes" title="Import data">⬆ Import</button>
+            </div>
+            <input type="file" id="nb-import-file" accept="application/json">
+
+            <button type="button" class="nb-pbtn nb-pdanger" id="clear-sticky-notes"
+                title="Delete all notes in this workspace">🗑️ Clear workspace notes</button>
+
+            <div class="nb-stats" id="nb-stats">0 notes · 0 pinned</div>
+
+            <details class="nb-shortcuts">
+                <summary>Tips</summary>
+                <div class="nb-shortcut-list">
+                    <span class="nb-help-key">Ctrl</span>+<span class="nb-help-key">N</span> new note<br>
+                    <span class="nb-help-key">Ctrl</span>+<span class="nb-help-key">D</span> duplicate selected<br>
+                    Drag notes by their header.<br>
+                    Click 🎨 to recolor · 📍 to pin.<br>
+                    ↩️ sends a note to the Notepad.<br>
+                    🧹 Organize stacks like-colored notes — click a buried note to bring it forward, drag to move the
+                    whole stack.
+                </div>
+            </details>
         </div>
-        <label id="organize-toggle-wrap" title="Group by color and dock">
-            <input type="checkbox" id="toggle-sticky-organization">
-            <span>🧹 Organize</span>
-        </label>
     </div>
+
+    <!-- NeoBoard supporting elements -->
+    <div id="nb-toast-stack"></div>
+    <div class="nb-modal-bg" id="nb-modal-bg">
+        <div class="nb-modal" id="nb-modal"></div>
+    </div>
+    <div class="nb-color-popup" id="nb-color-popup"></div>
 
     <script>
         // --- NEW Clock & Weather ---
@@ -1278,7 +1831,7 @@
           disabled
           title="Cannot remove this tab"
         >
-          ✕
+          ✖
         </button>
       `;
                 } else {
@@ -1295,7 +1848,7 @@
           class="remove-tab-btn"
           title="Remove this tab"
         >
-          ✕
+          ✖
         </button>
       `;
                 }
@@ -1535,403 +2088,949 @@
                 .fadeIn(120, () => setTimeout(() => $(copiedMsg).fadeOut(300), 800));
         }
 
-        // Sticky Notes Logic
+        // === NeoBoard v10 Sticky Notes (HUB integration) ===
         const stickyPanel = document.getElementById("sticky-controls-panel");
         const stickyToggle = document.getElementById("sticky-controls-toggle");
-        const stickyAddBtn = document.getElementById("add-sticky-note");
-        const stickyClearBtn = document.getElementById("clear-sticky-notes");
         const stickyBgSelect = document.getElementById("sticky-background-select");
-        const STICKY_KEY = "stroh-sticky-notes";
 
-        function saveStickyNotes() {
-            const notes = [];
-            document.querySelectorAll(".sticky-note").forEach((note) => {
-                notes.push({
-                    content: note.querySelector(".sticky-note-content").innerHTML,
-                    x: parseInt(note.style.left),
-                    y: parseInt(note.style.top),
-                    width: note.style.width,
-                    height: note.style.height,
-                    color: note.style.backgroundColor,
-                });
-            });
-            localStorage.setItem(STICKY_KEY, JSON.stringify(notes));
-        }
+        (() => {
+            'use strict';
 
-        function loadStickyNotes() {
-            document.querySelectorAll(".sticky-note").forEach((n) => n.remove());
-            const notes = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
-            notes.forEach((note) => createStickyNote(note.content, note.x || 100, note.y || 100, note.width || "200px", note.height || "200px", note.color || "#fff475"));
-        }
+            const STORAGE_KEY = 'neoboard.hub.data';
+            const LEGACY_KEY = 'stroh-sticky-notes';
 
-        /* ========= Config / storage keys (keep or merge with your existing) ========= */
-        const ORG_KEY = "stroh-sticky-organized";
-        const STACK_ANCHORS_KEY = "stroh-sticky-stack-anchors"; // { [colorKey]: {x,y} }
-        const STACK_ORDER_KEY = "stroh-sticky-stack-order"; // { [colorKey]: [noteId,...] }
+            const NOTE_COLORS = [
+                '#fff475', '#f28b82', '#ccff90', '#a7ffeb', '#d7aefb',
+                '#fdcfe8', '#e6c9a8', '#e8eaed', '#ffffff', '#2a2a2a'
+            ];
 
-        let STICKY_ORGANIZED = false;
-        let stackDrag = null;
-
-        /* ========= Helpers ========= */
-        function colorKeyFor(el) {
-            return getComputedStyle(el).backgroundColor.replace(/\s+/g, "");
-        }
-        function getStackAnchors() {
-            try {
-                return JSON.parse(localStorage.getItem(STACK_ANCHORS_KEY) || "{}");
-            } catch {
-                return {};
-            }
-        }
-        function setStackAnchor(key, x, y) {
-            const a = getStackAnchors();
-            a[key] = { x, y };
-            localStorage.setItem(STACK_ANCHORS_KEY, JSON.stringify(a));
-        }
-        function getStackOrders() {
-            try {
-                return JSON.parse(localStorage.getItem(STACK_ORDER_KEY) || "{}");
-            } catch {
-                return {};
-            }
-        }
-        function setStackOrders(obj) {
-            localStorage.setItem(STACK_ORDER_KEY, JSON.stringify(obj));
-        }
-        function ensureNoteId(n) {
-            if (!n.dataset.noteId) {
-                // prefer an existing id if present
-                n.dataset.noteId = n.id || `sn-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-            }
-            return n.dataset.noteId;
-        }
-        function getOrderedGroup(colorKey, nodes) {
-            // Merge persisted order with present notes
-            const orders = getStackOrders();
-            const present = nodes.map((n) => ensureNoteId(n));
-            const saved = (orders[colorKey] || []).filter((id) => present.includes(id));
-            const missing = present.filter((id) => !saved.includes(id));
-            const mergedIds = [...saved, ...missing]; // new/unknown notes go on top
-            // Return [nodesInOrder]
-            const byId = new Map(nodes.map((n) => [n.dataset.noteId, n]));
-            return mergedIds.map((id) => byId.get(id)).filter(Boolean);
-        }
-        function bumpToTopInOrder(colorKey, noteEl) {
-            const orders = getStackOrders();
-            const id = ensureNoteId(noteEl);
-            const arr = (orders[colorKey] || []).filter((x) => x !== id);
-            arr.push(id);
-            orders[colorKey] = arr;
-            setStackOrders(orders);
-        }
-
-        /* ========= Snapshot / Restore free layout (unchanged behavior) ========= */
-        function snapshotUserPositions() {
-            document.querySelectorAll(".sticky-note").forEach((n) => {
-                ensureNoteId(n);
-                if (!n.dataset.userLeft) {
-                    n.dataset.userLeft = n.style.left || "100px";
-                    n.dataset.userTop = n.style.top || "100px";
-                    n.dataset.userZ = n.style.zIndex || "";
-                    n.dataset.userTilt = n.style.getPropertyValue("--tilt") || "";
-                    n.dataset.userXfrm = n.style.transform || "";
-                }
-            });
-        }
-        function restoreUserPositions() {
-            document.querySelectorAll(".sticky-note").forEach((n) => {
-                if (n.dataset.userLeft) {
-                    n.style.left = n.dataset.userLeft;
-                    n.style.top = n.dataset.userTop;
-                    n.style.zIndex = n.dataset.userZ || "";
-                    n.classList.remove("sticky-stacked");
-                    n.style.removeProperty("--tilt");
-                    n.style.transform = n.dataset.userXfrm || "";
-                }
-            });
-        }
-
-        /* ========= Layout constants ========= */
-        const margin = 16,
-            columnGap = 24,
-            stackGap = 20,
-            peek = 28,
-            maxTilt = 4;
-
-        /* ========= Re-layout a single stack at known or inferred anchor ========= */
-        function relayoutSingleStack(colorKey, anchorX = null, anchorY = null) {
-            const group = Array.from(document.querySelectorAll(".sticky-note")).filter((n) => colorKeyFor(n) === colorKey);
-
-            if (!group.length) return;
-
-            const ordered = getOrderedGroup(colorKey, group);
-
-            // infer anchor if not given
-            if (anchorX == null || anchorY == null) {
-                const xs = ordered.map((n) => parseInt(n.style.left || 0));
-                const ys = ordered.map((n) => parseInt(n.style.top || 0));
-                anchorX = Math.min(...xs);
-                anchorY = Math.min(...ys);
+            function rgbToHexSafe(c) {
+                if (!c) return null;
+                if (typeof c === 'string' && c.startsWith('#')) return c;
+                const m = String(c).match(/\d+/g);
+                if (!m || m.length < 3) return null;
+                const r = +m[0], g = +m[1], b = +m[2];
+                return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
             }
 
-            ordered.forEach((n, i) => {
-                n.style.left = `${anchorX}px`;
-                n.style.top = `${Math.round(anchorY + i * peek)}px`;
-                const tilt = (i % 2 === 0 ? -1 : 1) * (2 + Math.random() * (maxTilt - 2));
-                n.classList.add("sticky-stacked");
-                n.style.setProperty("--tilt", `${tilt}deg`);
-                n.style.zIndex = String(12000 + i); // topmost has the highest i
-            });
-        }
+            // One-time migration of pre-v10 notes
+            (function migrateLegacy() {
+                if (localStorage.getItem(STORAGE_KEY)) return;
+                const legacy = localStorage.getItem(LEGACY_KEY);
+                if (!legacy) return;
+                try {
+                    const old = JSON.parse(legacy);
+                    if (!Array.isArray(old)) return;
+                    const now = Date.now();
+                    const notes = old.map((n, i) => ({
+                        id: 'mig-' + i + '-' + now,
+                        title: '',
+                        content: n.content || '',
+                        x: parseInt(n.x) || 100,
+                        y: parseInt(n.y) || 100,
+                        w: parseInt(n.width) || 200,
+                        h: parseInt(n.height) || 200,
+                        color: rgbToHexSafe(n.color) || '#fff475',
+                        pinned: false,
+                        z: i + 1,
+                        createdAt: now,
+                        updatedAt: now
+                    }));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        workspaces: { 'Default': { notes } },
+                        lastWs: 'Default'
+                    }));
+                } catch (e) { /* ignore */ }
+            })();
 
-        /* ========= Organized layout for all stacks ========= */
-        function applyOrganizedLayout(side = "right") {
-            const notes = Array.from(document.querySelectorAll(".sticky-note"));
-            if (!notes.length) return;
-
-            const anchors = getStackAnchors();
-            const widest = Math.max(...notes.map((n) => n.getBoundingClientRect().width));
-            const viewportW = window.innerWidth,
-                viewportH = window.innerHeight;
-
-            let colX = side === "right" ? Math.max(margin, Math.round(viewportW - margin - widest)) : margin;
-            let y = margin;
-
-            // group by color
-            const groups = new Map();
-            for (const n of notes) {
-                const key = colorKeyFor(n);
-                if (!groups.has(key)) groups.set(key, []);
-                groups.get(key).push(n);
+            function loadData() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) { /* fall through */ }
+                return { workspaces: { 'Default': { notes: [] } }, lastWs: 'Default' };
             }
 
-            for (const [key, groupNotes] of Array.from(groups.entries()).sort((a, b) => a[0].localeCompare(b[0]))) {
-                // default stack height to plan docking
-                const tallest = Math.max(...groupNotes.map((n) => n.getBoundingClientRect().height)) || 200;
-                const needed = tallest + (groupNotes.length - 1) * peek;
+            let data = loadData();
+            let currentWs = data.lastWs && data.workspaces[data.lastWs] ? data.lastWs : Object.keys(data.workspaces)[0];
+            let highestZ = 1;
+            let saveTimer = null;
+            let selectedNoteId = null;
 
-                let anchorX, anchorY;
-                if (anchors[key]) {
-                    ({ x: anchorX, y: anchorY } = anchors[key]);
-                } else {
-                    if (y + needed > viewportH - margin) {
-                        colX += side === "right" ? -(widest + columnGap) : widest + columnGap;
-                        y = margin;
+            function saveData() {
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(() => {
+                    data.lastWs = currentWs;
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+                    catch (e) { toast('Storage full — could not save.', 'error'); }
+                }, 200);
+            }
+            function scheduleSave() {
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(saveData, 400);
+            }
+            function ws() { return data.workspaces[currentWs]; }
+
+            // ----- DOM refs -----
+            const wsSelect = document.getElementById('nb-workspace-select');
+            const renameWsBtn = document.getElementById('nb-rename-ws-btn');
+            const deleteWsBtn = document.getElementById('nb-delete-ws-btn');
+            const addNoteBtn = document.getElementById('add-sticky-note');
+            const clearBtn = document.getElementById('clear-sticky-notes');
+            const exportBtn = document.getElementById('export-sticky-notes');
+            const importBtn = document.getElementById('import-sticky-notes');
+            const importFile = document.getElementById('nb-import-file');
+            const stats = document.getElementById('nb-stats');
+            const colorPopup = document.getElementById('nb-color-popup');
+            const organizeBtn = document.getElementById('nb-organize-btn');
+
+            // ----- toast / modal -----
+            function toast(msg, kind = 'info') {
+                const t = document.createElement('div');
+                t.className = 'nb-toast nb-' + kind;
+                t.textContent = msg;
+                document.getElementById('nb-toast-stack').appendChild(t);
+                setTimeout(() => t.remove(), 3100);
+            }
+
+            function modal({ title, body, input, okText = 'OK', cancelText = 'Cancel', danger = false }) {
+                return new Promise(resolve => {
+                    const bg = document.getElementById('nb-modal-bg');
+                    const m = document.getElementById('nb-modal');
+                    m.innerHTML = '';
+                    const h = document.createElement('h3'); h.textContent = title; m.appendChild(h);
+                    if (body) { const p = document.createElement('p'); p.textContent = body; m.appendChild(p); }
+                    let inputEl = null;
+                    if (input !== undefined) {
+                        inputEl = document.createElement('input');
+                        inputEl.type = 'text';
+                        inputEl.value = input;
+                        m.appendChild(inputEl);
                     }
-                    anchorX = colX;
-                    anchorY = y;
-                    y += needed + stackGap;
-                }
-
-                // Lay out this one stack using its saved order (or a merged default)
-                relayoutSingleStack(key, anchorX, anchorY);
+                    const actions = document.createElement('div');
+                    actions.className = 'nb-modal-actions';
+                    const cancel = document.createElement('button');
+                    cancel.type = 'button'; cancel.className = 'nb-pbtn'; cancel.textContent = cancelText;
+                    const ok = document.createElement('button');
+                    ok.type = 'button';
+                    ok.className = 'nb-pbtn ' + (danger ? 'nb-pdanger' : 'nb-primary');
+                    ok.textContent = okText;
+                    actions.append(cancel, ok); m.appendChild(actions);
+                    bg.classList.add('nb-open');
+                    const close = (val) => { bg.classList.remove('nb-open'); resolve(val); document.removeEventListener('keydown', onKey); };
+                    cancel.onclick = () => close(null);
+                    ok.onclick = () => close(inputEl ? inputEl.value.trim() : true);
+                    bg.onclick = (e) => { if (e.target === bg) close(null); };
+                    const onKey = (e) => {
+                        if (e.key === 'Escape') close(null);
+                        if (e.key === 'Enter' && inputEl && document.activeElement === inputEl) close(inputEl.value.trim());
+                    };
+                    document.addEventListener('keydown', onKey);
+                    if (inputEl) { inputEl.focus(); inputEl.select(); }
+                    else ok.focus();
+                });
             }
-        }
 
-        /********************************************************************
-         * createStickyNote
-         * ------------------------------------------------------------------
-         * content  : string  – raw text with \n’s  (import handles <br> fine)
-         * x, y     : number  – initial coordinates (px)
-         * width    : string  – e.g. "200px"
-         * height   : string  – e.g. "200px"
-         * color    : string  – hex or css color
-         ********************************************************************/
-        function createStickyNote(content = "", x = 100, y = 100, width = "200px", height = "200px", color = "#fff475") {
-            /* convert \n → <br> only if no <br> yet */
-            const htmlContent = typeof content === "string" && !content.includes("<br") ? content.replace(/\n/g, "<br>") : content;
+            // ----- workspaces -----
+            function refreshWsSelect() {
+                wsSelect.innerHTML = '';
+                Object.keys(data.workspaces).forEach(name => {
+                    const o = document.createElement('option');
+                    o.value = name; o.textContent = name;
+                    wsSelect.appendChild(o);
+                });
+                const newOpt = document.createElement('option');
+                newOpt.value = '__new__';
+                newOpt.textContent = '＋ New workspace…';
+                wsSelect.appendChild(newOpt);
+                wsSelect.value = currentWs;
+            }
 
-            /* –– shell –– */
-            const noteEl = document.createElement("div"); // Renamed to avoid conflict
-            noteEl.className = "sticky-note";
-            Object.assign(noteEl.style, {
-                left: x + "px",
-                top: y + "px",
-                width,
-                height,
-                backgroundColor: color,
-                resize: "both", // assumes CSS has .sticky-note { position:absolute; }
+            function switchWs(name) {
+                currentWs = name;
+                renderNotes();
+                saveData();
+            }
+
+            wsSelect.addEventListener('change', async () => {
+                if (wsSelect.value === '__new__') {
+                    const name = await modal({ title: 'New workspace', input: '', okText: 'Create' });
+                    if (name && !data.workspaces[name]) {
+                        data.workspaces[name] = { notes: [] };
+                        currentWs = name;
+                        refreshWsSelect();
+                        switchWs(name);
+                        toast(`Workspace "${name}" created`, 'success');
+                    } else {
+                        wsSelect.value = currentWs;
+                        if (name) toast('Name already exists', 'error');
+                    }
+                } else {
+                    switchWs(wsSelect.value);
+                    refreshWsSelect();
+                }
             });
 
-            /* –– editable body –– */
-            const body = document.createElement("div");
-            body.className = "sticky-note-content";
-            body.contentEditable = true;
-            body.innerHTML = htmlContent;
+            renameWsBtn.addEventListener('click', async () => {
+                const newName = await modal({ title: 'Rename workspace', input: currentWs, okText: 'Rename' });
+                if (!newName || newName === currentWs) return;
+                if (data.workspaces[newName]) { toast('Name already exists', 'error'); return; }
+                data.workspaces[newName] = data.workspaces[currentWs];
+                delete data.workspaces[currentWs];
+                currentWs = newName;
+                refreshWsSelect();
+                saveData();
+                toast('Renamed', 'success');
+            });
 
-            /* –– controls row –– */
-            const controls = document.createElement("div");
-            controls.className = "sticky-note-controls";
+            deleteWsBtn.addEventListener('click', async () => {
+                if (Object.keys(data.workspaces).length <= 1) { toast('Cannot delete the only workspace', 'error'); return; }
+                const ok = await modal({
+                    title: `Delete "${currentWs}"?`,
+                    body: 'All notes in this workspace will be permanently lost.',
+                    okText: 'Delete', danger: true
+                });
+                if (!ok) return;
+                delete data.workspaces[currentWs];
+                currentWs = Object.keys(data.workspaces)[0];
+                refreshWsSelect();
+                switchWs(currentWs);
+                toast('Workspace deleted', 'success');
+            });
 
-            const btnCopy = document.createElement("button");
-            btnCopy.textContent = "📋";
-            btnCopy.title = "Copy to clipboard";
-            btnCopy.onclick = () => navigator.clipboard.writeText(body.innerText);
+            clearBtn.addEventListener('click', async () => {
+                if (ws().notes.length === 0) { toast('Workspace already empty', 'info'); return; }
+                const ok = await modal({
+                    title: 'Clear all notes?',
+                    body: `Delete all ${ws().notes.length} note(s) in "${currentWs}"?`,
+                    okText: 'Clear all', danger: true
+                });
+                if (!ok) return;
+                ws().notes = [];
+                document.querySelectorAll('.nb-note').forEach(n => n.remove());
+                updateStats();
+                saveData();
+                toast('Workspace cleared', 'success');
+            });
 
-            const btnToPad = document.createElement("button");
-            btnToPad.textContent = "↩️";
-            btnToPad.title = "Send to Notepad & delete";
-            btnToPad.onclick = () => {
-                const txt = body.innerText.trimEnd();
-                if (txt) {
-                    const $pad = $("#note");
-                    const existing = $pad.val().trimEnd();
-                    $pad.val(existing ? existing + "\n" + txt : txt).trigger("input");
-                    if (typeof updateLineDots === "function") updateLineDots();
+            // ----- organize-by-color (stacking) -----
+            const PEEK = 28, STACK_GAP = 20, ORG_MARGIN = 16, COL_GAP = 24, MAX_TILT = 4;
+
+            function isOrganized() { return !!ws().organized; }
+            function colorKeyFor(n) { return (n.color || '').toLowerCase(); }
+            function getStackAnchors() { return (ws().stackAnchors = ws().stackAnchors || {}); }
+            function setStackAnchor(key, x, y) {
+                getStackAnchors()[key] = { x: Math.round(x), y: Math.round(y) };
+                saveData();
+            }
+            function getStackOrders() { return (ws().stackOrder = ws().stackOrder || {}); }
+            function bumpToTopInOrder(key, n) {
+                const o = getStackOrders();
+                const arr = (o[key] || []).filter(id => id !== n.id);
+                arr.push(n.id); // last = topmost
+                o[key] = arr;
+            }
+            function getOrderedGroup(key) {
+                const orders = getStackOrders();
+                const present = ws().notes.filter(n => colorKeyFor(n) === key);
+                const ids = present.map(n => n.id);
+                const saved = (orders[key] || []).filter(id => ids.includes(id));
+                const missing = ids.filter(id => !saved.includes(id));
+                const merged = [...saved, ...missing];
+                const byId = new Map(present.map(n => [n.id, n]));
+                return merged.map(id => byId.get(id)).filter(Boolean);
+            }
+
+            function relayoutSingleStack(key, anchorX = null, anchorY = null) {
+                const ordered = getOrderedGroup(key);
+                if (!ordered.length) return;
+                if (anchorX == null || anchorY == null) {
+                    anchorX = Math.min(...ordered.map(n => n.x));
+                    anchorY = Math.min(...ordered.map(n => n.y));
                 }
-                noteEl.remove();
-                saveStickyNotes();
-            };
+                ordered.forEach((n, i) => {
+                    n.x = Math.round(anchorX);
+                    n.y = Math.round(anchorY + i * PEEK);
+                    const tilt = (i % 2 === 0 ? -1 : 1) * (2 + Math.random() * (MAX_TILT - 2));
+                    const el = document.querySelector(`[data-nb-id="${n.id}"]`);
+                    if (el) {
+                        el.classList.add('nb-stacked');
+                        el.style.setProperty('--nb-tilt', tilt + 'deg');
+                        el.style.left = n.x + 'px';
+                        el.style.top = n.y + 'px';
+                        el.style.zIndex = String(12000 + i);
+                    }
+                });
+                scheduleSave();
+            }
 
-            const btnDel = document.createElement("button");
-            btnDel.textContent = "🗑️";
-            btnDel.title = "Delete sticky";
-            btnDel.onclick = () => {
-                noteEl.remove();
-                saveStickyNotes();
-            };
+            function applyOrganizedLayout() {
+                const notes = ws().notes;
+                if (!notes.length) return;
+                const anchors = getStackAnchors();
+                const widest = Math.max(200, ...notes.map(n => n.w || 200));
+                const vw = window.innerWidth, vh = window.innerHeight;
+                let colX = Math.max(ORG_MARGIN, Math.round(vw - ORG_MARGIN - widest));
+                let y = ORG_MARGIN;
 
-            controls.append(btnCopy, btnToPad, btnDel);
-            noteEl.append(body, controls);
-            document.body.appendChild(noteEl);
+                const groups = new Map();
+                for (const n of notes) {
+                    const k = colorKeyFor(n);
+                    if (!groups.has(k)) groups.set(k, []);
+                    groups.get(k).push(n);
+                }
 
-            // --- START: TOUCH/PINCH/DRAG FIX ---
-            let offsetX = 0,
-                offsetY = 0,
-                isDragging = false;
-            let isPinching = false,
-                initialPinchDistance = 0,
-                initialPinchWidth = 0,
-                initialPinchHeight = 0;
+                const sortedGroups = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+                for (const [key, group] of sortedGroups) {
+                    const tallest = Math.max(200, ...group.map(n => n.h || 200));
+                    const needed = tallest + (group.length - 1) * PEEK;
+                    let ax, ay;
+                    if (anchors[key]) {
+                        ({ x: ax, y: ay } = anchors[key]);
+                    } else {
+                        if (y + needed > vh - ORG_MARGIN) {
+                            colX -= widest + COL_GAP;
+                            y = ORG_MARGIN;
+                        }
+                        ax = colX;
+                        ay = y;
+                        y += needed + STACK_GAP;
+                    }
+                    relayoutSingleStack(key, ax, ay);
+                }
+            }
 
-            function getPointerOffset(e) {
-                const touch = e.touches ? e.touches[0] : null;
-                const clientX = touch ? touch.clientX : e.clientX;
-                const clientY = touch ? touch.clientY : e.clientY;
-                const rect = noteEl.getBoundingClientRect();
-                return {
-                    x: clientX - rect.left,
-                    y: clientY - rect.top,
+            function snapshotPositions() {
+                const snap = {};
+                ws().notes.forEach(n => {
+                    snap[n.id] = { x: n.x, y: n.y, z: n.z || 1 };
+                });
+                ws().snapshot = snap;
+            }
+
+            function restorePositions() {
+                const snap = ws().snapshot || {};
+                ws().notes.forEach(n => {
+                    if (snap[n.id]) {
+                        n.x = snap[n.id].x;
+                        n.y = snap[n.id].y;
+                        n.z = snap[n.id].z || n.z || 1;
+                    }
+                    const el = document.querySelector(`[data-nb-id="${n.id}"]`);
+                    if (el) {
+                        el.classList.remove('nb-stacked');
+                        el.style.removeProperty('--nb-tilt');
+                        el.style.left = n.x + 'px';
+                        el.style.top = n.y + 'px';
+                        el.style.zIndex = String(12000 + (n.z || 1));
+                    }
+                });
+                delete ws().snapshot;
+            }
+
+            function refreshOrganizeUI() {
+                if (!organizeBtn) return;
+                const on = isOrganized();
+                organizeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                organizeBtn.classList.toggle('nb-active', on);
+                organizeBtn.textContent = on ? '🧹 Organize: ON' : '🧹 Organize by color';
+                document.body.classList.toggle('nb-organized', on);
+            }
+
+            function setOrganize(on) {
+                if (on) {
+                    snapshotPositions();
+                    ws().organized = true;
+                    refreshOrganizeUI();
+                    applyOrganizedLayout();
+                } else {
+                    ws().organized = false;
+                    refreshOrganizeUI();
+                    restorePositions();
+                }
+                saveData();
+            }
+
+            function refreshOrganizeIfActive() {
+                if (isOrganized()) applyOrganizedLayout();
+            }
+
+            organizeBtn.addEventListener('click', () => setOrganize(!isOrganized()));
+
+            // ----- stack drag (active only when organized) -----
+            let stackDrag = null;
+
+            function tryStartStackDrag(clientX, clientY, target) {
+                if (!isOrganized()) return false;
+                if (!target.closest) return false;
+                if (target.closest('button, input, .nb-note-content')) return false;
+                const noteEl = target.closest('.nb-note');
+                if (!noteEl) return false;
+                const id = noteEl.dataset.nbId;
+                const n = ws().notes.find(x => x.id === id);
+                if (!n) return false;
+
+                // Skip the bottom-right resize corner
+                const r = noteEl.getBoundingClientRect();
+                const offX = clientX - r.left, offY = clientY - r.top;
+                if (offX > r.width - 24 && offY > r.height - 24) return false;
+
+                const key = colorKeyFor(n);
+                bumpToTopInOrder(key, n);
+                relayoutSingleStack(key);
+
+                const ordered = getOrderedGroup(key);
+                const anchorX = Math.min(...ordered.map(nn => nn.x));
+                const anchorY = Math.min(...ordered.map(nn => nn.y));
+                const offsets = ordered.map(nn => ({ id: nn.id, dx: nn.x - anchorX, dy: nn.y - anchorY }));
+
+                stackDrag = { key, startX: clientX, startY: clientY, anchorX, anchorY, offsets, moved: false };
+                return true;
+            }
+
+            function onStackPointerMove(clientX, clientY, evt) {
+                if (!stackDrag) return;
+                const dx = clientX - stackDrag.startX, dy = clientY - stackDrag.startY;
+                if (!stackDrag.moved && Math.hypot(dx, dy) > 4) {
+                    stackDrag.moved = true;
+                    stackDrag.offsets.forEach(({ id }) => {
+                        const el = document.querySelector(`[data-nb-id="${id}"]`);
+                        if (el) el.classList.add('nb-stack-dragging');
+                    });
+                }
+                if (!stackDrag.moved) return;
+                const newX = Math.round(stackDrag.anchorX + dx);
+                const newY = Math.round(stackDrag.anchorY + dy);
+                stackDrag.offsets.forEach(({ id, dx: ddx, dy: ddy }) => {
+                    const n = ws().notes.find(x => x.id === id);
+                    const el = document.querySelector(`[data-nb-id="${id}"]`);
+                    if (n && el) {
+                        const nx = Math.max(0, Math.min(window.innerWidth - 40, newX + ddx));
+                        const ny = Math.max(0, Math.min(window.innerHeight - 40, newY + ddy));
+                        el.style.left = nx + 'px';
+                        el.style.top = ny + 'px';
+                        n.x = nx; n.y = ny;
+                    }
+                });
+                if (evt && evt.cancelable) evt.preventDefault();
+            }
+
+            function endStackDrag() {
+                if (!stackDrag) return;
+                stackDrag.offsets.forEach(({ id }) => {
+                    const el = document.querySelector(`[data-nb-id="${id}"]`);
+                    if (el) el.classList.remove('nb-stack-dragging');
+                });
+                if (stackDrag.moved) {
+                    const ordered = getOrderedGroup(stackDrag.key);
+                    if (ordered.length) {
+                        const newAX = Math.min(...ordered.map(n => n.x));
+                        const newAY = Math.min(...ordered.map(n => n.y));
+                        setStackAnchor(stackDrag.key, newAX, newAY);
+                    }
+                    saveData();
+                }
+                stackDrag = null;
+            }
+
+            document.addEventListener('mousedown', (e) => {
+                if (tryStartStackDrag(e.clientX, e.clientY, e.target)) e.preventDefault();
+            }, true);
+            document.addEventListener('mousemove', (e) => onStackPointerMove(e.clientX, e.clientY, e));
+            document.addEventListener('mouseup', endStackDrag);
+            document.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                const t = e.touches[0];
+                if (tryStartStackDrag(t.clientX, t.clientY, t.target)) e.preventDefault();
+            }, { passive: false, capture: true });
+            document.addEventListener('touchmove', (e) => {
+                if (!stackDrag || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                onStackPointerMove(t.clientX, t.clientY, e);
+            }, { passive: false });
+            document.addEventListener('touchend', endStackDrag);
+
+            // ----- notes -----
+            function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+            function uniformZ() {
+                const sorted = [...ws().notes].sort((a, b) => (a.z || 0) - (b.z || 0));
+                sorted.forEach((n, i) => n.z = i + 1);
+                highestZ = sorted.length;
+            }
+
+            function bringToFront(noteData) {
+                highestZ += 1;
+                noteData.z = highestZ;
+                const el = document.querySelector(`[data-nb-id="${noteData.id}"]`);
+                if (el) el.style.zIndex = String(12000 + (noteData.z || 0));
+                if (highestZ > 9000) uniformZ();
+                saveData();
+            }
+
+            function renderNotes() {
+                document.querySelectorAll('.nb-note').forEach(n => n.remove());
+                const notes = ws().notes;
+                highestZ = notes.reduce((m, n) => Math.max(m, n.z || 0), 0);
+                notes.forEach(buildNoteEl);
+                updateStats();
+                refreshOrganizeUI();
+                if (isOrganized()) applyOrganizedLayout();
+            }
+
+            function isDarkColor(hex) {
+                if (!hex || !hex.startsWith('#')) return false;
+                const h = hex.length === 4
+                    ? hex.slice(1).split('').map(c => c + c).join('')
+                    : hex.slice(1);
+                const r = parseInt(h.slice(0, 2), 16);
+                const g = parseInt(h.slice(2, 4), 16);
+                const b = parseInt(h.slice(4, 6), 16);
+                const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                return lum < 0.5;
+            }
+
+            function mkBtn(label, title, onClick) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'nb-btn';
+                b.innerHTML = label;
+                b.title = title;
+                b.addEventListener('mousedown', e => e.stopPropagation());
+                b.addEventListener('click', onClick);
+                return b;
+            }
+
+            function formatDate(ts) {
+                if (!ts) return '';
+                const d = new Date(ts);
+                const now = new Date();
+                if (d.toDateString() === now.toDateString()) {
+                    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                }
+                const diff = (now - d) / 86400000;
+                if (diff < 7) return d.toLocaleDateString([], { weekday: 'short' });
+                return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+            }
+
+            function stripHtml(s) {
+                const d = document.createElement('div');
+                d.innerHTML = s || '';
+                return d.textContent || '';
+            }
+
+            function buildNoteEl(n) {
+                const el = document.createElement('div');
+                el.className = 'nb-note' + (n.pinned ? ' nb-pinned' : '');
+                el.dataset.nbId = n.id;
+                el.style.left = n.x + 'px';
+                el.style.top = n.y + 'px';
+                el.style.width = n.w + 'px';
+                el.style.height = n.h + 'px';
+                el.style.background = n.color;
+                el.style.color = isDarkColor(n.color) ? '#f4f4f4' : '#2a2a1a';
+                el.style.zIndex = String(12000 + (n.z || 1));
+
+                const header = document.createElement('div');
+                header.className = 'nb-note-header';
+                const title = document.createElement('input');
+                title.type = 'text';
+                title.className = 'nb-note-title';
+                title.placeholder = 'Untitled';
+                title.value = n.title || '';
+                title.addEventListener('input', () => { n.title = title.value; n.updatedAt = Date.now(); scheduleSave(); });
+                title.addEventListener('mousedown', e => e.stopPropagation());
+                header.appendChild(title);
+
+                const content = document.createElement('div');
+                content.className = 'nb-note-content';
+                content.contentEditable = 'true';
+                content.spellcheck = true;
+                content.innerHTML = n.content || '';
+                content.addEventListener('input', () => { n.content = content.innerHTML; n.updatedAt = Date.now(); scheduleSave(); });
+                content.addEventListener('mousedown', e => e.stopPropagation());
+                content.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+                    document.execCommand('insertText', false, text);
+                });
+
+                const pinBtn = mkBtn(n.pinned ? '📌' : '📍', 'Pin', () => {
+                    n.pinned = !n.pinned;
+                    el.classList.toggle('nb-pinned', n.pinned);
+                    pinBtn.textContent = n.pinned ? '📌' : '📍';
+                    updateStats();
+                    saveData();
+                });
+                const colorBtn = mkBtn('🎨', 'Color', (e) => openColorPopup(e.currentTarget, n, el));
+                const fmtBtn = mkBtn('𝐁', 'Format', () => toggleFormatBar(el, content));
+                const dupBtn = mkBtn('⎘', 'Duplicate', () => duplicateNote(n));
+                const padBtn = mkBtn('↩️', 'Send to Notepad & delete', () => sendToNotepad(n, content));
+                const delBtn = mkBtn('✕', 'Delete', async () => {
+                    const ok = await modal({ title: 'Delete this note?', okText: 'Delete', danger: true });
+                    if (ok) deleteNote(n);
+                });
+                delBtn.classList.add('nb-danger');
+
+                header.append(pinBtn, colorBtn, fmtBtn, dupBtn, padBtn, delBtn);
+
+                const footer = document.createElement('div');
+                footer.className = 'nb-note-footer';
+                const dateSpan = document.createElement('span');
+                dateSpan.textContent = formatDate(n.updatedAt);
+                const sizeSpan = document.createElement('span');
+                sizeSpan.textContent = '⤡';
+                sizeSpan.title = 'Drag corner to resize';
+                footer.append(dateSpan, sizeSpan);
+
+                el.append(header, content, footer);
+                document.body.appendChild(el);
+
+                attachDrag(el, n, header);
+
+                el.addEventListener('mousedown', () => {
+                    selectedNoteId = n.id;
+                    if (!isOrganized()) bringToFront(n);
+                });
+
+                const resizeObs = new ResizeObserver(() => {
+                    const w = el.offsetWidth, h = el.offsetHeight;
+                    if (n.w !== w || n.h !== h) {
+                        n.w = w; n.h = h; n.updatedAt = Date.now(); scheduleSave();
+                    }
+                });
+                resizeObs.observe(el);
+
+                header.addEventListener('dblclick', (e) => {
+                    if (e.target === title) return;
+                    toggleFormatBar(el, content);
+                });
+
+                return el;
+            }
+
+            function toggleFormatBar(noteEl, contentEl) {
+                const existing = noteEl.querySelector('.nb-format-bar');
+                if (existing) { existing.remove(); return; }
+                const bar = document.createElement('div');
+                bar.className = 'nb-format-bar';
+                bar.addEventListener('mousedown', e => e.stopPropagation());
+                const cmd = (label, action, arg = null) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.innerHTML = label;
+                    b.addEventListener('click', () => {
+                        document.execCommand(action, false, arg);
+                        contentEl.focus();
+                        const id = noteEl.dataset.nbId;
+                        const n = ws().notes.find(x => x.id === id);
+                        if (n) { n.content = contentEl.innerHTML; n.updatedAt = Date.now(); scheduleSave(); }
+                    });
+                    return b;
                 };
+                bar.append(
+                    cmd('<b>B</b>', 'bold'),
+                    cmd('<i>I</i>', 'italic'),
+                    cmd('<u>U</u>', 'underline'),
+                    cmd('<s>S</s>', 'strikeThrough'),
+                    cmd('• List', 'insertUnorderedList'),
+                    cmd('1. List', 'insertOrderedList'),
+                    cmd('H', 'formatBlock', 'h3')
+                );
+                const colorIn = document.createElement('input');
+                colorIn.type = 'color';
+                colorIn.title = 'Text color';
+                colorIn.addEventListener('input', () => {
+                    document.execCommand('foreColor', false, colorIn.value);
+                    contentEl.focus();
+                });
+                bar.appendChild(colorIn);
+                bar.appendChild(cmd('✕', 'removeFormat'));
+                noteEl.insertBefore(bar, noteEl.querySelector('.nb-note-content'));
             }
 
-            function isResizeCorner(e) {
-                const offset = getPointerOffset(e);
-                const corner = 37; // px
-                return offset.x > noteEl.clientWidth - corner && offset.y > noteEl.clientHeight - corner;
+            function attachDrag(el, n, handle) {
+                let startX, startY, origX, origY, dragging = false;
+                const onDown = (e) => {
+                    if (isOrganized()) return; // organized mode handles its own drag
+                    if (e.target.closest('button, input, .nb-note-content')) return;
+                    const evt = e.touches ? e.touches[0] : e;
+                    startX = evt.clientX; startY = evt.clientY;
+                    origX = parseInt(el.style.left); origY = parseInt(el.style.top);
+                    dragging = false;
+                    const onMove = (e2) => {
+                        const evt2 = e2.touches ? e2.touches[0] : e2;
+                        const dx = evt2.clientX - startX, dy = evt2.clientY - startY;
+                        if (!dragging && Math.hypot(dx, dy) > 4) {
+                            dragging = true;
+                            el.classList.add('nb-dragging');
+                            bringToFront(n);
+                        }
+                        if (dragging) {
+                            const nx = Math.max(0, Math.min(window.innerWidth - 40, origX + dx));
+                            const ny = Math.max(0, Math.min(window.innerHeight - 40, origY + dy));
+                            el.style.left = nx + 'px';
+                            el.style.top = ny + 'px';
+                            n.x = nx; n.y = ny;
+                            e2.preventDefault();
+                        }
+                    };
+                    const onUp = () => {
+                        if (dragging) {
+                            el.classList.remove('nb-dragging');
+                            n.updatedAt = Date.now();
+                            saveData();
+                        }
+                        document.removeEventListener('mousemove', onMove);
+                        document.removeEventListener('mouseup', onUp);
+                        document.removeEventListener('touchmove', onMove);
+                        document.removeEventListener('touchend', onUp);
+                    };
+                    document.addEventListener('mousemove', onMove);
+                    document.addEventListener('mouseup', onUp);
+                    document.addEventListener('touchmove', onMove, { passive: false });
+                    document.addEventListener('touchend', onUp);
+                };
+                handle.addEventListener('mousedown', onDown);
+                handle.addEventListener('touchstart', onDown, { passive: true });
             }
 
-            function onMouseDown(e) {
-                if (isResizeCorner(e) || e.target.isContentEditable || e.target.tagName === "BUTTON") return;
-
-                isDragging = true;
-                noteEl.classList.add("dragging");
-                noteEl.style.zIndex = 12001;
-
-                offsetX = e.pageX - noteEl.offsetLeft;
-                offsetY = e.pageY - noteEl.offsetTop;
-
-                document.addEventListener("mousemove", onMouseMove);
-                document.addEventListener("mouseup", onMouseUp, { once: true });
+            function createNote(opts = {}) {
+                const w = opts.w || 240, h = opts.h || 220;
+                const defaultColor = (stickyBgSelect && stickyBgSelect.value) || '#fff475';
+                const n = {
+                    id: genId(),
+                    title: opts.title || '',
+                    content: opts.content || '',
+                    x: opts.x ?? Math.round((window.innerWidth - w) / 2 + (Math.random() - 0.5) * 200),
+                    y: opts.y ?? Math.round((window.innerHeight - h) / 2 + (Math.random() - 0.5) * 200),
+                    w, h,
+                    color: opts.color || defaultColor,
+                    pinned: false,
+                    z: ++highestZ,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now()
+                };
+                n.x = Math.max(20, Math.min(window.innerWidth - w - 20, n.x));
+                n.y = Math.max(20, Math.min(window.innerHeight - h - 20, n.y));
+                ws().notes.push(n);
+                buildNoteEl(n);
+                updateStats();
+                if (isOrganized()) applyOrganizedLayout();
+                saveData();
+                return n;
             }
 
-            function onTouchStart(e) {
-                if (e.target.isContentEditable || e.target.tagName === "BUTTON") return;
+            function duplicateNote(n) {
+                createNote({
+                    title: n.title, content: n.content,
+                    color: n.color, w: n.w, h: n.h,
+                    x: n.x + 24, y: n.y + 24
+                });
+                toast('Duplicated', 'success');
+            }
 
-                if (e.touches.length === 1 && !isResizeCorner(e)) {
-                    e.preventDefault();
-                    isDragging = true;
-                    noteEl.classList.add("dragging");
-                    noteEl.style.zIndex = 12001;
+            function deleteNote(n) {
+                ws().notes = ws().notes.filter(x => x.id !== n.id);
+                const el = document.querySelector(`[data-nb-id="${n.id}"]`);
+                if (el) el.remove();
+                // Clean up stack order entries
+                const orders = getStackOrders();
+                Object.keys(orders).forEach(k => {
+                    orders[k] = (orders[k] || []).filter(id => id !== n.id);
+                });
+                updateStats();
+                if (isOrganized()) applyOrganizedLayout();
+                saveData();
+            }
 
-                    const touch = e.touches[0];
-                    offsetX = touch.pageX - noteEl.offsetLeft;
-                    offsetY = touch.pageY - noteEl.offsetTop;
-
-                    document.addEventListener("touchmove", onTouchMove, { passive: false });
-                    document.addEventListener("touchend", onTouchEnd, { once: true });
-                } else if (e.touches.length === 2) {
-                    e.preventDefault();
-                    isDragging = false; // Stop any dragging
-                    isPinching = true;
-                    noteEl.classList.add("dragging"); // Use dragging style for feedback
-                    noteEl.style.zIndex = 12001;
-
-                    let touch1 = e.touches[0];
-                    let touch2 = e.touches[1];
-                    initialPinchDistance = Math.hypot(touch2.pageX - touch1.pageX, touch2.pageY - touch1.pageY);
-                    initialPinchWidth = noteEl.offsetWidth;
-                    initialPinchHeight = noteEl.offsetHeight;
-
-                    document.addEventListener("touchmove", onTouchMove, { passive: false });
-                    document.addEventListener("touchend", onTouchEnd, { once: true });
+            function sendToNotepad(n, contentEl) {
+                const txt = (contentEl.innerText || '').trimEnd();
+                if (txt && typeof $ === 'function') {
+                    const $pad = $('#note');
+                    if ($pad.length) {
+                        const existing = ($pad.val() || '').trimEnd();
+                        $pad.val(existing ? existing + '\n' + txt : txt).trigger('input');
+                        if (typeof updateLineDots === 'function') updateLineDots();
+                    }
                 }
+                deleteNote(n);
+                toast('Sent to Notepad', 'success');
             }
 
-            function onMouseMove(e) {
-                if (!isDragging) return;
-                noteEl.style.left = e.pageX - offsetX + "px";
-                noteEl.style.top = e.pageY - offsetY + "px";
+            function updateStats() {
+                const notes = ws().notes;
+                const pinned = notes.filter(n => n.pinned).length;
+                stats.textContent = `${notes.length} note${notes.length === 1 ? '' : 's'} · ${pinned} pinned`;
             }
 
-            function onTouchMove(e) {
-                if (!isDragging && !isPinching) return;
+            // ----- color popup -----
+            function openColorPopup(anchor, n, noteEl) {
+                colorPopup.innerHTML = '';
+                NOTE_COLORS.forEach(c => {
+                    const sw = document.createElement('div');
+                    sw.className = 'nb-swatch';
+                    sw.style.background = c;
+                    sw.addEventListener('click', () => { applyColor(n, noteEl, c); closeColorPopup(); });
+                    colorPopup.appendChild(sw);
+                });
+                const custom = document.createElement('label');
+                custom.className = 'nb-swatch nb-custom';
+                custom.title = 'Custom color';
+                const ci = document.createElement('input');
+                ci.type = 'color'; ci.value = n.color;
+                ci.addEventListener('input', () => applyColor(n, noteEl, ci.value));
+                custom.appendChild(ci);
+                colorPopup.appendChild(custom);
 
-                e.preventDefault(); // Always prevent scroll while moving/pinching
+                const r = anchor.getBoundingClientRect();
+                colorPopup.style.left = Math.min(r.left, window.innerWidth - 220) + 'px';
+                colorPopup.style.top = (r.bottom + 6) + 'px';
+                colorPopup.classList.add('nb-open');
+                setTimeout(() => document.addEventListener('mousedown', popupCloser, { once: true }), 0);
+            }
+            function popupCloser(e) {
+                if (!colorPopup.contains(e.target)) closeColorPopup();
+                else document.addEventListener('mousedown', popupCloser, { once: true });
+            }
+            function closeColorPopup() { colorPopup.classList.remove('nb-open'); }
+            function applyColor(n, noteEl, c) {
+                n.color = c;
+                noteEl.style.background = c;
+                noteEl.style.color = isDarkColor(c) ? '#f4f4f4' : '#2a2a1a';
+                n.updatedAt = Date.now();
+                if (isOrganized()) applyOrganizedLayout();
+                saveData();
+            }
 
-                if (isPinching && e.touches.length === 2) {
-                    let touch1 = e.touches[0];
-                    let touch2 = e.touches[1];
-                    let currentDist = Math.hypot(touch2.pageX - touch1.pageX, touch2.pageY - touch1.pageY);
-                    let scale = currentDist / initialPinchDistance;
+            // ----- search dim (driven by HUB Omni-Search) -----
+            let searchTimer = null;
+            function runSearch(q) {
+                q = (q || '').trim().toLowerCase();
+                const els = document.querySelectorAll('.nb-note');
+                if (!q) { els.forEach(e => e.classList.remove('nb-dim', 'nb-hit')); return; }
+                ws().notes.forEach(n => {
+                    const el = document.querySelector(`[data-nb-id="${n.id}"]`);
+                    if (!el) return;
+                    const haystack = (n.title + ' ' + stripHtml(n.content)).toLowerCase();
+                    const hit = haystack.includes(q);
+                    el.classList.toggle('nb-dim', !hit);
+                    el.classList.toggle('nb-hit', hit);
+                });
+            }
+            const dualSearch = document.getElementById('dual-search-input');
+            if (dualSearch) {
+                dualSearch.addEventListener('input', () => {
+                    clearTimeout(searchTimer);
+                    searchTimer = setTimeout(() => runSearch(dualSearch.value), 100);
+                });
+            }
 
-                    let newWidth = initialPinchWidth * scale;
-                    let newHeight = initialPinchHeight * scale;
+            // ----- export / import -----
+            exportBtn.addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `neoboard-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                toast('Exported', 'success');
+            });
+            importBtn.addEventListener('click', () => importFile.click());
+            importFile.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    const txt = await file.text();
+                    const incoming = JSON.parse(txt);
 
-                    noteEl.style.width = Math.max(100, newWidth) + "px";
-                    noteEl.style.height = Math.max(100, newHeight) + "px";
-                } else if (isDragging && e.touches.length === 1) {
-                    const touch = e.touches[0];
-                    noteEl.style.left = touch.pageX - offsetX + "px";
-                    noteEl.style.top = touch.pageY - offsetY + "px";
+                    // Old export shape: flat array of legacy notes
+                    if (Array.isArray(incoming)) {
+                        const now = Date.now();
+                        const notes = incoming.map((n, i) => ({
+                            id: 'imp-' + i + '-' + now,
+                            title: '',
+                            content: n.content || '',
+                            x: parseInt(n.x) || 100,
+                            y: parseInt(n.y) || 100,
+                            w: parseInt(n.width) || 200,
+                            h: parseInt(n.height) || 200,
+                            color: rgbToHexSafe(n.color) || '#fff475',
+                            pinned: false,
+                            z: i + 1,
+                            createdAt: now, updatedAt: now
+                        }));
+                        ws().notes.push(...notes);
+                        renderNotes();
+                        saveData();
+                        toast(`Imported ${notes.length} legacy note(s)`, 'success');
+                        e.target.value = '';
+                        return;
+                    }
+
+                    if (!incoming.workspaces) throw new Error('bad file');
+                    const choice = await modal({
+                        title: 'Import data?',
+                        body: 'Merge keeps existing data; Replace wipes it.',
+                        okText: 'Merge', cancelText: 'Replace'
+                    });
+                    if (choice === null) { e.target.value = ''; return; }
+                    if (choice === true) {
+                        Object.entries(incoming.workspaces).forEach(([name, w]) => {
+                            let target = name;
+                            while (data.workspaces[target]) target = target + ' (imported)';
+                            data.workspaces[target] = w;
+                        });
+                    } else {
+                        data = incoming;
+                        currentWs = data.lastWs && data.workspaces[data.lastWs] ? data.lastWs : Object.keys(data.workspaces)[0];
+                    }
+                    refreshWsSelect();
+                    switchWs(currentWs);
+                    saveData();
+                    toast('Imported', 'success');
+                } catch (err) {
+                    toast('Import failed: bad file', 'error');
                 }
-            }
-
-            function onMouseUp() {
-                isDragging = false;
-                noteEl.classList.remove("dragging");
-                noteEl.style.zIndex = 12000;
-                document.removeEventListener("mousemove", onMouseMove);
-                saveStickyNotes();
-            }
-
-            function onTouchEnd() {
-                isDragging = false;
-                isPinching = false;
-                noteEl.classList.remove("dragging");
-                noteEl.style.zIndex = 12000;
-                document.removeEventListener("touchmove", onTouchMove);
-                saveStickyNotes();
-            }
-
-            noteEl.addEventListener("mousedown", onMouseDown);
-            noteEl.addEventListener("touchstart", onTouchStart, { passive: false });
-
-            // --- END: TOUCH/PINCH/DRAG FIX ---
-
-            /* save edits, resizes (desktop), clicks that finish without drag */
-            body.addEventListener("input", saveStickyNotes);
-            noteEl.addEventListener("mouseup", () => {
-                // This now handles both mouse drag end AND desktop resize end
-                if (!isDragging) saveStickyNotes();
-            });
-            noteEl.addEventListener("mouseleave", () => {
-                if (!isDragging) saveStickyNotes();
+                e.target.value = '';
             });
 
-            /* initial persist */
-            saveStickyNotes();
-        }
+            // ----- keyboard -----
+            document.addEventListener('keydown', (e) => {
+                const inField = ['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable;
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n' && !inField && stickyPanel.classList.contains('nb-open')) {
+                    e.preventDefault(); createNote();
+                } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && !inField) {
+                    e.preventDefault();
+                    const n = ws().notes.find(x => x.id === selectedNoteId);
+                    if (n) duplicateNote(n);
+                }
+            });
+
+            // ----- panel toggle (replaces legacy display:flex/none toggle) -----
+            stickyToggle.addEventListener('click', () => {
+                stickyPanel.classList.toggle('nb-open');
+            });
+
+            addNoteBtn.addEventListener('click', () => createNote());
+
+            // ----- backward-compat global API for "📝 To Sticky" notepad button -----
+            window.createStickyNote = function (content, x, y, w, h, color) {
+                return createNote({
+                    content: typeof content === 'string' ? content : '',
+                    x: parseInt(x) || 100,
+                    y: parseInt(y) || 100,
+                    w: parseInt(w) || 256,
+                    h: parseInt(h) || 256,
+                    color: color || '#fff475'
+                });
+            };
+
+            // ----- init -----
+            refreshWsSelect();
+            renderNotes();
+        })();
 
         // Confetti background
         function drawConfetti() {
@@ -2549,196 +3648,6 @@
                 // initialize UI on load
                 updateButtonUI();
             })(); // <-- self-invoking function
-
-            /* ========= Sticky Note Organize Toggle ========= */
-            const orgToggle = document.getElementById("toggle-sticky-organization");
-            orgToggle?.addEventListener("change", (e) => {
-                if (e.target.checked) {
-                    snapshotUserPositions();
-                    STICKY_ORGANIZED = true;
-                    localStorage.setItem(ORG_KEY, "1");
-                    document.body.classList.add("sticky-organized");
-                    applyOrganizedLayout("right");
-                } else {
-                    STICKY_ORGANIZED = false;
-                    localStorage.setItem(ORG_KEY, "0");
-                    document.body.classList.remove("sticky-organized");
-                    restoreUserPositions();
-                    if (typeof saveStickyNotes === "function") saveStickyNotes();
-                }
-            });
-
-            /* ========= Add-note while organized ========= */
-            document.getElementById("add-sticky-note")?.addEventListener("click", () => {
-                if (STICKY_ORGANIZED) {
-                    // after your note is created, we’ll absorb it into the order on next layout
-                    snapshotUserPositions();
-                    applyOrganizedLayout("right");
-                }
-            });
-
-            /* ========= Re-apply on load if left on ========= */
-            if (localStorage.getItem(ORG_KEY) === "1") {
-                orgToggle && (orgToggle.checked = true);
-                STICKY_ORGANIZED = true;
-                document.body.classList.add("sticky-organized");
-                snapshotUserPositions();
-                applyOrganizedLayout("right");
-            }
-
-            /* ========= Drag the whole stack (unchanged)… but promote clicked note first ========= */
-            document.addEventListener("mousedown", (e) => {
-                if (!STICKY_ORGANIZED) return;
-                const note = e.target.closest(".sticky-note");
-                if (!note) return;
-
-                const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
-                const corner = 37;
-                const isResizeCorner = e.offsetX > note.clientWidth - corner && e.offsetY > note.clientHeight - corner;
-                if (isControl || isResizeCorner) return;
-
-                const key = colorKeyFor(note);
-
-                // NEW: pop the clicked note to the top of its stack and re-layout
-                bumpToTopInOrder(key, note);
-                relayoutSingleStack(key);
-
-                // Now start stack drag using the updated layout
-                const group = Array.from(document.querySelectorAll(".sticky-note")).filter((n) => colorKeyFor(n) === key);
-                const lefts = group.map((n) => parseInt(n.style.left || 0));
-                const tops = group.map((n) => parseInt(n.style.top || 0));
-                const anchorX = Math.min(...lefts);
-                const anchorY = Math.min(...tops);
-
-                const offsets = group.map((n) => ({
-                    el: n,
-                    dx: parseInt(n.style.left || 0) - anchorX,
-                    dy: parseInt(n.style.top || 0) - anchorY,
-                }));
-
-                stackDrag = { key, startX: e.clientX, startY: e.clientY, anchorX, anchorY, offsets };
-                document.addEventListener("mousemove", onStackMove);
-                document.addEventListener("mouseup", onStackUp, { once: true });
-                e.preventDefault();
-            });
-
-            function onStackMove(e) {
-                if (!stackDrag) return;
-                const dx = e.clientX - stackDrag.startX;
-                const dy = e.clientY - stackDrag.startY;
-                const newX = Math.round(stackDrag.anchorX + dx);
-                const newY = Math.round(stackDrag.anchorY + dy);
-
-                stackDrag.offsets.forEach(({ el, dx, dy }) => {
-                    el.style.left = `${newX + dx}px`;
-                    el.style.top = `${newY + dy}px`;
-                });
-            }
-
-            function onStackUp(e) {
-                if (!stackDrag) return;
-                const dx = e.clientX - stackDrag.startX;
-                const dy = e.clientY - stackDrag.startY;
-                const newX = Math.round(stackDrag.anchorX + dx);
-                const newY = Math.round(stackDrag.anchorY + dy);
-
-                setStackAnchor(stackDrag.key, newX, newY); // remember this stack’s dock/anchor
-                document.removeEventListener("mousemove", onStackMove);
-                stackDrag = null;
-            }
-
-            /* ========= Promote-on-click even without dragging (nice UX) ========= */
-            document.addEventListener("click", (e) => {
-                if (!STICKY_ORGANIZED) return;
-                const note = e.target.closest(".sticky-note");
-                if (!note) return;
-
-                const isControl = e.target.isContentEditable || e.target.tagName === "BUTTON";
-                if (isControl) return;
-
-                const key = colorKeyFor(note);
-                bumpToTopInOrder(key, note);
-                relayoutSingleStack(key); // keeps peek and tilt while making this note topmost
-            });
-
-            stickyToggle.addEventListener("click", function () {
-                // --- THIS IS THE FIX ---
-                // The panel uses display:flex, not display:block
-                stickyPanel.style.display = stickyPanel.style.display === "flex" ? "none" : "flex";
-            });
-
-            stickyAddBtn.addEventListener("click", function () {
-                createStickyNote("", 100, 100, "200px", "200px", stickyBgSelect.value);
-                saveStickyNotes();
-            });
-
-            stickyClearBtn.addEventListener("click", function () {
-                if (confirm("Clear all sticky notes?")) {
-                    document.querySelectorAll(".sticky-note").forEach((n) => n.remove());
-                    localStorage.removeItem(STICKY_KEY);
-                }
-            });
-
-            // On load, render sticky notes
-            loadStickyNotes();
-
-            // --- Sticky Notes Search Integration ---
-            document.getElementById("dual-search-input").addEventListener("input", function (e) {
-                const query = e.target.value.trim().toLowerCase();
-                document.querySelectorAll(".sticky-note").forEach((noteEl) => {
-                    const content = noteEl.querySelector(".sticky-note-content").innerText.toLowerCase();
-                    if (query.length > 0 && !content.includes(query)) {
-                        noteEl.classList.add("sticky-note-dim");
-                    } else {
-                        noteEl.classList.remove("sticky-note-dim");
-                    }
-                });
-            });
-
-            // --- Export Sticky Notes ---
-            document.getElementById("export-sticky-notes").addEventListener("click", function () {
-                const notes = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
-                const blob = new Blob([JSON.stringify(notes, null, 2)], {
-                    type: "application/json",
-                });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = "sticky-notes-export.json";
-                document.body.appendChild(a);
-                a.click();
-                setTimeout(() => {
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                }, 100);
-            });
-
-            // --- Import Sticky Notes ---
-            document.getElementById("import-sticky-notes").addEventListener("click", function () {
-                document.getElementById("import-sticky-file").click();
-            });
-
-            document.getElementById("import-sticky-file").addEventListener("change", function (e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function (evt) {
-                    try {
-                        const importedNotes = JSON.parse(evt.target.result);
-                        if (!Array.isArray(importedNotes)) throw "Invalid format";
-                        // Merge: load existing, append imported, save all
-                        const existing = JSON.parse(localStorage.getItem(STICKY_KEY) || "[]");
-                        const merged = existing.concat(importedNotes);
-                        localStorage.setItem(STICKY_KEY, JSON.stringify(merged));
-                        loadStickyNotes();
-                        alert("Sticky notes imported! 🎉");
-                    } catch (err) {
-                        alert("Failed to import sticky notes: " + err);
-                    }
-                    e.target.value = ""; // Reset file input
-                };
-                reader.readAsText(file);
-            });
 
             // --- Confetti ---
             window.addEventListener("resize", drawConfetti);
