@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Elegant Digital Clock with Weather</title>
+        <script src="//cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <style>
+            @import url("//fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap");
+
+            body {
+                font-family: "Roboto", sans-serif;
+                /*background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); */
+                background: transparent;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .clock-container {
+                perspective: 1000px;
+            }
+
+            .clock {
+                transform-style: preserve-3d;
+                transition: transform 0.5s ease;
+                background: #181818 !important;
+            }
+
+            .clock:hover {
+                transform: rotateY(10deg) rotateX(5deg);
+            }
+
+            .time-segment {
+                transition: all 0.3s ease;
+                color: #F5F5E6 !important;
+            }
+
+            .time-segment:hover {
+                transform: scale(1.05);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            }
+
+            .date-display {
+                font-family: "Playfair Display", serif;
+                color: #F5F5E6 !important;
+            }
+
+            .analog-clock {
+                position: relative;
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+            .analog-clock::before {
+                content: "";
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                background: #4a5568;
+                border-radius: 50%;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 10;
+            }
+
+            .hour-hand,
+            .minute-hand,
+            .second-hand {
+                position: absolute;
+                bottom: 50%;
+                left: 50%;
+                transform-origin: bottom center;
+                border-radius: 10px;
+            }
+
+            .hour-hand {
+                width: 6px;
+                height: 50px;
+                background: #4a5568;
+                transform: translateX(-50%) rotate(0deg);
+            }
+
+            .minute-hand {
+                width: 4px;
+                height: 70px;
+                background: #718096;
+                transform: translateX(-50%) rotate(0deg);
+            }
+
+            .second-hand {
+                width: 2px;
+                height: 80px;
+                background: #00bfa5;
+                transform: translateX(-50%) rotate(0deg);
+            }
+
+            @keyframes float {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+
+            .floating {
+                animation: float 7s ease-in-out infinite;
+            }
+
+            /* Vibration animation */
+            @keyframes vibrate {
+                0% {
+                    transform: translate(0);
+                }
+                20% {
+                    transform: translate(-2px, 2px);
+                }
+                40% {
+                    transform: translate(-2px, -2px);
+                }
+                60% {
+                    transform: translate(2px, 2px);
+                }
+                80% {
+                    transform: translate(2px, -2px);
+                }
+                100% {
+                    transform: translate(0);
+                }
+            }
+
+            .vibrate {
+                animation: vibrate 0.3s linear;
+            }
+
+            /* Minute pulse effect */
+            @keyframes minutePulse {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(74, 85, 104, 0.4);
+                }
+                70% {
+                    box-shadow: 0 0 0 10px rgba(74, 85, 104, 0);
+                }
+                100% {
+                    box-shadow: 0 0 0 0 rgba(74, 85, 104, 0);
+                }
+            }
+
+            .minute-pulse {
+                animation: minutePulse 1s;
+            }
+
+            /* Location Selector */
+            .location-selector {
+                position: relative;
+                display: inline-block;
+            }
+
+            .location-btn {
+                background: none;
+                border: none;
+                color: #4a5568;
+                font-size: 14px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                padding: 4px 8px;
+                border-radius: 15px;
+                transition: all 0.2s ease;
+            }
+
+            .location-btn:hover {
+                background: rgba(74, 85, 104, 0.1);
+            }
+
+            .location-btn i {
+                margin-right: 4px;
+                font-size: 12px;
+            }
+
+            .location-dropdown {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                padding: 8px 0;
+                min-width: 200px;
+                z-index: 100;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.2s ease;
+            }
+
+            .location-selector.active .location-dropdown {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .location-item {
+                padding: 8px 16px;
+                cursor: pointer;
+                font-size: 14px;
+                color: #4a5568;
+                display: flex;
+                align-items: center;
+                transition: all 0.2s ease;
+            }
+
+            .location-item:hover {
+                background: rgba(74, 85, 104, 0.05);
+            }
+
+            .location-item i {
+                margin-right: 8px;
+                font-size: 12px;
+                color: #718096;
+            }
+
+            .location-item.active {
+                color: #4299e1;
+            }
+
+            .location-item.active i {
+                color: #4299e1;
+            }
+
+            /* Custom Location Input */
+            .custom-location-input {
+                padding: 8px 16px;
+                border-top: 1px solid #e2e8f0;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .custom-location-input input {
+                flex: 1;
+                border: 1px solid #e2e8f0;
+                outline: none;
+                font-size: 14px;
+                color: #4a5568;
+                padding: 8px;
+                border-radius: 4px;
+                background: #f8fafc;
+                margin-bottom: 8px;
+            }
+
+            .custom-location-input button {
+                background: #4299e1;
+                color: white;
+                border: none;
+                border-radius: 4px;
+                padding: 8px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .custom-location-input button:hover {
+                background: #3182ce;
+            }
+
+            .custom-location-input button i {
+                margin-right: 4px;
+            }
+
+            /* Autocomplete suggestions */
+            .autocomplete-suggestions {
+                max-height: 200px;
+                overflow-y: auto;
+                border: 1px solid #e2e8f0;
+                border-radius: 4px;
+                margin-top: 4px;
+                background: white;
+            }
+
+            .suggestion-item {
+                padding: 8px 12px;
+                cursor: pointer;
+                font-size: 13px;
+                color: #4a5568;
+                transition: all 0.2s ease;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .suggestion-item:hover {
+                background: #f8fafc;
+            }
+
+            .suggestion-item:last-child {
+                border-bottom: none;
+            }
+
+            .suggestion-item .suggestion-name {
+                font-weight: 500;
+            }
+
+            .suggestion-item .suggestion-details {
+                font-size: 11px;
+                color: #718096;
+                margin-top: 2px;
+            }
+
+            /* Loading animation */
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .loading {
+                animation: spin 1s linear infinite;
+            }
+
+            /* Weather Widget */
+            .weather-widget {
+                position: absolute;
+                top: 4px;
+                right: 4px;
+                display: flex;
+                align-items: center;
+                background: rgba(255, 255, 255, 0.7);
+                border-radius: 20px;
+                padding: 4px 12px;
+                backdrop-filter: blur(5px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            }
+
+            .weather-icon {
+                font-size: 20px;
+                margin-right: 6px;
+            }
+
+            .weather-temp {
+                font-size: 14px;
+                font-weight: 500;
+                color: #4a5568;
+            }
+
+            .weather-desc {
+                font-size: 10px;
+                color: #718096;
+                margin-left: 6px;
+                text-transform: capitalize;
+            }
+
+            /* Location Icon */
+            .location-icon {
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(255, 255, 255, 0.7);
+                border-radius: 50%;
+                backdrop-filter: blur(5px);
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                transition: all 0.3s ease;
+            }
+
+            .location-icon i {
+                font-size: 16px;
+                color: #4a5568;
+            }
+
+            /* Country Flag */
+            .country-flag {
+                width: 20px;
+                height: 15px;
+                margin-right: 6px;
+                border-radius: 2px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="clock-container">
+            <div class="clock bg-white rounded-3xl shadow-2xl overflow-hidden w-96 h-96 flex flex-col items-center justify-center p-8 relative floating">
+                <!-- Analog Clock -->
+                <div class="analog-clock bg-gradient-to-br from-blue-50 to-indigo-100 border-8 border-indigo-100 mb-8">
+                    <!-- Clock hands -->
+                    <div class="hour-hand"></div>
+                    <div class="minute-hand"></div>
+                    <div class="second-hand"></div>
+                </div>
+
+                <!-- Digital Time -->
+                <div class="text-center mb-6">
+                    <div class="time-segment text-5xl font-light text-gray-800 mb-2"><span id="hours" class="font-medium">00</span>:<span id="minutes" class="font-medium">00</span>:<span id="seconds" class="text-[#00bfa5]">00</span></div>
+                    <div class="time-segment text-xl text-gray-500">
+                        <span id="ampm">AM</span>
+                    </div>
+                </div>
+
+                <!-- Date Display -->
+                <div class="date-display text-lg text-gray-600 italic"><span id="dayname">What</span>, <span id="month">Year</span> <span id="daynum">Is</span>, <span id="year">It?</span></div>
+
+                <!-- Weather Widget -->
+                <div class="weather-widget" id="weatherWidget">
+                    <div class="weather-icon">
+                        <i class="fas fa-spinner loading"></i>
+                    </div>
+                    <div class="weather-temp">--°</div>
+                    <div class="weather-desc">Loading...</div>
+                </div>
+
+                <!-- Location Icon -->
+                <div class="location-icon" id="locationIcon">
+                    <i class="fas fa-city"></i>
+                </div>
+
+                <!-- Location Selector -->
+                <div class="location-selector absolute top-4 left-4">
+                    <button class="location-btn" id="locationBtn">
+                        <img id="countryFlag" class="country-flag hidden" src="" alt="Country Flag" />
+                        <span id="currentLocation">Denver</span>
+                    </button>
+                    <div class="location-dropdown">
+                        <div class="location-item active" data-location="Denver" data-country="US" data-icon="fa-city"><i class="fas fa-city"></i> Denver</div>
+                        <div class="location-item" data-location="New York" data-country="US" data-icon="fa-city"><i class="fas fa-landmark"></i> New York</div>
+                        <div class="location-item" data-location="London" data-country="GB" data-icon="fa-landmark"><i class="fas fa-landmark"></i> London</div>
+                        <div class="location-item" data-location="Tokyo" data-country="JP" data-icon="fa-torii-gate"><i class="fas fa-torii-gate"></i> Tokyo</div>
+                        <div class="location-item" data-location="Paris" data-country="FR" data-icon="fa-tower-eiffel"><i class="fas fa-tower-eiffel"></i> Paris</div>
+                        <div class="location-item" data-location="Sydney" data-country="AU" data-icon="fa-sailboat"><i class="fas fa-sailboat"></i> Sydney</div>
+                        <div class="custom-location-input">
+                            <input type="text" id="customLocationInput" placeholder="Search for a location..." />
+                            <div id="autocompleteSuggestions" class="autocomplete-suggestions hidden"></div>
+                            <button id="setCustomLocation"><i class="fas fa-check"></i> Set Location</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minute indicator (hidden by default) -->
+                <div id="minuteIndicator" class="absolute bottom-4 text-xs text-gray-400 hidden">
+                    Minute changed!
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let lastMinute = -1;
+            let currentLocation = "Denver";
+            let currentCountry = "US";
+            let currentLocationIcon = "fa-city";
+            let currentCoords = null;
+            let debounceTimer;
+            let useFahrenheit = false;
+            let lastTempC = null;
+
+            function updateClock() {
+                const now = new Date();
+                const clockElement = document.querySelector(".clock");
+
+                // Digital Clock
+                let hours = now.getHours();
+                const ampm = hours >= 12 ? "PM" : "AM";
+                hours = hours % 12;
+                hours = hours ? hours : 12;
+
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = now.getMinutes().toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = now.getSeconds().toString().padStart(2, '0');
+                document.getElementById("ampm").textContent = ampm;
+
+                // Date
+                const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+                document.getElementById("dayname").textContent = dayNames[now.getDay()];
+                document.getElementById("month").textContent = monthNames[now.getMonth()];
+                document.getElementById("daynum").textContent = now.getDate();
+                document.getElementById("year").textContent = now.getFullYear();
+
+                // Analog Clock
+                const hourHand = document.querySelector(".hour-hand");
+                const minuteHand = document.querySelector(".minute-hand");
+                const secondHand = document.querySelector(".second-hand");
+
+                const hourDegrees = hours * 30 + now.getMinutes() * 0.5;
+                const minuteDegrees = now.getMinutes() * 6;
+                const secondDegrees = now.getSeconds() * 6;
+
+                hourHand.style.transform = `translateX(-50%) rotate(${hourDegrees}deg)`;
+                minuteHand.style.transform = `translateX(-50%) rotate(${minuteDegrees}deg)`;
+                secondHand.style.transform = `translateX(-50%) rotate(${secondDegrees}deg)`;
+
+                // Check if minute has changed
+                if (now.getSeconds() === 0 && now.getMinutes() !== lastMinute) {
+                    lastMinute = now.getMinutes();
+                    clockElement.classList.add("vibrate");
+                    clockElement.classList.add("minute-pulse");
+                    const indicator = document.getElementById("minuteIndicator");
+                    indicator.classList.remove("hidden");
+                    indicator.classList.add("block");
+                    setTimeout(() => {
+                        indicator.classList.remove("block");
+                        indicator.classList.add("hidden");
+                    }, 2000);
+                    setTimeout(() => {
+                        clockElement.classList.remove("vibrate");
+                        clockElement.classList.remove("minute-pulse");
+                    }, 300);
+                }
+            }
+
+            // Update clock immediately and then every second
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // --- Location selector functionality ---
+            document.getElementById("locationBtn").addEventListener("click", function () {
+                document.querySelector(".location-selector").classList.toggle("active");
+            });
+
+            document.querySelectorAll(".location-item").forEach((item) => {
+                item.addEventListener("click", function () {
+                    currentLocation = this.getAttribute("data-location");
+                    currentCountry = this.getAttribute("data-country");
+                    currentLocationIcon = this.getAttribute("data-icon");
+                    currentCoords = null; // Reset manual override
+                    document.getElementById("currentLocation").textContent = currentLocation;
+                    document.querySelectorAll(".location-item").forEach((i) => i.classList.remove("active"));
+                    this.classList.add("active");
+                    document.querySelector(".location-selector").classList.remove("active");
+                    updateLocationIcon();
+                    updateWeather();
+                });
+            });
+
+            // --- Custom location search ---
+            const customLocationInput = document.getElementById("customLocationInput");
+            const autocompleteSuggestions = document.getElementById("autocompleteSuggestions");
+            customLocationInput.addEventListener("input", function () {
+                const query = this.value.trim();
+                clearTimeout(debounceTimer);
+                if (query.length === 0) {
+                    autocompleteSuggestions.classList.add("hidden");
+                    return;
+                }
+                autocompleteSuggestions.innerHTML = '<div class="suggestion-item"><i class="fas fa-spinner loading"></i> Searching...</div>';
+                autocompleteSuggestions.classList.remove("hidden");
+                debounceTimer = setTimeout(() => {
+                    fetchLocationSuggestions(query);
+                }, 300);
+            });
+            autocompleteSuggestions.addEventListener("click", function (e) {
+                if (e.target.classList.contains("suggestion-item")) {
+                    const locationName = e.target.getAttribute("data-location");
+                    const countryCode = e.target.getAttribute("data-country") || "US";
+                    customLocationInput.value = locationName;
+                    autocompleteSuggestions.classList.add("hidden");
+                }
+            });
+            document.getElementById("setCustomLocation").addEventListener("click", function () {
+                const customLocation = customLocationInput.value.trim();
+                if (customLocation) {
+                    setCustomLocation(customLocation);
+                }
+            });
+            customLocationInput.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                    const customLocation = this.value.trim();
+                    if (customLocation) {
+                        setCustomLocation(customLocation);
+                    }
+                }
+            });
+            function setCustomLocation(location) {
+                currentLocation = location;
+                currentCoords = null; // Reset manual override
+                document.getElementById("currentLocation").textContent = currentLocation;
+                document.querySelectorAll(".location-item").forEach((i) => i.classList.remove("active"));
+                document.querySelector(".location-selector").classList.remove("active");
+                customLocationInput.value = "";
+                autocompleteSuggestions.classList.add("hidden");
+                updateLocationIcon();
+                updateWeather();
+            }
+            function updateLocationIcon() {
+                const locationIcon = document.getElementById("locationIcon");
+                const countryFlag = document.getElementById("countryFlag");
+                let iconClass = "fa-city";
+                if (currentLocation.toLowerCase().includes("tokyo")) iconClass = "fa-torii-gate";
+                else if (currentLocation.toLowerCase().includes("paris")) iconClass = "fa-tower-eiffel";
+                else if (currentLocation.toLowerCase().includes("london")) iconClass = "fa-landmark";
+                else if (currentLocation.toLowerCase().includes("sydney")) iconClass = "fa-sailboat";
+                else if (currentLocation.toLowerCase().includes("new york")) iconClass = "fa-city";
+                else if (currentLocation.toLowerCase().includes("denver")) iconClass = "fa-city";
+                locationIcon.innerHTML = `<i class="fas ${iconClass}"></i>`;
+                if (currentCountry) {
+                    countryFlag.src = `//flagcdn.com/w20/${currentCountry.toLowerCase()}.png`;
+                    countryFlag.alt = `${currentCountry} Flag`;
+                    countryFlag.classList.remove("hidden");
+                } else countryFlag.classList.add("hidden");
+            }
+
+            // --- Location autocomplete ---
+            async function fetchLocationSuggestions(query) {
+                try {
+                    const response = await fetch(`//photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=5`);
+                    const data = await response.json();
+                    if (data.features && data.features.length > 0) {
+                        autocompleteSuggestions.innerHTML = "";
+                        data.features.forEach((feature) => {
+                            const name = feature.properties.name || "Unnamed location";
+                            const city = feature.properties.city || "";
+                            const country = feature.properties.country || "";
+                            const countryCode = feature.properties.countrycode || "";
+                            const suggestionItem = document.createElement("div");
+                            suggestionItem.className = "suggestion-item";
+                            suggestionItem.setAttribute("data-location", name);
+                            suggestionItem.setAttribute("data-country", countryCode);
+                            let details = [];
+                            if (city) details.push(city);
+                            if (country) details.push(country);
+                            suggestionItem.innerHTML = `
+                    <div class="flex items-center">
+                        ${countryCode ? `<img src="//flagcdn.com/w20/${countryCode.toLowerCase()}.png" class="country-flag mr-2" alt="${countryCode} Flag">` : ""}
+                        <div>
+                            <div class="suggestion-name">${name}</div>
+                            ${details.length ? `<div class="suggestion-details">${details.join(", ")}</div>` : ""}
+                        </div>
+                    </div>
+                `;
+                            autocompleteSuggestions.appendChild(suggestionItem);
+                        });
+                        autocompleteSuggestions.classList.remove("hidden");
+                    } else {
+                        autocompleteSuggestions.innerHTML = '<div class="suggestion-item">No locations found</div>';
+                    }
+                } catch (error) {
+                    autocompleteSuggestions.innerHTML = '<div class="suggestion-item"><i class="fas fa-exclamation-triangle"></i> Error loading suggestions</div>';
+                }
+            }
+            document.addEventListener("click", function (e) {
+                if (!e.target.closest(".location-selector")) {
+                    document.querySelector(".location-selector").classList.remove("active");
+                }
+            });
+
+            // --- Temperature toggle functionality ---
+            document.querySelector(".weather-temp").addEventListener("click", function () {
+                if (lastTempC === null) return;
+                useFahrenheit = !useFahrenheit;
+                showTemp(lastTempC);
+            });
+
+            function showTemp(celsius) {
+                const temp = useFahrenheit ? Math.round((celsius * 9) / 5 + 32) : Math.round(celsius);
+                document.querySelector(".weather-temp").textContent = `${temp}°${useFahrenheit ? "F" : "C"}`;
+            }
+
+            // --- Weather API update ---
+            async function updateWeather() {
+                const weatherWidget = document.getElementById("weatherWidget");
+                const weatherIcon = weatherWidget.querySelector(".weather-icon i");
+                const weatherTemp = weatherWidget.querySelector(".weather-temp");
+                const weatherDesc = weatherWidget.querySelector(".weather-desc");
+                weatherIcon.className = "fas fa-spinner loading";
+                weatherTemp.textContent = "--°";
+                weatherDesc.textContent = "Loading...";
+
+                try {
+                    let latitude, longitude, countryCode;
+                    if (currentCoords) {
+                        latitude = currentCoords.latitude;
+                        longitude = currentCoords.longitude;
+                        countryCode = currentCountry;
+                    } else {
+                        // Look up the location via Photon API
+                        const response = await fetch(`//photon.komoot.io/api/?q=${encodeURIComponent(currentLocation)}&limit=1`);
+                        const data = await response.json();
+                        if (data.features && data.features.length > 0) {
+                            const coords = data.features[0].geometry.coordinates;
+                            longitude = coords[0];
+                            latitude = coords[1];
+                            countryCode = data.features[0].properties.countrycode || currentCountry;
+                            if (countryCode) {
+                                currentCountry = countryCode.toUpperCase();
+                                updateLocationIcon();
+                            }
+                        } else throw new Error("Location not found");
+                    }
+
+                    // Open-Meteo for weather
+                    const weatherResponse = await fetch(`//api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
+                    const weatherData = await weatherResponse.json();
+                    if (weatherData.current_weather) {
+                        const temp = weatherData.current_weather.temperature;
+                        lastTempC = temp; // always store in Celsius
+                        showTemp(temp);
+
+                        const weatherCode = weatherData.current_weather.weathercode;
+                        const { icon, description } = getWeatherInfo(weatherCode);
+                        weatherIcon.className = `fas ${icon}`;
+                        weatherDesc.textContent = description;
+                    } else throw new Error("Weather data not available");
+                } catch (error) {
+                    weatherIcon.className = "fas fa-exclamation-triangle";
+                    weatherTemp.textContent = "--°";
+                    weatherDesc.textContent = "Error";
+                }
+            }
+
+            // --- Weather codes ---
+            function getWeatherInfo(weatherCode) {
+                const weatherMap = {
+                    0: { icon: "fa-sun", description: "Clear sky" },
+                    1: { icon: "fa-sun", description: "Mainly clear" },
+                    2: { icon: "fa-cloud-sun", description: "Partly cloudy" },
+                    3: { icon: "fa-cloud", description: "Overcast" },
+                    45: { icon: "fa-smog", description: "Fog" },
+                    48: { icon: "fa-smog", description: "Depositing rime fog" },
+                    51: { icon: "fa-cloud-rain", description: "Light drizzle" },
+                    53: { icon: "fa-cloud-rain", description: "Moderate drizzle" },
+                    55: { icon: "fa-cloud-rain", description: "Dense drizzle" },
+                    56: { icon: "fa-cloud-rain", description: "Freezing drizzle" },
+                    57: { icon: "fa-cloud-rain", description: "Dense freezing drizzle" },
+                    61: { icon: "fa-cloud-showers-heavy", description: "Slight rain" },
+                    63: { icon: "fa-cloud-showers-heavy", description: "Moderate rain" },
+                    65: { icon: "fa-cloud-showers-heavy", description: "Heavy rain" },
+                    66: { icon: "fa-cloud-showers-heavy", description: "Freezing rain" },
+                    67: { icon: "fa-cloud-showers-heavy", description: "Heavy freezing rain" },
+                    71: { icon: "fa-snowflake", description: "Slight snow" },
+                    73: { icon: "fa-snowflake", description: "Moderate snow" },
+                    75: { icon: "fa-snowflake", description: "Heavy snow" },
+                    77: { icon: "fa-snowflake", description: "Snow grains" },
+                    80: { icon: "fa-cloud-showers-heavy", description: "Slight rain showers" },
+                    81: { icon: "fa-cloud-showers-heavy", description: "Moderate rain showers" },
+                    82: { icon: "fa-cloud-showers-heavy", description: "Violent rain showers" },
+                    85: { icon: "fa-snowflake", description: "Slight snow showers" },
+                    86: { icon: "fa-snowflake", description: "Heavy snow showers" },
+                    95: { icon: "fa-bolt", description: "Thunderstorm" },
+                    96: { icon: "fa-bolt", description: "Thunderstorm w/ slight hail" },
+                    99: { icon: "fa-bolt", description: "Thunderstorm w/ heavy hail" },
+                };
+                return weatherMap[weatherCode] || { icon: "fa-question", description: "Unknown" };
+            }
+
+            // --- GEOLOCATION ON FIRST LOAD ---
+            function autoDetectLocation() {
+                if (!navigator.geolocation) {
+                    // Browser doesn't support geolocation (boo)
+                    updateWeather();
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(
+                    async (position) => {
+                        const { latitude, longitude } = position.coords;
+                        currentCoords = { latitude, longitude };
+                        // Reverse geocode to city
+                        try {
+                            const resp = await fetch(`//photon.komoot.io/reverse?lat=${latitude}&lon=${longitude}`);
+                            const data = await resp.json();
+                            if (data.features && data.features.length > 0) {
+                                const props = data.features[0].properties;
+                                currentLocation = props.city || props.name || "Your City";
+                                currentCountry = props.countrycode ? props.countrycode.toUpperCase() : "US";
+                                document.getElementById("currentLocation").textContent = currentLocation;
+                                updateLocationIcon();
+                            }
+                        } catch (e) {
+                            /* No need to panic if this fails */
+                        }
+                        updateWeather();
+                    },
+                    (error) => {
+                        // Permission denied or failed
+                        updateWeather();
+                    }
+                );
+            }
+
+            // Initialize weather and location icon, with geolocation magic
+            autoDetectLocation();
+            updateLocationIcon();
+        </script>
+        <!-- Matomo -->
+        <script>
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.stroh.io"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var u="//analytics.stroh.io/";
+            _paq.push(['setTrackerUrl', u+'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+        </script>
+        <noscript><p><img src="//analytics.stroh.io/matomo.php?idsite=1&amp;rec=1" style="border:0;" alt="" /></p></noscript>
+        <!-- End Matomo Code -->
+    </body>
+</html>
