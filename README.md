@@ -1,8 +1,8 @@
 # Viper
 
 Internal multi-window "tab reducer" — a single-page personal dashboard
-(in-page title **STROH HUB**, originally **Sx3 HUB**). Live demo:
-<https://viper.stroh.io/>.
+(in-page title **STROH HUB**, originally **Sx3 HUB**). Live at
+<https://hub.stroh.io>.
 
 The app is a single self-contained `index.html`: editable iframe tab
 system, a green-bar notepad with per-line copy, a sticky-notes board
