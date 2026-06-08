@@ -9,12 +9,6 @@ system, a green-bar notepad with per-line copy, a sticky-notes board
 (latest: the *NeoBoard v10* workspaces system), an inline clock + weather
 widget with a stopwatch, a password generator, and dual web search.
 
-## Branches
-
-- **`main`** — the current app plus its reconstructed version history.
-- **`OLD`** — the original GitHub Pages repository, kept untouched as an
-  archive (its own `CNAME`, `_config.yml`, and legacy assets).
-
 ## Reconstructed history
 
 This project predates the author's use of git: each iteration was saved
